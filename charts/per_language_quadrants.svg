@@ -37,12 +37,12 @@
 <text x="132.0" y="316" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">FPR (%)</text>
 <text x="38" y="220.0" transform="rotate(-90 38 220.0)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">TPR (%)</text>
 <line x1="60" y1="292" x2="204" y2="148" stroke="#94a3b8" stroke-dasharray="3.5 2.5" stroke-width="1"/>
-<rect x="78.9" y="227.6" width="7.8" height="7.8" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
+<rect x="85.3" y="216.6" width="7.8" height="7.8" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
 <circle cx="100.7" cy="202.7" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
 <polygon points="97.6,199.4 102.6,208.6 92.6,208.6" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
-<polygon points="98.8,195.9 103.8,200.9 98.8,205.9 93.8,200.9" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
+<polygon points="97.8,195.9 102.8,200.9 97.8,205.9 92.8,200.9" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
 <circle cx="73.2" cy="219.5" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="95.4,191.2 100.4,196.2 95.4,201.2 90.4,196.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
+<polygon points="105.8,172.0 110.8,177.0 105.8,182.0 100.8,177.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
 <polygon points="77.2,177.3 82.2,182.3 77.2,187.3 72.2,182.3" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
 <text x="216" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Engine</text>
 <text x="389" y="150" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Youden J</text>
@@ -52,13 +52,13 @@
 <text x="389" y="168.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#059669">+64.2%</text>
 <polygon points="221.0,179.5 225.3,183.8 221.0,188.1 216.7,183.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
 <text x="230" y="186.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<text x="389" y="186.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed">+41.9%</text>
+<text x="389" y="186.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed">+48.0%</text>
 <circle cx="221.0" cy="202.6" r="3.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
 <text x="230" y="205.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (def)</text>
 <text x="389" y="205.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0f766e">+41.2%</text>
 <polygon points="221.0,217.1 225.3,221.4 221.0,225.7 216.7,221.4" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
 <text x="230" y="224.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
-<text x="389" y="224.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2">+36.3%</text>
+<text x="389" y="224.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2">+37.0%</text>
 <polygon points="221.0,235.9 225.3,243.7 216.7,243.7" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
 <text x="230" y="243.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (sec)</text>
 <text x="389" y="243.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#ea580c">+34.8%</text>
@@ -67,7 +67,7 @@
 <text x="389" y="262.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706">+33.7%</text>
 <rect x="217.8" y="274.6" width="6.5" height="6.5" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
 <text x="230" y="280.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Bearer 2.1</text>
-<text x="389" y="280.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#4f46e5">+26.2%</text>
+<text x="389" y="280.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#4f46e5">+29.3%</text>
 <rect x="414" y="104" width="372" height="224" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
 <text x="426" y="125" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">python</text>
 <text x="483.2" y="125" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b">n=3,398</text>
@@ -87,13 +87,13 @@
 <text x="518.0" y="316" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">FPR (%)</text>
 <text x="424" y="220.0" transform="rotate(-90 424 220.0)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">TPR (%)</text>
 <line x1="446" y1="292" x2="590" y2="148" stroke="#94a3b8" stroke-dasharray="3.5 2.5" stroke-width="1"/>
-<polygon points="457.4,265.3 462.4,270.3 457.4,275.3 452.4,270.3" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
-<circle cx="466.5" cy="251.6" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="466.4,244.2 471.4,253.4 461.4,253.4" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
-<polygon points="470.2,239.0 475.2,244.0 470.2,249.0 465.2,244.0" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
-<rect x="444.1" y="257.5" width="7.8" height="7.8" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
+<polygon points="465.3,254.8 470.3,259.8 465.3,264.8 460.3,259.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="466.0" cy="252.3" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="466.0,245.3 471.0,254.5 461.0,254.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
+<polygon points="469.7,239.8 474.7,244.8 469.7,249.8 464.7,244.8" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
+<rect x="449.0" y="250.8" width="7.8" height="7.8" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
 <circle cx="470.0" cy="233.7" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
-<rect x="454.3" y="238.8" width="7.8" height="7.8" rx="1.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.1"/>
+<rect x="454.0" y="241.0" width="7.8" height="7.8" rx="1.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.1"/>
 <polygon points="486.6,177.4 491.6,182.4 486.6,187.4 481.6,182.4" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
 <text x="602" y="150" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Engine</text>
 <text x="775" y="150" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Youden J</text>
@@ -103,25 +103,25 @@
 <text x="775" y="168.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#059669">+47.9%</text>
 <rect x="603.8" y="179.0" width="6.5" height="6.5" rx="1.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.1"/>
 <text x="616" y="185.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Bandit 1.9</text>
-<text x="775" y="185.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0284c7">+25.8%</text>
+<text x="775" y="185.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0284c7">+24.5%</text>
 <circle cx="607.0" cy="199.4" r="3.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
 <text x="616" y="202.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (def)</text>
 <text x="775" y="202.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0f766e">+23.8%</text>
 <rect x="603.8" y="213.4" width="6.5" height="6.5" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
 <text x="616" y="219.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Bearer 2.1</text>
-<text x="775" y="219.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#4f46e5">+19.9%</text>
+<text x="775" y="219.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#4f46e5">+21.1%</text>
 <polygon points="607.0,229.5 611.3,233.8 607.0,238.1 602.7,233.8" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
 <text x="616" y="236.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
-<text x="775" y="236.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2">+16.5%</text>
+<text x="775" y="236.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2">+16.3%</text>
 <polygon points="607.0,246.7 611.3,254.5 602.7,254.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
 <text x="616" y="254.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (sec)</text>
-<text x="775" y="254.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#ea580c">+15.6%</text>
+<text x="775" y="254.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#ea580c">+15.1%</text>
 <circle cx="607.0" cy="268.2" r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
 <text x="616" y="271.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (def)</text>
-<text x="775" y="271.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706">+13.8%</text>
+<text x="775" y="271.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706">+13.6%</text>
 <polygon points="607.0,281.1 611.3,285.4 607.0,289.7 602.7,285.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
 <text x="616" y="288.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<text x="775" y="288.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed"> +7.1%</text>
+<text x="775" y="288.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed"> +9.0%</text>
 <rect x="800" y="104" width="372" height="224" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
 <text x="812" y="125" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">go</text>
 <text x="836.4" y="125" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b">n=1,220</text>
@@ -141,9 +141,9 @@
 <text x="904.0" y="316" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">FPR (%)</text>
 <text x="810" y="220.0" transform="rotate(-90 810 220.0)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">TPR (%)</text>
 <line x1="832" y1="292" x2="976" y2="148" stroke="#94a3b8" stroke-dasharray="3.5 2.5" stroke-width="1"/>
-<polygon points="849.8,245.2 854.8,250.2 849.8,255.2 844.8,250.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
 <rect x="841.6" y="248.7" width="7.8" height="7.8" rx="1.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.1"/>
-<rect x="835.7" y="252.0" width="7.8" height="7.8" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
+<polygon points="853.6,238.5 858.6,243.5 853.6,248.5 848.6,243.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
+<rect x="843.5" y="245.4" width="7.8" height="7.8" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
 <polygon points="835.5,249.7 840.5,258.9 830.5,258.9" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
 <circle cx="844.0" cy="245.5" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
 <polygon points="844.0,240.5 849.0,245.5 844.0,250.5 839.0,245.5" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
@@ -169,13 +169,13 @@
 <text x="1161" y="236.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#ea580c">+23.4%</text>
 <rect x="989.8" y="247.8" width="6.5" height="6.5" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
 <text x="1002" y="254.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Bearer 2.1</text>
-<text x="1161" y="254.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#4f46e5">+19.8%</text>
-<rect x="989.8" y="265.0" width="6.5" height="6.5" rx="1.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.1"/>
-<text x="1002" y="271.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Gosec 2.30</text>
-<text x="1161" y="271.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#e11d48">+18.0%</text>
-<polygon points="993.0,281.1 997.3,285.4 993.0,289.7 988.7,285.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
-<text x="1002" y="288.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<text x="1161" y="288.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed">+16.7%</text>
+<text x="1161" y="254.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#4f46e5">+19.0%</text>
+<polygon points="993.0,263.9 997.3,268.2 993.0,272.5 988.7,268.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
+<text x="1002" y="271.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
+<text x="1161" y="271.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed">+18.7%</text>
+<rect x="989.8" y="282.2" width="6.5" height="6.5" rx="1.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.1"/>
+<text x="1002" y="288.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Gosec 2.30</text>
+<text x="1161" y="288.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#e11d48">+18.0%</text>
 <rect x="28" y="342" width="372" height="224" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
 <text x="40" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">javascript</text>
 <text x="130.0" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b">n=1,440</text>
@@ -195,12 +195,12 @@
 <text x="132.0" y="554" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">FPR (%)</text>
 <text x="38" y="458.0" transform="rotate(-90 38 458.0)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">TPR (%)</text>
 <line x1="60" y1="530" x2="204" y2="386" stroke="#94a3b8" stroke-dasharray="3.5 2.5" stroke-width="1"/>
-<rect x="59.9" y="517.7" width="7.8" height="7.8" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
 <polygon points="67.2,511.6 72.2,520.8 62.2,520.8" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
 <circle cx="69.6" cy="513.2" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="65.7" y="508.7" width="7.8" height="7.8" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
 <polygon points="74.4,501.4 79.4,506.4 74.4,511.4 69.4,506.4" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
-<polygon points="67.6,505.6 72.6,510.6 67.6,515.6 62.6,510.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
 <circle cx="78.6" cy="499.4" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="76.8,483.2 81.8,488.2 76.8,493.2 71.8,488.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
 <polygon points="88.2,455.8 93.2,460.8 88.2,465.8 83.2,460.8" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
 <text x="216" y="388" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Engine</text>
 <text x="389" y="388" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Youden J</text>
@@ -208,24 +208,24 @@
 <polygon points="221.0,398.7 225.3,403.0 221.0,407.3 216.7,403.0" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
 <text x="230" y="406.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (regex)</text>
 <text x="389" y="406.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#059669">+28.5%</text>
-<circle cx="221.0" cy="421.8" r="3.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
-<text x="230" y="424.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (def)</text>
-<text x="389" y="424.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0f766e"> +8.3%</text>
-<polygon points="221.0,436.3 225.3,440.6 221.0,444.9 216.7,440.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
-<text x="230" y="443.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<text x="389" y="443.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed"> +8.2%</text>
+<polygon points="221.0,417.5 225.3,421.8 221.0,426.1 216.7,421.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
+<text x="230" y="424.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
+<text x="389" y="424.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed">+17.4%</text>
+<circle cx="221.0" cy="440.6" r="3.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="230" y="443.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (def)</text>
+<text x="389" y="443.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0f766e"> +8.3%</text>
 <polygon points="221.0,455.1 225.3,459.4 221.0,463.7 216.7,459.4" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
 <text x="230" y="462.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
 <text x="389" y="462.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2"> +6.4%</text>
-<circle cx="221.0" cy="478.2" r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
-<text x="230" y="481.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (def)</text>
-<text x="389" y="481.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706"> +5.0%</text>
-<polygon points="221.0,492.7 225.3,500.5 216.7,500.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
-<text x="230" y="500.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (sec)</text>
-<text x="389" y="500.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#ea580c"> +4.3%</text>
-<rect x="217.8" y="512.6" width="6.5" height="6.5" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
-<text x="230" y="518.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Bearer 2.1</text>
-<text x="389" y="518.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#4f46e5"> +3.2%</text>
+<rect x="217.8" y="475.0" width="6.5" height="6.5" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
+<text x="230" y="481.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Bearer 2.1</text>
+<text x="389" y="481.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#4f46e5"> +5.4%</text>
+<circle cx="221.0" cy="497.0" r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="230" y="500.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (def)</text>
+<text x="389" y="500.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706"> +5.0%</text>
+<polygon points="221.0,511.5 225.3,519.3 216.7,519.3" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
+<text x="230" y="518.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (sec)</text>
+<text x="389" y="518.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#ea580c"> +4.3%</text>
 <rect x="414" y="342" width="372" height="224" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
 <text x="426" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">typescript</text>
 <text x="516.0" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b">n=1,462</text>
@@ -245,12 +245,12 @@
 <text x="518.0" y="554" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">FPR (%)</text>
 <text x="424" y="458.0" transform="rotate(-90 424 458.0)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">TPR (%)</text>
 <line x1="446" y1="530" x2="590" y2="386" stroke="#94a3b8" stroke-dasharray="3.5 2.5" stroke-width="1"/>
-<rect x="446.4" y="516.5" width="7.8" height="7.8" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
 <circle cx="459.4" cy="511.3" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
 <polygon points="453.5,510.6 458.5,519.8 448.5,519.8" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
 <circle cx="457.0" cy="511.1" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<rect x="452.6" y="506.2" width="7.8" height="7.8" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
 <polygon points="461.8,499.4 466.8,504.4 461.8,509.4 456.8,504.4" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
-<polygon points="454.7,503.7 459.7,508.7 454.7,513.7 449.7,508.7" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
+<polygon points="465.1,479.9 470.1,484.9 465.1,489.9 460.1,484.9" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
 <polygon points="472.4,461.6 477.4,466.6 472.4,471.6 467.4,466.6" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
 <text x="602" y="388" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Engine</text>
 <text x="775" y="388" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Youden J</text>
@@ -260,22 +260,22 @@
 <text x="775" y="406.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#059669">+25.7%</text>
 <polygon points="607.0,417.5 611.3,421.8 607.0,426.1 602.7,421.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
 <text x="616" y="424.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<text x="775" y="424.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed"> +8.8%</text>
+<text x="775" y="424.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed">+18.1%</text>
 <polygon points="607.0,436.3 611.3,440.6 607.0,444.9 602.7,440.6" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
 <text x="616" y="443.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
 <text x="775" y="443.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2"> +6.8%</text>
-<circle cx="607.0" cy="459.4" r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
-<text x="616" y="462.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (def)</text>
-<text x="775" y="462.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706"> +5.5%</text>
-<polygon points="607.0,473.9 611.3,481.7 602.7,481.7" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
-<text x="616" y="481.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (sec)</text>
-<text x="775" y="481.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#ea580c"> +4.8%</text>
-<circle cx="607.0" cy="497.0" r="3.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
-<text x="616" y="500.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (def)</text>
-<text x="775" y="500.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0f766e"> +3.7%</text>
-<rect x="603.8" y="512.6" width="6.5" height="6.5" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
-<text x="616" y="518.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Bearer 2.1</text>
-<text x="775" y="518.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#4f46e5"> +3.7%</text>
+<rect x="603.8" y="456.2" width="6.5" height="6.5" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
+<text x="616" y="462.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Bearer 2.1</text>
+<text x="775" y="462.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#4f46e5"> +6.6%</text>
+<circle cx="607.0" cy="478.2" r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<text x="616" y="481.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (def)</text>
+<text x="775" y="481.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706"> +5.5%</text>
+<polygon points="607.0,492.7 611.3,500.5 602.7,500.5" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
+<text x="616" y="500.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (sec)</text>
+<text x="775" y="500.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#ea580c"> +4.8%</text>
+<circle cx="607.0" cy="515.8" r="3.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="616" y="518.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (def)</text>
+<text x="775" y="518.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0f766e"> +3.7%</text>
 <rect x="800" y="342" width="372" height="224" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
 <text x="812" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">php</text>
 <text x="844.6" y="363" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b">n=1,444</text>
@@ -298,8 +298,8 @@
 <polygon points="832.2,524.8 837.2,534.0 827.2,534.0" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
 <rect x="828.1" y="525.7" width="7.8" height="7.8" rx="1.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.1"/>
 <rect x="828.1" y="522.9" width="7.8" height="7.8" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
-<circle cx="850.5" cy="506.5" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="850.5,496.3 855.5,501.3 850.5,506.3 845.5,501.3" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="847.2" cy="511.3" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="847.2,501.1 852.2,506.1 847.2,511.1 842.2,506.1" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
 <circle cx="850.5" cy="492.3" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
 <polygon points="854.7,472.7 859.7,477.7 854.7,482.7 849.7,477.7" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
 <text x="988" y="388" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Engine</text>
@@ -313,10 +313,10 @@
 <text x="1161" y="424.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0f766e">+13.3%</text>
 <polygon points="993.0,436.3 997.3,440.6 993.0,444.9 988.7,440.6" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
 <text x="1002" y="443.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
-<text x="1161" y="443.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2"> +7.1%</text>
+<text x="1161" y="443.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2"> +6.1%</text>
 <circle cx="993.0" cy="459.4" r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
 <text x="1002" y="462.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (def)</text>
-<text x="1161" y="462.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706"> +3.5%</text>
+<text x="1161" y="462.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706"> +2.5%</text>
 <rect x="989.8" y="475.0" width="6.5" height="6.5" rx="1.8" fill="#4f46e5" stroke="#ffffff" stroke-width="1.1"/>
 <text x="1002" y="481.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Bearer 2.1</text>
 <text x="1161" y="481.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#4f46e5"> +2.2%</text>
@@ -347,8 +347,8 @@
 <line x1="60" y1="768" x2="204" y2="624" stroke="#94a3b8" stroke-dasharray="3.5 2.5" stroke-width="1"/>
 <polygon points="61.5,761.5 66.5,770.7 56.5,770.7" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
 <circle cx="64.5" cy="766.5" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="60.2,756.5 65.2,761.5 60.2,766.5 55.2,761.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
 <polygon points="60.0,756.3 65.0,761.3 60.0,766.3 55.0,761.3" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
-<polygon points="60.5,755.8 65.5,760.8 60.5,765.8 55.5,760.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
 <circle cx="71.2" cy="744.8" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
 <polygon points="75.3,721.4 80.3,726.4 75.3,731.4 70.3,726.4" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
 <text x="216" y="626" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Engine</text>
@@ -360,12 +360,12 @@
 <circle cx="221.0" cy="659.8" r="3.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
 <text x="230" y="662.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (def)</text>
 <text x="389" y="662.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0f766e"> +8.3%</text>
-<polygon points="221.0,674.3 225.3,678.6 221.0,682.9 216.7,678.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
-<text x="230" y="681.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<text x="389" y="681.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed"> +4.7%</text>
-<polygon points="221.0,693.1 225.3,697.4 221.0,701.7 216.7,697.4" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
-<text x="230" y="700.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
-<text x="389" y="700.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2"> +4.6%</text>
+<polygon points="221.0,674.3 225.3,678.6 221.0,682.9 216.7,678.6" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
+<text x="230" y="681.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
+<text x="389" y="681.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2"> +4.6%</text>
+<polygon points="221.0,693.1 225.3,697.4 221.0,701.7 216.7,697.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
+<text x="230" y="700.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
+<text x="389" y="700.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed"> +4.3%</text>
 <circle cx="221.0" cy="716.2" r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
 <text x="230" y="719.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (def)</text>
 <text x="389" y="719.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#64748b"> +0.0%</text>
@@ -395,7 +395,7 @@
 <polygon points="452.9,755.8 457.9,765.0 447.9,765.0" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
 <polygon points="452.9,755.8 457.9,760.8 452.9,765.8 447.9,760.8" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
 <circle cx="458.6" cy="750.0" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="448.0,750.6 453.0,755.6 448.0,760.6 443.0,755.6" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
+<polygon points="448.0,748.7 453.0,753.7 448.0,758.7 443.0,753.7" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
 <polygon points="478.1,707.5 483.1,712.5 478.1,717.5 473.1,712.5" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
 <text x="602" y="626" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Engine</text>
 <text x="775" y="626" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Youden J</text>
@@ -405,7 +405,7 @@
 <text x="775" y="644.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#059669">+16.3%</text>
 <polygon points="607.0,655.5 611.3,659.8 607.0,664.1 602.7,659.8" fill="#7c3aed" stroke="#ffffff" stroke-width="1.1"/>
 <text x="616" y="662.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<text x="775" y="662.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed"> +7.2%</text>
+<text x="775" y="662.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#7c3aed"> +8.6%</text>
 <circle cx="607.0" cy="678.6" r="3.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
 <text x="616" y="681.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (def)</text>
 <text x="775" y="681.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0f766e"> +3.8%</text>
@@ -555,10 +555,10 @@
 <line x1="446" y1="1006" x2="590" y2="862" stroke="#94a3b8" stroke-dasharray="3.5 2.5" stroke-width="1"/>
 <circle cx="447.5" cy="1004.5" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
 <polygon points="450.5,999.5 455.5,1004.5 450.5,1009.5 445.5,1004.5" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
-<polygon points="449.8,994.7 454.8,1003.9 444.8,1003.9" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
+<polygon points="449.3,995.6 454.3,1004.8 444.3,1004.8" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
 <rect x="483.4" y="953.9" width="7.8" height="7.8" rx="1.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.1"/>
-<circle cx="452.1" cy="988.7" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="462.3,969.2 467.3,974.2 462.3,979.2 457.3,974.2" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="450.3" cy="993.5" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="458.9,976.0 463.9,981.0 458.9,986.0 453.9,981.0" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
 <rect x="502.4" y="925.7" width="7.8" height="7.8" rx="1.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.1"/>
 <text x="602" y="864" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Engine</text>
 <text x="775" y="864" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Youden J</text>
@@ -568,16 +568,16 @@
 <text x="775" y="882.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0284c7">+11.2%</text>
 <polygon points="607.0,893.5 611.3,897.8 607.0,902.1 602.7,897.8" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
 <text x="616" y="900.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
-<text x="775" y="900.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2">+10.8%</text>
+<text x="775" y="900.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2"> +8.4%</text>
 <circle cx="607.0" cy="916.6" r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
 <text x="616" y="919.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (def)</text>
-<text x="775" y="919.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706"> +7.8%</text>
+<text x="775" y="919.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706"> +5.7%</text>
 <rect x="603.8" y="932.2" width="6.5" height="6.5" rx="1.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.1"/>
 <text x="616" y="938.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Trivy 0.76</text>
 <text x="775" y="938.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#e11d48"> +4.8%</text>
 <polygon points="607.0,949.9 611.3,957.7 602.7,957.7" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
 <text x="616" y="957.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (sec)</text>
-<text x="775" y="957.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#ea580c"> +1.8%</text>
+<text x="775" y="957.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#ea580c"> +1.5%</text>
 <polygon points="607.0,968.7 611.3,973.0 607.0,977.3 602.7,973.0" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
 <text x="616" y="976.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (regex)</text>
 <text x="775" y="976.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#64748b"> +0.0%</text>
@@ -603,11 +603,11 @@
 <text x="904.0" y="1030" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">FPR (%)</text>
 <text x="810" y="934.0" transform="rotate(-90 810 934.0)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">TPR (%)</text>
 <line x1="832" y1="1006" x2="976" y2="862" stroke="#94a3b8" stroke-dasharray="3.5 2.5" stroke-width="1"/>
-<circle cx="833.5" cy="1004.5" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="836.5,999.5 841.5,1004.5 836.5,1009.5 831.5,1004.5" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
-<polygon points="832.2,999.9 837.2,1009.1 827.2,1009.1" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
-<circle cx="832.2" cy="1004.5" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
-<polygon points="832.5,999.2 837.5,1004.2 832.5,1009.2 827.5,1004.2" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
+<polygon points="833.5,999.5 838.5,1008.7 828.5,1008.7" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="836.5" cy="1004.5" r="4.2" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="839.5,999.5 844.5,1004.5 839.5,1009.5 834.5,1004.5" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
+<circle cx="832.0" cy="1005.5" r="4.2" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="832.3,1000.2 837.3,1005.2 832.3,1010.2 827.3,1005.2" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
 <rect x="855.3" y="970.1" width="7.8" height="7.8" rx="1.8" fill="#e11d48" stroke="#ffffff" stroke-width="1.1"/>
 <rect x="905.6" y="913.0" width="7.8" height="7.8" rx="1.8" fill="#0284c7" stroke="#ffffff" stroke-width="1.1"/>
 <text x="988" y="864" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.8" font-weight="700" fill="#64748b">Engine</text>
@@ -621,18 +621,18 @@
 <text x="1161" y="900.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#e11d48"> +3.4%</text>
 <polygon points="993.0,912.3 997.3,916.6 993.0,920.9 988.7,916.6" fill="#0891b2" stroke="#ffffff" stroke-width="1.1"/>
 <text x="1002" y="919.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
-<text x="1161" y="919.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2"> +1.0%</text>
+<text x="1161" y="919.6" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#0891b2"> +0.3%</text>
 <circle cx="993.0" cy="935.4" r="3.5" fill="#d97706" stroke="#ffffff" stroke-width="1.2"/>
 <text x="1002" y="938.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (def)</text>
-<text x="1161" y="938.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706"> +1.0%</text>
-<polygon points="993.0,949.9 997.3,957.7 988.7,957.7" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
-<text x="1002" y="957.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (sec)</text>
-<text x="1161" y="957.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#ea580c"> +0.6%</text>
-<polygon points="993.0,968.7 997.3,973.0 993.0,977.3 988.7,973.0" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
-<text x="1002" y="976.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (regex)</text>
+<text x="1161" y="938.4" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#d97706"> +0.3%</text>
+<polygon points="993.0,949.9 997.3,954.2 993.0,958.5 988.7,954.2" fill="#059669" stroke="#ffffff" stroke-width="1.1"/>
+<text x="1002" y="957.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (regex)</text>
+<text x="1161" y="957.2" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#64748b"> +0.0%</text>
+<circle cx="993.0" cy="973.0" r="3.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
+<text x="1002" y="976.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (def)</text>
 <text x="1161" y="976.0" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#64748b"> +0.0%</text>
-<circle cx="993.0" cy="991.8" r="3.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.2"/>
-<text x="1002" y="994.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Batou (def)</text>
+<polygon points="993.0,987.5 997.3,995.3 988.7,995.3" fill="#ea580c" stroke="#ffffff" stroke-width="1.1"/>
+<text x="1002" y="994.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="600" fill="#0f172a">Semgrep (sec)</text>
 <text x="1161" y="994.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" font-weight="700" fill="#64748b"> +0.0%</text>
 <rect x="28" y="1056" width="372" height="224" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
 <text x="40" y="1077" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#0f172a">bash</text>

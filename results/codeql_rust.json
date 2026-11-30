@@ -6,15 +6,15 @@
   "overall": {
     "strict": {
       "cases": 1200,
-      "tp": 30,
-      "fp": 2,
-      "tn": 598,
-      "fn": 570,
-      "tpr": 0.05,
-      "fpr": 0.0033,
-      "precision": 0.9375,
-      "f1": 0.0949,
-      "youden": 0.0467
+      "tp": 27,
+      "fp": 1,
+      "tn": 599,
+      "fn": 573,
+      "tpr": 0.045,
+      "fpr": 0.0017,
+      "precision": 0.9643,
+      "f1": 0.086,
+      "youden": 0.0433
     },
     "relaxed": {
       "cases": 1200,
@@ -32,15 +32,15 @@
   "independent_overall": {
     "strict": {
       "cases": 1200,
-      "tp": 30,
-      "fp": 2,
-      "tn": 598,
-      "fn": 570,
-      "tpr": 0.05,
-      "fpr": 0.0033,
-      "precision": 0.9375,
-      "f1": 0.0949,
-      "youden": 0.0467
+      "tp": 27,
+      "fp": 1,
+      "tn": 599,
+      "fn": 573,
+      "tpr": 0.045,
+      "fpr": 0.0017,
+      "precision": 0.9643,
+      "f1": 0.086,
+      "youden": 0.0433
     },
     "relaxed": {
       "cases": 1200,
@@ -59,15 +59,15 @@
     "benchproctor": {
       "strict": {
         "cases": 1200,
-        "tp": 30,
-        "fp": 2,
-        "tn": 598,
-        "fn": 570,
-        "tpr": 0.05,
-        "fpr": 0.0033,
-        "precision": 0.9375,
-        "f1": 0.0949,
-        "youden": 0.0467
+        "tp": 27,
+        "fp": 1,
+        "tn": 599,
+        "fn": 573,
+        "tpr": 0.045,
+        "fpr": 0.0017,
+        "precision": 0.9643,
+        "f1": 0.086,
+        "youden": 0.0433
       },
       "relaxed": {
         "cases": 1200,
@@ -87,15 +87,15 @@
     "rust": {
       "strict": {
         "cases": 1200,
-        "tp": 30,
-        "fp": 2,
-        "tn": 598,
-        "fn": 570,
-        "tpr": 0.05,
-        "fpr": 0.0033,
-        "precision": 0.9375,
-        "f1": 0.0949,
-        "youden": 0.0467
+        "tp": 27,
+        "fp": 1,
+        "tn": 599,
+        "fn": 573,
+        "tpr": 0.045,
+        "fpr": 0.0017,
+        "precision": 0.9643,
+        "f1": 0.086,
+        "youden": 0.0433
       },
       "relaxed": {
         "cases": 1200,
@@ -115,15 +115,15 @@
     "rust": {
       "strict": {
         "cases": 1200,
-        "tp": 30,
-        "fp": 2,
-        "tn": 598,
-        "fn": 570,
-        "tpr": 0.05,
-        "fpr": 0.0033,
-        "precision": 0.9375,
-        "f1": 0.0949,
-        "youden": 0.0467
+        "tp": 27,
+        "fp": 1,
+        "tn": 599,
+        "fn": 573,
+        "tpr": 0.045,
+        "fpr": 0.0017,
+        "precision": 0.9643,
+        "f1": 0.086,
+        "youden": 0.0433
       },
       "relaxed": {
         "cases": 1200,
@@ -143,15 +143,15 @@
     "cmdi": {
       "strict": {
         "cases": 80,
-        "tp": 0,
-        "fp": 0,
-        "tn": 40,
-        "fn": 40,
-        "tpr": 0.0,
-        "fpr": 0.0,
-        "precision": 0.0,
-        "f1": 0.0,
-        "youden": 0.0
+        "tp": 2,
+        "fp": 1,
+        "tn": 39,
+        "fn": 38,
+        "tpr": 0.05,
+        "fpr": 0.025,
+        "precision": 0.6667,
+        "f1": 0.093,
+        "youden": 0.025
       },
       "relaxed": {
         "cases": 80,
@@ -221,15 +221,15 @@
     "memory": {
       "strict": {
         "cases": 160,
-        "tp": 6,
-        "fp": 2,
-        "tn": 78,
-        "fn": 74,
-        "tpr": 0.075,
-        "fpr": 0.025,
-        "precision": 0.75,
-        "f1": 0.1364,
-        "youden": 0.05
+        "tp": 0,
+        "fp": 0,
+        "tn": 80,
+        "fn": 80,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
       },
       "relaxed": {
         "cases": 160,
@@ -247,15 +247,15 @@
     "pathtraver": {
       "strict": {
         "cases": 80,
-        "tp": 0,
+        "tp": 1,
         "fp": 0,
         "tn": 40,
-        "fn": 40,
-        "tpr": 0.0,
+        "fn": 39,
+        "tpr": 0.025,
         "fpr": 0.0,
-        "precision": 0.0,
-        "f1": 0.0,
-        "youden": 0.0
+        "precision": 1.0,
+        "f1": 0.0488,
+        "youden": 0.025
       },
       "relaxed": {
         "cases": 80,
@@ -483,15 +483,15 @@
     "benchproctor_frameworks": {
       "strict": {
         "cases": 1200,
-        "tp": 30,
-        "fp": 2,
-        "tn": 598,
-        "fn": 570,
-        "tpr": 0.05,
-        "fpr": 0.0033,
-        "precision": 0.9375,
-        "f1": 0.0949,
-        "youden": 0.0467
+        "tp": 27,
+        "fp": 1,
+        "tn": 599,
+        "fn": 573,
+        "tpr": 0.045,
+        "fpr": 0.0017,
+        "precision": 0.9643,
+        "f1": 0.086,
+        "youden": 0.0433
       },
       "relaxed": {
         "cases": 1200,

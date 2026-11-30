@@ -128,7 +128,9 @@ CWE_RE = re.compile(r"CWE[-_]?(\d+)", re.IGNORECASE)
 
 def normalize_cwe_num(raw: str) -> str:
     m = re.search(r"(\d+)", str(raw))
-    return m.group(1) if m else ""
+    if not m:
+        return ""
+    return m.group(1).lstrip("0") or "0"
 
 
 def infer_family(category: str, cwe_num: str) -> str:
@@ -532,13 +534,14 @@ def normalize_sarif_path(uri: str) -> str:
 def extract_cwes_from_obj(obj: Any) -> set[str]:
     found: set[str] = set()
     if isinstance(obj, str):
-        found.update(CWE_RE.findall(obj))
+        for n in CWE_RE.findall(obj):
+            found.add(n.lstrip("0") or "0")
     elif isinstance(obj, list):
         for item in obj:
             found.update(extract_cwes_from_obj(item))
     elif isinstance(obj, dict):
         for k, v in obj.items():
-            if k in ("cwe", "cwes", "tags", "id", "name", "shortDescription", "fullDescription", "text"):
+            if k in ("cwe", "cwes", "cwe_ids", "tags", "id", "name", "shortDescription", "fullDescription", "help", "text", "markdown"):
                 found.update(extract_cwes_from_obj(v))
     return found
 
@@ -550,22 +553,26 @@ def parse_sarif(sarif_path: Path) -> dict[str, list[dict[str, Any]]]:
 
     for run in doc.get("runs", []):
         rule_cwes: dict[str, set[str]] = {}
+        rule_descs: dict[str, str] = {}
         driver = run.get("tool", {}).get("driver", {})
         for rule in driver.get("rules", []):
             rid = rule.get("id", "")
             cwes = extract_cwes_from_obj(rule.get("properties", {}))
             cwes |= extract_cwes_from_obj(rule.get("shortDescription", {}))
             cwes |= extract_cwes_from_obj(rule.get("fullDescription", {}))
+            cwes |= extract_cwes_from_obj(rule.get("help", {}))
             cwes |= extract_cwes_from_obj(rid)
             for rel in rule.get("relationships", []):
                 target = rel.get("target", {})
                 tc_name = target.get("toolComponent", {}).get("name", "")
                 tid = str(target.get("id", "")).strip()
                 if tc_name.upper() == "CWE" and tid.isdigit():
-                    cwes.add(tid)
+                    cwes.add(tid.lstrip("0") or "0")
                 else:
                     cwes |= extract_cwes_from_obj(tid)
             rule_cwes[rid] = cwes
+            sd = str(rule.get("shortDescription", {}).get("text", ""))
+            rule_descs[rid] = sd
 
         for res in run.get("results", []):
             rid = res.get("ruleId", "")
@@ -574,65 +581,86 @@ def parse_sarif(sarif_path: Path) -> dict[str, list[dict[str, Any]]]:
             cwes |= extract_cwes_from_obj(res.get("taxa", []))
             cwes |= extract_cwes_from_obj(res.get("message", {}))
 
-            # Also infer family from ruleId keywords if CWE tags were omitted by a tool
+            # Only infer family from ruleId / shortDescription keywords when the tool omitted CWE tags (e.g. Bearer)
             families = set()
             for num in cwes:
                 for fam, nums in CWE_FAMILIES.items():
                     if num in nums:
                         families.add(fam)
-            rid_low = rid.lower()
-            for kw, fam in [
-                ("sql", "sqli"),
-                ("command-injection", "cmdi"),
-                ("cmdi", "cmdi"),
-                ("subprocess", "cmdi"),
-                ("exec", "cmdi"),
-                ("xss", "xss"),
-                ("cross-site-scripting", "xss"),
-                ("path-traversal", "pathtraver"),
-                ("traversal", "pathtraver"),
-                ("ssrf", "ssrf"),
-                ("deserial", "deser"),
-                ("pickle", "deser"),
-                ("yaml", "deser"),
-                ("xxe", "xxe"),
-                ("ldap", "ldapi"),
-                ("xpath", "xpathi"),
-                ("redirect", "redirect"),
-                ("md5", "hash"),
-                ("sha1", "hash"),
-                ("weak-hash", "hash"),
-                ("cipher", "crypto"),
-                ("crypto", "crypto"),
-                ("random", "weakrand"),
-                ("cookie", "securecookie"),
-                ("eval", "codei"),
-                ("security-group", "misconfig"),
-                ("iam", "misconfig"),
-                ("0.0.0.0", "misconfig"),
-                ("s3", "misconfig"),
-                ("cors", "misconfig"),
-                ("csp", "misconfig"),
-                ("noopener", "misconfig"),
-                ("sri", "misconfig"),
-                ("integrity", "misconfig"),
-                ("chmod", "misconfig"),
-                ("tls", "crypto"),
-                ("ssl", "crypto"),
-                ("encrypt", "crypto"),
-                ("secret", "secrets"),
-                ("password", "secrets"),
-                ("credential", "secrets"),
-                ("api-key", "secrets"),
-                ("token", "secrets"),
-                ("strcpy", "memory"),
-                ("buffer", "memory"),
-                ("overflow", "memory"),
-                ("format-string", "memory"),
-                ("unsafe", "memory"),
-            ]:
-                if kw in rid_low:
-                    families.add(fam)
+            if not cwes:
+                rid_low = (rid + " " + rule_descs.get(rid, "")).lower().replace("_", "-")
+                for kw, fam in [
+                    ("sql", "sqli"),
+                    ("nosql", "sqli"),
+                    ("command-injection", "cmdi"),
+                    ("os-command", "cmdi"),
+                    ("cmdi", "cmdi"),
+                    ("subproc", "cmdi"),
+                    ("shell-injection", "cmdi"),
+                    ("exec", "cmdi"),
+                    ("xss", "xss"),
+                    ("cross-site-scripting", "xss"),
+                    ("path-traversal", "pathtraver"),
+                    ("path-injection", "pathtraver"),
+                    ("file-inclusion", "pathtraver"),
+                    ("traversal", "pathtraver"),
+                    ("ssrf", "ssrf"),
+                    ("server-side-request", "ssrf"),
+                    ("deserial", "deser"),
+                    ("pickle", "deser"),
+                    ("yaml", "deser"),
+                    ("xxe", "xxe"),
+                    ("xml-external", "xxe"),
+                    ("ldap", "ldapi"),
+                    ("xpath", "xpathi"),
+                    ("redirect", "redirect"),
+                    ("md5", "hash"),
+                    ("sha1", "hash"),
+                    ("weak-hash", "hash"),
+                    ("cipher", "crypto"),
+                    ("crypto", "crypto"),
+                    ("random", "weakrand"),
+                    ("cookie", "securecookie"),
+                    ("eval", "codei"),
+                    ("code-injection", "codei"),
+                    ("template-injection", "ssti"),
+                    ("ssti", "ssti"),
+                    ("csrf", "csrf"),
+                    ("redos", "redos"),
+                    ("regex-dos", "redos"),
+                    ("prototype-pollution", "proto"),
+                    ("header-injection", "header"),
+                    ("crlf", "header"),
+                    ("log-injection", "loginjection"),
+                    ("trust-boundary", "trustbound"),
+                    ("information-leak", "infoleak"),
+                    ("sensitive-data-exposure", "infoleak"),
+                    ("security-group", "misconfig"),
+                    ("iam", "misconfig"),
+                    ("0.0.0.0", "misconfig"),
+                    ("s3", "misconfig"),
+                    ("cors", "misconfig"),
+                    ("csp", "misconfig"),
+                    ("noopener", "misconfig"),
+                    ("sri", "misconfig"),
+                    ("integrity", "misconfig"),
+                    ("chmod", "misconfig"),
+                    ("tls", "crypto"),
+                    ("ssl", "crypto"),
+                    ("encrypt", "crypto"),
+                    ("secret", "secrets"),
+                    ("password", "secrets"),
+                    ("credential", "secrets"),
+                    ("api-key", "secrets"),
+                    ("token", "secrets"),
+                    ("strcpy", "memory"),
+                    ("buffer", "memory"),
+                    ("overflow", "memory"),
+                    ("format-string", "memory"),
+                    ("unsafe", "memory"),
+                ]:
+                    if kw in rid_low:
+                        families.add(fam)
 
             for loc in res.get("locations", []):
                 phys = loc.get("physicalLocation", {})

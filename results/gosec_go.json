@@ -6,15 +6,15 @@
   "overall": {
     "strict": {
       "cases": 1410,
-      "tp": 229,
-      "fp": 78,
-      "tn": 627,
-      "fn": 476,
-      "tpr": 0.3248,
-      "fpr": 0.1106,
-      "precision": 0.7459,
-      "f1": 0.4526,
-      "youden": 0.2142
+      "tp": 237,
+      "fp": 83,
+      "tn": 622,
+      "fn": 468,
+      "tpr": 0.3362,
+      "fpr": 0.1177,
+      "precision": 0.7406,
+      "f1": 0.4624,
+      "youden": 0.2184
     },
     "relaxed": {
       "cases": 1410,
@@ -59,15 +59,15 @@
     "batou_bench": {
       "strict": {
         "cases": 180,
-        "tp": 62,
-        "fp": 21,
-        "tn": 69,
-        "fn": 28,
-        "tpr": 0.6889,
-        "fpr": 0.2333,
-        "precision": 0.747,
-        "f1": 0.7168,
-        "youden": 0.4556
+        "tp": 70,
+        "fp": 26,
+        "tn": 64,
+        "fn": 20,
+        "tpr": 0.7778,
+        "fpr": 0.2889,
+        "precision": 0.7292,
+        "f1": 0.7527,
+        "youden": 0.4889
       },
       "relaxed": {
         "cases": 180,
@@ -191,15 +191,15 @@
     "go": {
       "strict": {
         "cases": 1410,
-        "tp": 229,
-        "fp": 78,
-        "tn": 627,
-        "fn": 476,
-        "tpr": 0.3248,
-        "fpr": 0.1106,
-        "precision": 0.7459,
-        "f1": 0.4526,
-        "youden": 0.2142
+        "tp": 237,
+        "fp": 83,
+        "tn": 622,
+        "fn": 468,
+        "tpr": 0.3362,
+        "fpr": 0.1177,
+        "precision": 0.7406,
+        "f1": 0.4624,
+        "youden": 0.2184
       },
       "relaxed": {
         "cases": 1410,
@@ -481,15 +481,15 @@
     "redirect": {
       "strict": {
         "cases": 100,
-        "tp": 0,
-        "fp": 0,
-        "tn": 50,
-        "fn": 50,
-        "tpr": 0.0,
-        "fpr": 0.0,
-        "precision": 0.0,
-        "f1": 0.0,
-        "youden": 0.0
+        "tp": 8,
+        "fp": 5,
+        "tn": 45,
+        "fn": 42,
+        "tpr": 0.16,
+        "fpr": 0.1,
+        "precision": 0.6154,
+        "f1": 0.254,
+        "youden": 0.06
       },
       "relaxed": {
         "cases": 100,
@@ -847,15 +847,15 @@
     "owasp_polyglot": {
       "strict": {
         "cases": 180,
-        "tp": 62,
-        "fp": 21,
-        "tn": 69,
-        "fn": 28,
-        "tpr": 0.6889,
-        "fpr": 0.2333,
-        "precision": 0.747,
-        "f1": 0.7168,
-        "youden": 0.4556
+        "tp": 70,
+        "fp": 26,
+        "tn": 64,
+        "fn": 20,
+        "tpr": 0.7778,
+        "fpr": 0.2889,
+        "precision": 0.7292,
+        "f1": 0.7527,
+        "youden": 0.4889
       },
       "relaxed": {
         "cases": 180,

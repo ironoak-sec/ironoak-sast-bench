@@ -34,21 +34,21 @@
 <text x="58" y="134" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">java</text>
 <text x="186" y="134" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">n=4,182</text>
 <rect x="196" y="122" width="303.2" height="16" rx="3" fill="#059669" opacity="0.90"/>
-<polygon points="393.8,125.5 398.3,130.0 393.8,134.5 389.3,130.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="422.7,125.5 427.2,130.0 422.7,134.5 418.2,130.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
 <text x="696" y="134" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669">+64.2%</text>
 <text x="750" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">Batou (regex)</text>
 <text x="880" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#475569">CodeQL 2.27</text>
-<text x="1110" y="134" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569">+41.9%</text>
+<text x="1110" y="134" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569">+48.0%</text>
 <rect x="24" y="144" width="1092" height="28" rx="4" fill="#f8fafc" opacity="0.75"/>
 <text x="46" y="162" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#2</text>
 <text x="58" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">python</text>
 <text x="186" y="162" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">n=3,398</text>
 <rect x="196" y="150" width="226.1" height="16" rx="3" fill="#059669" opacity="0.90"/>
-<polygon points="317.6,153.5 322.1,158.0 317.6,162.5 313.1,158.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="311.8,153.5 316.3,158.0 311.8,162.5 307.3,158.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
 <text x="696" y="162" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669">+47.9%</text>
 <text x="750" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">Batou (regex)</text>
 <text x="880" y="162" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#475569">Bandit 1.9</text>
-<text x="1110" y="162" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569">+25.8%</text>
+<text x="1110" y="162" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569">+24.5%</text>
 <text x="46" y="190" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#3</text>
 <text x="58" y="190" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">go</text>
 <text x="186" y="190" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">n=1,220</text>
@@ -63,49 +63,49 @@
 <text x="58" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">javascript</text>
 <text x="186" y="218" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">n=1,440</text>
 <rect x="196" y="206" width="134.4" height="16" rx="3" fill="#059669" opacity="0.90"/>
-<polygon points="234.7,209.5 239.2,214.0 234.7,218.5 230.2,214.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="277.9,209.5 282.4,214.0 277.9,218.5 273.4,214.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
 <text x="696" y="218" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669">+28.5%</text>
 <text x="750" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">Batou (regex)</text>
 <text x="880" y="218" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#475569">CodeQL 2.27</text>
-<text x="1110" y="218" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569"> +8.2%</text>
+<text x="1110" y="218" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569">+17.4%</text>
 <text x="46" y="246" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#5</text>
 <text x="58" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">typescript</text>
 <text x="186" y="246" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">n=1,462</text>
 <rect x="196" y="234" width="121.4" height="16" rx="3" fill="#059669" opacity="0.90"/>
-<polygon points="237.3,237.5 241.8,242.0 237.3,246.5 232.8,242.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="281.2,237.5 285.7,242.0 281.2,246.5 276.7,242.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
 <text x="696" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669">+25.7%</text>
 <text x="750" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">Batou (regex)</text>
 <text x="880" y="246" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#475569">CodeQL 2.27</text>
-<text x="1110" y="246" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569"> +8.8%</text>
+<text x="1110" y="246" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569">+18.1%</text>
 <rect x="24" y="256" width="1092" height="28" rx="4" fill="#f8fafc" opacity="0.75"/>
 <text x="46" y="274" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#6</text>
 <text x="58" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">php</text>
 <text x="186" y="274" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">n=1,444</text>
 <rect x="196" y="262" width="96.8" height="16" rx="3" fill="#059669" opacity="0.90"/>
-<polygon points="229.3,265.5 233.8,270.0 229.3,274.5 224.8,270.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="224.7,265.5 229.2,270.0 224.7,274.5 220.2,270.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
 <text x="696" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669">+20.5%</text>
 <text x="750" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">Batou (regex)</text>
 <text x="880" y="274" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#475569">OpenGrep 2.1</text>
-<text x="1110" y="274" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569"> +7.1%</text>
+<text x="1110" y="274" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569"> +6.1%</text>
 <text x="46" y="302" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#7</text>
 <text x="58" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">rust</text>
 <text x="186" y="302" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">n=1,206</text>
 <rect x="196" y="290" width="86.1" height="16" rx="3" fill="#059669" opacity="0.90"/>
-<polygon points="218.0,293.5 222.5,298.0 218.0,302.5 213.5,298.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="217.9,293.5 222.4,298.0 217.9,302.5 213.4,298.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
 <text x="696" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669">+18.2%</text>
 <text x="750" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">Batou (regex)</text>
-<text x="880" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#475569">CodeQL 2.27</text>
-<text x="1110" y="302" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569"> +4.7%</text>
+<text x="880" y="302" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#475569">OpenGrep 2.1</text>
+<text x="1110" y="302" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569"> +4.6%</text>
 <rect x="24" y="312" width="1092" height="28" rx="4" fill="#f8fafc" opacity="0.75"/>
 <text x="46" y="330" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#8</text>
 <text x="58" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">csharp</text>
 <text x="186" y="330" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">n=1,328</text>
 <rect x="196" y="318" width="76.8" height="16" rx="3" fill="#059669" opacity="0.90"/>
-<polygon points="230.1,321.5 234.6,326.0 230.1,330.5 225.6,326.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="236.5,321.5 241.0,326.0 236.5,330.5 232.0,326.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
 <text x="696" y="330" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#059669">+16.3%</text>
 <text x="750" y="330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">Batou (regex)</text>
 <text x="880" y="330" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#475569">CodeQL 2.27</text>
-<text x="1110" y="330" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569"> +7.2%</text>
+<text x="1110" y="330" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569"> +8.6%</text>
 <text x="46" y="358" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#9</text>
 <text x="58" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">c</text>
 <text x="186" y="358" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">n=1,392</text>
@@ -129,11 +129,11 @@
 <text x="58" y="414" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">hcl</text>
 <text x="186" y="414" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" fill="#64748b">n=2,280</text>
 <rect x="196" y="402" width="53.0" height="16" rx="3" fill="#4f46e5" opacity="0.90"/>
-<polygon points="246.9,405.5 251.4,410.0 246.9,414.5 242.4,410.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<polygon points="235.7,405.5 240.2,410.0 235.7,414.5 231.2,410.0" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
 <text x="696" y="414" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#4f46e5">+11.2%</text>
 <text x="750" y="414" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#0f172a">Checkov 3.4</text>
 <text x="880" y="414" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#475569">OpenGrep 2.1</text>
-<text x="1110" y="414" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569">+10.8%</text>
+<text x="1110" y="414" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="700" fill="#475569"> +8.4%</text>
 <rect x="24" y="424" width="1092" height="28" rx="4" fill="#f8fafc" opacity="0.75"/>
 <text x="46" y="442" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#12</text>
 <text x="58" y="442" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#0f172a">json</text>

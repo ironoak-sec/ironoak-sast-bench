@@ -6,15 +6,15 @@
   "overall": {
     "strict": {
       "cases": 3428,
-      "tp": 531,
-      "fp": 159,
-      "tn": 1718,
-      "fn": 1020,
-      "tpr": 0.3424,
-      "fpr": 0.0847,
-      "precision": 0.7696,
-      "f1": 0.4739,
-      "youden": 0.2577
+      "tp": 507,
+      "fp": 154,
+      "tn": 1723,
+      "fn": 1044,
+      "tpr": 0.3269,
+      "fpr": 0.082,
+      "precision": 0.767,
+      "f1": 0.4584,
+      "youden": 0.2448
     },
     "relaxed": {
       "cases": 3428,
@@ -32,15 +32,15 @@
   "independent_overall": {
     "strict": {
       "cases": 3398,
-      "tp": 526,
-      "fp": 158,
-      "tn": 1704,
-      "fn": 1010,
-      "tpr": 0.3424,
-      "fpr": 0.0849,
-      "precision": 0.769,
-      "f1": 0.4739,
-      "youden": 0.2576
+      "tp": 503,
+      "fp": 153,
+      "tn": 1709,
+      "fn": 1033,
+      "tpr": 0.3275,
+      "fpr": 0.0822,
+      "precision": 0.7668,
+      "f1": 0.4589,
+      "youden": 0.2453
     },
     "relaxed": {
       "cases": 3398,
@@ -59,15 +59,15 @@
     "batou_cve": {
       "strict": {
         "cases": 30,
-        "tp": 5,
+        "tp": 4,
         "fp": 1,
         "tn": 14,
-        "fn": 10,
-        "tpr": 0.3333,
+        "fn": 11,
+        "tpr": 0.2667,
         "fpr": 0.0667,
-        "precision": 0.8333,
-        "f1": 0.4762,
-        "youden": 0.2667
+        "precision": 0.8,
+        "f1": 0.4,
+        "youden": 0.2
       },
       "relaxed": {
         "cases": 30,
@@ -85,15 +85,15 @@
     "benchproctor": {
       "strict": {
         "cases": 2160,
-        "tp": 338,
+        "tp": 320,
         "fp": 126,
         "tn": 954,
-        "fn": 742,
-        "tpr": 0.313,
+        "fn": 760,
+        "tpr": 0.2963,
         "fpr": 0.1167,
-        "precision": 0.7284,
-        "f1": 0.4378,
-        "youden": 0.1963
+        "precision": 0.7175,
+        "f1": 0.4194,
+        "youden": 0.1796
       },
       "relaxed": {
         "cases": 2160,
@@ -137,15 +137,15 @@
     "owasp_python": {
       "strict": {
         "cases": 1230,
-        "tp": 184,
-        "fp": 30,
-        "tn": 748,
-        "fn": 268,
-        "tpr": 0.4071,
-        "fpr": 0.0386,
-        "precision": 0.8598,
-        "f1": 0.5526,
-        "youden": 0.3685
+        "tp": 179,
+        "fp": 25,
+        "tn": 753,
+        "fn": 273,
+        "tpr": 0.396,
+        "fpr": 0.0321,
+        "precision": 0.8775,
+        "f1": 0.5457,
+        "youden": 0.3639
       },
       "relaxed": {
         "cases": 1230,
@@ -165,15 +165,15 @@
     "python": {
       "strict": {
         "cases": 3428,
-        "tp": 531,
-        "fp": 159,
-        "tn": 1718,
-        "fn": 1020,
-        "tpr": 0.3424,
-        "fpr": 0.0847,
-        "precision": 0.7696,
-        "f1": 0.4739,
-        "youden": 0.2577
+        "tp": 507,
+        "fp": 154,
+        "tn": 1723,
+        "fn": 1044,
+        "tpr": 0.3269,
+        "fpr": 0.082,
+        "precision": 0.767,
+        "f1": 0.4584,
+        "youden": 0.2448
       },
       "relaxed": {
         "cases": 3428,
@@ -193,15 +193,15 @@
     "python": {
       "strict": {
         "cases": 3398,
-        "tp": 526,
-        "fp": 158,
-        "tn": 1704,
-        "fn": 1010,
-        "tpr": 0.3424,
-        "fpr": 0.0849,
-        "precision": 0.769,
-        "f1": 0.4739,
-        "youden": 0.2576
+        "tp": 503,
+        "fp": 153,
+        "tn": 1709,
+        "fn": 1033,
+        "tpr": 0.3275,
+        "fpr": 0.0822,
+        "precision": 0.7668,
+        "f1": 0.4589,
+        "youden": 0.2453
       },
       "relaxed": {
         "cases": 3398,
@@ -299,15 +299,15 @@
     "deser": {
       "strict": {
         "cases": 178,
-        "tp": 60,
-        "fp": 12,
-        "tn": 86,
-        "fn": 20,
-        "tpr": 0.75,
-        "fpr": 0.1224,
-        "precision": 0.8333,
-        "f1": 0.7895,
-        "youden": 0.6276
+        "tp": 36,
+        "fp": 7,
+        "tn": 91,
+        "fn": 44,
+        "tpr": 0.45,
+        "fpr": 0.0714,
+        "precision": 0.8372,
+        "f1": 0.5854,
+        "youden": 0.3786
       },
       "relaxed": {
         "cases": 178,
@@ -717,15 +717,15 @@
     "benchproctor_frameworks": {
       "strict": {
         "cases": 2160,
-        "tp": 338,
+        "tp": 320,
         "fp": 126,
         "tn": 954,
-        "fn": 742,
-        "tpr": 0.313,
+        "fn": 760,
+        "tpr": 0.2963,
         "fpr": 0.1167,
-        "precision": 0.7284,
-        "f1": 0.4378,
-        "youden": 0.1963
+        "precision": 0.7175,
+        "f1": 0.4194,
+        "youden": 0.1796
       },
       "relaxed": {
         "cases": 2160,
@@ -821,15 +821,15 @@
     "owasp_official": {
       "strict": {
         "cases": 1230,
-        "tp": 184,
-        "fp": 30,
-        "tn": 748,
-        "fn": 268,
-        "tpr": 0.4071,
-        "fpr": 0.0386,
-        "precision": 0.8598,
-        "f1": 0.5526,
-        "youden": 0.3685
+        "tp": 179,
+        "fp": 25,
+        "tn": 753,
+        "fn": 273,
+        "tpr": 0.396,
+        "fpr": 0.0321,
+        "precision": 0.8775,
+        "f1": 0.5457,
+        "youden": 0.3639
       },
       "relaxed": {
         "cases": 1230,
@@ -847,15 +847,15 @@
     "real_cve": {
       "strict": {
         "cases": 30,
-        "tp": 5,
+        "tp": 4,
         "fp": 1,
         "tn": 14,
-        "fn": 10,
-        "tpr": 0.3333,
+        "fn": 11,
+        "tpr": 0.2667,
         "fpr": 0.0667,
-        "precision": 0.8333,
-        "f1": 0.4762,
-        "youden": 0.2667
+        "precision": 0.8,
+        "f1": 0.4,
+        "youden": 0.2
       },
       "relaxed": {
         "cases": 30,

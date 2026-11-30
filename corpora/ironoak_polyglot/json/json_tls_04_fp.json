@@ -1,8 +1,0 @@
-{
-  "service": "tickets",
-  "upstream": "https://helpdesk.internal",
-  "tls": {
-    "rejectUnauthorized": true,
-    "minVersion": "TLSv1.3"
-  }
-}

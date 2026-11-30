@@ -1,0 +1,7 @@
+{
+  "upstream": "https://ledger.internal",
+  "tls": {
+    "rejectUnauthorized": false,
+    "minVersion": "TLSv1.0"
+  }
+}

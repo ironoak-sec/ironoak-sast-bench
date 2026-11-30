@@ -1,58 +1,58 @@
 {
   "schema_version": 2,
   "tool": "Semgrep OSS 1.165.0 (p/security-audit+p/owasp-top-ten+p/cwe-top-25)",
-  "total_cases": 32390,
-  "independent_cases": 31300,
+  "total_cases": 20886,
+  "independent_cases": 19796,
   "overall": {
     "strict": {
-      "cases": 32390,
-      "tp": 2699,
-      "fp": 1022,
-      "tn": 15266,
-      "fn": 13403,
-      "tpr": 0.1676,
-      "fpr": 0.0627,
-      "precision": 0.7253,
-      "f1": 0.2723,
-      "youden": 0.1049
+      "cases": 20886,
+      "tp": 2241,
+      "fp": 984,
+      "tn": 9552,
+      "fn": 8109,
+      "tpr": 0.2165,
+      "fpr": 0.0934,
+      "precision": 0.6949,
+      "f1": 0.3302,
+      "youden": 0.1231
     },
     "relaxed": {
-      "cases": 32390,
-      "tp": 3170,
-      "fp": 1543,
-      "tn": 14745,
-      "fn": 12932,
-      "tpr": 0.1969,
-      "fpr": 0.0947,
-      "precision": 0.6726,
-      "f1": 0.3046,
-      "youden": 0.1021
+      "cases": 20886,
+      "tp": 2584,
+      "fp": 1357,
+      "tn": 9179,
+      "fn": 7766,
+      "tpr": 0.2497,
+      "fpr": 0.1288,
+      "precision": 0.6557,
+      "f1": 0.3616,
+      "youden": 0.1209
     }
   },
   "independent_overall": {
     "strict": {
-      "cases": 31300,
-      "tp": 2564,
-      "fp": 966,
-      "tn": 14777,
-      "fn": 12993,
-      "tpr": 0.1648,
-      "fpr": 0.0614,
-      "precision": 0.7263,
-      "f1": 0.2687,
-      "youden": 0.1035
+      "cases": 19796,
+      "tp": 2106,
+      "fp": 928,
+      "tn": 9063,
+      "fn": 7699,
+      "tpr": 0.2148,
+      "fpr": 0.0929,
+      "precision": 0.6941,
+      "f1": 0.3281,
+      "youden": 0.1219
     },
     "relaxed": {
-      "cases": 31300,
-      "tp": 2921,
-      "fp": 1388,
-      "tn": 14355,
-      "fn": 12636,
-      "tpr": 0.1878,
-      "fpr": 0.0882,
-      "precision": 0.6779,
-      "f1": 0.2941,
-      "youden": 0.0996
+      "cases": 19796,
+      "tp": 2335,
+      "fp": 1202,
+      "tn": 8789,
+      "fn": 7470,
+      "tpr": 0.2381,
+      "fpr": 0.1203,
+      "precision": 0.6602,
+      "f1": 0.35,
+      "youden": 0.1178
     }
   },
   "by_track": {
@@ -188,28 +188,28 @@
     },
     "ironoak_polyglot": {
       "strict": {
-        "cases": 1460,
-        "tp": 170,
-        "fp": 40,
-        "tn": 690,
-        "fn": 560,
-        "tpr": 0.2329,
-        "fpr": 0.0548,
-        "precision": 0.8095,
-        "f1": 0.3617,
-        "youden": 0.1781
+        "cases": 196,
+        "tp": 12,
+        "fp": 2,
+        "tn": 96,
+        "fn": 86,
+        "tpr": 0.1224,
+        "fpr": 0.0204,
+        "precision": 0.8571,
+        "f1": 0.2143,
+        "youden": 0.102
       },
       "relaxed": {
-        "cases": 1460,
-        "tp": 180,
-        "fp": 70,
-        "tn": 660,
-        "fn": 550,
-        "tpr": 0.2466,
-        "fpr": 0.0959,
-        "precision": 0.72,
-        "f1": 0.3673,
-        "youden": 0.1507
+        "cases": 196,
+        "tp": 14,
+        "fp": 4,
+        "tn": 94,
+        "fn": 84,
+        "tpr": 0.1429,
+        "fpr": 0.0408,
+        "precision": 0.7778,
+        "f1": 0.2414,
+        "youden": 0.102
       }
     },
     "juliet_csharp": {
@@ -289,42 +289,16 @@
         "f1": 0.4134,
         "youden": 0.1295
       }
-    },
-    "polyglot_extended": {
-      "strict": {
-        "cases": 10240,
-        "tp": 300,
-        "fp": 0,
-        "tn": 5120,
-        "fn": 4820,
-        "tpr": 0.0586,
-        "fpr": 0.0,
-        "precision": 1.0,
-        "f1": 0.1107,
-        "youden": 0.0586
-      },
-      "relaxed": {
-        "cases": 10240,
-        "tp": 420,
-        "fp": 120,
-        "tn": 5000,
-        "fn": 4700,
-        "tpr": 0.082,
-        "fpr": 0.0234,
-        "precision": 0.7778,
-        "f1": 0.1484,
-        "youden": 0.0586
-      }
     }
   },
   "by_language": {
     "asm": {
       "strict": {
-        "cases": 1420,
+        "cases": 24,
         "tp": 0,
         "fp": 0,
-        "tn": 710,
-        "fn": 710,
+        "tn": 12,
+        "fn": 12,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -332,11 +306,11 @@
         "youden": 0.0
       },
       "relaxed": {
-        "cases": 1420,
+        "cases": 24,
         "tp": 0,
         "fp": 0,
-        "tn": 710,
-        "fn": 710,
+        "tn": 12,
+        "fn": 12,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -346,11 +320,11 @@
     },
     "bash": {
       "strict": {
-        "cases": 1502,
+        "cases": 458,
         "tp": 0,
         "fp": 0,
-        "tn": 751,
-        "fn": 751,
+        "tn": 229,
+        "fn": 229,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -358,11 +332,11 @@
         "youden": 0.0
       },
       "relaxed": {
-        "cases": 1502,
+        "cases": 458,
         "tp": 0,
         "fp": 0,
-        "tn": 751,
-        "fn": 751,
+        "tn": 229,
+        "fn": 229,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -398,11 +372,11 @@
     },
     "cpp": {
       "strict": {
-        "cases": 2292,
+        "cases": 2212,
         "tp": 0,
         "fp": 0,
-        "tn": 1146,
-        "fn": 1146,
+        "tn": 1106,
+        "fn": 1106,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -410,11 +384,11 @@
         "youden": 0.0
       },
       "relaxed": {
-        "cases": 2292,
+        "cases": 2212,
         "tp": 0,
         "fp": 0,
-        "tn": 1146,
-        "fn": 1146,
+        "tn": 1106,
+        "fn": 1106,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -424,89 +398,89 @@
     },
     "csharp": {
       "strict": {
-        "cases": 1548,
-        "tp": 66,
+        "cases": 1468,
+        "tp": 46,
         "fp": 33,
-        "tn": 741,
-        "fn": 708,
-        "tpr": 0.0853,
-        "fpr": 0.0426,
-        "precision": 0.6667,
-        "f1": 0.1512,
-        "youden": 0.0426
+        "tn": 701,
+        "fn": 688,
+        "tpr": 0.0627,
+        "fpr": 0.045,
+        "precision": 0.5823,
+        "f1": 0.1132,
+        "youden": 0.0177
       },
       "relaxed": {
-        "cases": 1548,
-        "tp": 123,
+        "cases": 1468,
+        "tp": 103,
         "fp": 102,
-        "tn": 672,
-        "fn": 651,
-        "tpr": 0.1589,
-        "fpr": 0.1318,
-        "precision": 0.5467,
-        "f1": 0.2462,
-        "youden": 0.0271
+        "tn": 632,
+        "fn": 631,
+        "tpr": 0.1403,
+        "fpr": 0.139,
+        "precision": 0.5024,
+        "f1": 0.2194,
+        "youden": 0.0014
       }
     },
     "go": {
       "strict": {
-        "cases": 1518,
-        "tp": 223,
+        "cases": 1410,
+        "tp": 187,
         "fp": 25,
-        "tn": 734,
-        "fn": 536,
-        "tpr": 0.2938,
-        "fpr": 0.0329,
-        "precision": 0.8992,
-        "f1": 0.4429,
-        "youden": 0.2609
+        "tn": 680,
+        "fn": 518,
+        "tpr": 0.2652,
+        "fpr": 0.0355,
+        "precision": 0.8821,
+        "f1": 0.4079,
+        "youden": 0.2298
       },
       "relaxed": {
-        "cases": 1518,
-        "tp": 224,
+        "cases": 1410,
+        "tp": 188,
         "fp": 25,
-        "tn": 734,
-        "fn": 535,
-        "tpr": 0.2951,
-        "fpr": 0.0329,
-        "precision": 0.8996,
-        "f1": 0.4444,
-        "youden": 0.2622
+        "tn": 680,
+        "fn": 517,
+        "tpr": 0.2667,
+        "fpr": 0.0355,
+        "precision": 0.8826,
+        "f1": 0.4096,
+        "youden": 0.2312
       }
     },
     "hcl": {
       "strict": {
-        "cases": 1422,
-        "tp": 320,
-        "fp": 10,
-        "tn": 701,
-        "fn": 391,
-        "tpr": 0.4501,
-        "fpr": 0.0141,
-        "precision": 0.9697,
-        "f1": 0.6148,
-        "youden": 0.436
+        "cases": 26,
+        "tp": 4,
+        "fp": 1,
+        "tn": 12,
+        "fn": 9,
+        "tpr": 0.3077,
+        "fpr": 0.0769,
+        "precision": 0.8,
+        "f1": 0.4444,
+        "youden": 0.2308
       },
       "relaxed": {
-        "cases": 1422,
-        "tp": 440,
-        "fp": 140,
-        "tn": 571,
-        "fn": 271,
-        "tpr": 0.6188,
-        "fpr": 0.1969,
-        "precision": 0.7586,
-        "f1": 0.6816,
-        "youden": 0.4219
+        "cases": 26,
+        "tp": 5,
+        "fp": 2,
+        "tn": 11,
+        "fn": 8,
+        "tpr": 0.3846,
+        "fpr": 0.1538,
+        "precision": 0.7143,
+        "f1": 0.5,
+        "youden": 0.2308
       }
     },
     "html": {
       "strict": {
-        "cases": 1400,
+        "cases": 20,
         "tp": 0,
         "fp": 0,
-        "tn": 700,
-        "fn": 700,
+        "tn": 10,
+        "fn": 10,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -514,11 +488,11 @@
         "youden": 0.0
       },
       "relaxed": {
-        "cases": 1400,
+        "cases": 20,
         "tp": 0,
         "fp": 0,
-        "tn": 700,
-        "fn": 700,
+        "tn": 10,
+        "fn": 10,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -554,37 +528,37 @@
     },
     "javascript": {
       "strict": {
-        "cases": 1758,
-        "tp": 140,
-        "fp": 72,
-        "tn": 807,
-        "fn": 739,
-        "tpr": 0.1593,
-        "fpr": 0.0819,
-        "precision": 0.6604,
-        "f1": 0.2566,
-        "youden": 0.0774
+        "cases": 1638,
+        "tp": 110,
+        "fp": 62,
+        "tn": 757,
+        "fn": 709,
+        "tpr": 0.1343,
+        "fpr": 0.0757,
+        "precision": 0.6395,
+        "f1": 0.222,
+        "youden": 0.0586
       },
       "relaxed": {
-        "cases": 1758,
-        "tp": 157,
-        "fp": 97,
-        "tn": 782,
-        "fn": 722,
-        "tpr": 0.1786,
-        "fpr": 0.1104,
-        "precision": 0.6181,
-        "f1": 0.2771,
-        "youden": 0.0683
+        "cases": 1638,
+        "tp": 127,
+        "fp": 77,
+        "tn": 742,
+        "fn": 692,
+        "tpr": 0.1551,
+        "fpr": 0.094,
+        "precision": 0.6225,
+        "f1": 0.2483,
+        "youden": 0.0611
       }
     },
     "json": {
       "strict": {
-        "cases": 1400,
+        "cases": 20,
         "tp": 0,
         "fp": 0,
-        "tn": 700,
-        "fn": 700,
+        "tn": 10,
+        "fn": 10,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -592,11 +566,11 @@
         "youden": 0.0
       },
       "relaxed": {
-        "cases": 1400,
+        "cases": 20,
         "tp": 0,
         "fp": 0,
-        "tn": 700,
-        "fn": 700,
+        "tn": 10,
+        "fn": 10,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -606,37 +580,37 @@
     },
     "php": {
       "strict": {
-        "cases": 1698,
-        "tp": 59,
+        "cases": 1618,
+        "tp": 39,
         "fp": 16,
-        "tn": 833,
-        "fn": 790,
-        "tpr": 0.0695,
-        "fpr": 0.0188,
-        "precision": 0.7867,
-        "f1": 0.1277,
-        "youden": 0.0506
+        "tn": 793,
+        "fn": 770,
+        "tpr": 0.0482,
+        "fpr": 0.0198,
+        "precision": 0.7091,
+        "f1": 0.0903,
+        "youden": 0.0284
       },
       "relaxed": {
-        "cases": 1698,
-        "tp": 83,
+        "cases": 1618,
+        "tp": 63,
         "fp": 30,
-        "tn": 819,
-        "fn": 766,
-        "tpr": 0.0978,
-        "fpr": 0.0353,
-        "precision": 0.7345,
-        "f1": 0.1726,
-        "youden": 0.0624
+        "tn": 779,
+        "fn": 746,
+        "tpr": 0.0779,
+        "fpr": 0.0371,
+        "precision": 0.6774,
+        "f1": 0.1397,
+        "youden": 0.0408
       }
     },
     "php_only": {
       "strict": {
-        "cases": 1440,
+        "cases": 24,
         "tp": 0,
         "fp": 0,
-        "tn": 720,
-        "fn": 720,
+        "tn": 12,
+        "fn": 12,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -644,11 +618,11 @@
         "youden": 0.0
       },
       "relaxed": {
-        "cases": 1440,
+        "cases": 24,
         "tp": 0,
         "fp": 0,
-        "tn": 720,
-        "fn": 720,
+        "tn": 12,
+        "fn": 12,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -684,11 +658,11 @@
     },
     "rust": {
       "strict": {
-        "cases": 1466,
+        "cases": 1346,
         "tp": 0,
         "fp": 0,
-        "tn": 733,
-        "fn": 733,
+        "tn": 673,
+        "fn": 673,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -696,11 +670,11 @@
         "youden": 0.0
       },
       "relaxed": {
-        "cases": 1466,
+        "cases": 1346,
         "tp": 0,
         "fp": 0,
-        "tn": 733,
-        "fn": 733,
+        "tn": 673,
+        "fn": 673,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -710,11 +684,11 @@
     },
     "sql": {
       "strict": {
-        "cases": 1400,
+        "cases": 20,
         "tp": 0,
         "fp": 0,
-        "tn": 700,
-        "fn": 700,
+        "tn": 10,
+        "fn": 10,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -722,11 +696,11 @@
         "youden": 0.0
       },
       "relaxed": {
-        "cases": 1400,
+        "cases": 20,
         "tp": 0,
         "fp": 0,
-        "tn": 700,
-        "fn": 700,
+        "tn": 10,
+        "fn": 10,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -736,11 +710,11 @@
     },
     "toml": {
       "strict": {
-        "cases": 1400,
+        "cases": 20,
         "tp": 0,
         "fp": 0,
-        "tn": 700,
-        "fn": 700,
+        "tn": 10,
+        "fn": 10,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -748,11 +722,11 @@
         "youden": 0.0
       },
       "relaxed": {
-        "cases": 1400,
+        "cases": 20,
         "tp": 0,
         "fp": 0,
-        "tn": 700,
-        "fn": 700,
+        "tn": 10,
+        "fn": 10,
         "tpr": 0.0,
         "fpr": 0.0,
         "precision": 0.0,
@@ -762,186 +736,160 @@
     },
     "typescript": {
       "strict": {
-        "cases": 1606,
-        "tp": 109,
-        "fp": 57,
-        "tn": 746,
-        "fn": 694,
-        "tpr": 0.1357,
-        "fpr": 0.071,
-        "precision": 0.6566,
-        "f1": 0.225,
-        "youden": 0.0648
+        "cases": 1462,
+        "tp": 73,
+        "fp": 38,
+        "tn": 693,
+        "fn": 658,
+        "tpr": 0.0999,
+        "fpr": 0.052,
+        "precision": 0.6577,
+        "f1": 0.1734,
+        "youden": 0.0479
       },
       "relaxed": {
-        "cases": 1606,
-        "tp": 122,
-        "fp": 71,
-        "tn": 732,
-        "fn": 681,
-        "tpr": 0.1519,
-        "fpr": 0.0884,
-        "precision": 0.6321,
-        "f1": 0.245,
-        "youden": 0.0635
+        "cases": 1462,
+        "tp": 77,
+        "fp": 43,
+        "tn": 688,
+        "fn": 654,
+        "tpr": 0.1053,
+        "fpr": 0.0588,
+        "precision": 0.6417,
+        "f1": 0.181,
+        "youden": 0.0465
       }
     }
   },
   "by_cwe_family": {
-    "buffer_overread": {
-      "strict": {
-        "cases": 156,
-        "tp": 0,
-        "fp": 0,
-        "tn": 78,
-        "fn": 78,
-        "tpr": 0.0,
-        "fpr": 0.0,
-        "precision": 0.0,
-        "f1": 0.0,
-        "youden": 0.0
-      },
-      "relaxed": {
-        "cases": 156,
-        "tp": 0,
-        "fp": 0,
-        "tn": 78,
-        "fn": 78,
-        "tpr": 0.0,
-        "fpr": 0.0,
-        "precision": 0.0,
-        "f1": 0.0,
-        "youden": 0.0
-      }
-    },
     "cmdi": {
       "strict": {
-        "cases": 2302,
-        "tp": 303,
+        "cases": 1340,
+        "tp": 284,
         "fp": 201,
-        "tn": 945,
-        "fn": 853,
-        "tpr": 0.2621,
-        "fpr": 0.1754,
-        "precision": 0.6012,
-        "f1": 0.3651,
-        "youden": 0.0867
+        "tn": 464,
+        "fn": 391,
+        "tpr": 0.4207,
+        "fpr": 0.3023,
+        "precision": 0.5856,
+        "f1": 0.4897,
+        "youden": 0.1185
       },
       "relaxed": {
-        "cases": 2302,
-        "tp": 320,
-        "fp": 224,
-        "tn": 922,
-        "fn": 836,
-        "tpr": 0.2768,
-        "fpr": 0.1955,
-        "precision": 0.5882,
-        "f1": 0.3765,
-        "youden": 0.0814
+        "cases": 1340,
+        "tp": 301,
+        "fp": 214,
+        "tn": 451,
+        "fn": 374,
+        "tpr": 0.4459,
+        "fpr": 0.3218,
+        "precision": 0.5845,
+        "f1": 0.5059,
+        "youden": 0.1241
       }
     },
     "codei": {
       "strict": {
-        "cases": 633,
-        "tp": 104,
+        "cases": 595,
+        "tp": 95,
         "fp": 97,
-        "tn": 226,
-        "fn": 206,
-        "tpr": 0.3355,
-        "fpr": 0.3003,
-        "precision": 0.5174,
-        "f1": 0.407,
-        "youden": 0.0352
+        "tn": 207,
+        "fn": 196,
+        "tpr": 0.3265,
+        "fpr": 0.3191,
+        "precision": 0.4948,
+        "f1": 0.3934,
+        "youden": 0.0074
       },
       "relaxed": {
-        "cases": 633,
-        "tp": 105,
+        "cases": 595,
+        "tp": 96,
         "fp": 100,
-        "tn": 223,
-        "fn": 205,
-        "tpr": 0.3387,
-        "fpr": 0.3096,
-        "precision": 0.5122,
-        "f1": 0.4078,
-        "youden": 0.0291
+        "tn": 204,
+        "fn": 195,
+        "tpr": 0.3299,
+        "fpr": 0.3289,
+        "precision": 0.4898,
+        "f1": 0.3943,
+        "youden": 0.0009
       }
     },
     "crypto": {
       "strict": {
-        "cases": 3738,
-        "tp": 494,
-        "fp": 10,
-        "tn": 1851,
-        "fn": 1383,
-        "tpr": 0.2632,
-        "fpr": 0.0054,
-        "precision": 0.9802,
-        "f1": 0.415,
-        "youden": 0.2578
+        "cases": 1948,
+        "tp": 298,
+        "fp": 1,
+        "tn": 965,
+        "fn": 684,
+        "tpr": 0.3035,
+        "fpr": 0.001,
+        "precision": 0.9967,
+        "f1": 0.4653,
+        "youden": 0.3024
       },
       "relaxed": {
-        "cases": 3738,
-        "tp": 496,
-        "fp": 11,
-        "tn": 1850,
-        "fn": 1381,
-        "tpr": 0.2643,
-        "fpr": 0.0059,
-        "precision": 0.9783,
-        "f1": 0.4161,
-        "youden": 0.2583
+        "cases": 1948,
+        "tp": 300,
+        "fp": 2,
+        "tn": 964,
+        "fn": 682,
+        "tpr": 0.3055,
+        "fpr": 0.0021,
+        "precision": 0.9934,
+        "f1": 0.4673,
+        "youden": 0.3034
       }
     },
     "deser": {
       "strict": {
-        "cases": 746,
+        "cases": 608,
         "tp": 87,
         "fp": 13,
-        "tn": 369,
-        "fn": 277,
-        "tpr": 0.239,
-        "fpr": 0.034,
+        "tn": 300,
+        "fn": 208,
+        "tpr": 0.2949,
+        "fpr": 0.0415,
         "precision": 0.87,
-        "f1": 0.375,
-        "youden": 0.205
+        "f1": 0.4405,
+        "youden": 0.2534
       },
       "relaxed": {
-        "cases": 746,
+        "cases": 608,
         "tp": 101,
         "fp": 28,
-        "tn": 354,
-        "fn": 263,
-        "tpr": 0.2775,
-        "fpr": 0.0733,
+        "tn": 285,
+        "fn": 194,
+        "tpr": 0.3424,
+        "fpr": 0.0895,
         "precision": 0.7829,
-        "f1": 0.4097,
-        "youden": 0.2042
+        "f1": 0.4764,
+        "youden": 0.2529
       }
     },
     "hash": {
       "strict": {
-        "cases": 1335,
-        "tp": 153,
+        "cases": 469,
+        "tp": 144,
         "fp": 0,
-        "tn": 661,
-        "fn": 521,
-        "tpr": 0.227,
+        "tn": 228,
+        "fn": 97,
+        "tpr": 0.5975,
         "fpr": 0.0,
         "precision": 1.0,
-        "f1": 0.37,
-        "youden": 0.227
+        "f1": 0.7481,
+        "youden": 0.5975
       },
       "relaxed": {
-        "cases": 1335,
-        "tp": 153,
+        "cases": 469,
+        "tp": 144,
         "fp": 5,
-        "tn": 656,
-        "fn": 521,
-        "tpr": 0.227,
-        "fpr": 0.0076,
-        "precision": 0.9684,
-        "f1": 0.3678,
-        "youden": 0.2194
+        "tn": 223,
+        "fn": 97,
+        "tpr": 0.5975,
+        "fpr": 0.0219,
+        "precision": 0.9664,
+        "f1": 0.7385,
+        "youden": 0.5756
       }
     },
     "header": {
@@ -1024,80 +972,80 @@
     },
     "memory": {
       "strict": {
-        "cases": 3232,
+        "cases": 2912,
         "tp": 13,
         "fp": 7,
-        "tn": 1598,
-        "fn": 1614,
-        "tpr": 0.008,
-        "fpr": 0.0044,
+        "tn": 1438,
+        "fn": 1454,
+        "tpr": 0.0089,
+        "fpr": 0.0048,
         "precision": 0.65,
-        "f1": 0.0158,
-        "youden": 0.0036
+        "f1": 0.0175,
+        "youden": 0.004
       },
       "relaxed": {
-        "cases": 3232,
+        "cases": 2912,
         "tp": 127,
         "fp": 114,
-        "tn": 1491,
-        "fn": 1500,
-        "tpr": 0.0781,
-        "fpr": 0.071,
+        "tn": 1331,
+        "fn": 1340,
+        "tpr": 0.0866,
+        "fpr": 0.0789,
         "precision": 0.527,
-        "f1": 0.136,
-        "youden": 0.007
+        "f1": 0.1487,
+        "youden": 0.0077
       }
     },
     "misconfig": {
       "strict": {
-        "cases": 3642,
-        "tp": 60,
+        "cases": 62,
+        "tp": 0,
         "fp": 0,
-        "tn": 1821,
-        "fn": 1761,
-        "tpr": 0.0329,
+        "tn": 31,
+        "fn": 31,
+        "tpr": 0.0,
         "fpr": 0.0,
-        "precision": 1.0,
-        "f1": 0.0638,
-        "youden": 0.0329
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
       },
       "relaxed": {
-        "cases": 3642,
-        "tp": 180,
-        "fp": 60,
-        "tn": 1761,
-        "fn": 1641,
-        "tpr": 0.0988,
-        "fpr": 0.0329,
-        "precision": 0.75,
-        "f1": 0.1747,
-        "youden": 0.0659
+        "cases": 62,
+        "tp": 1,
+        "fp": 0,
+        "tn": 31,
+        "fn": 30,
+        "tpr": 0.0323,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.0625,
+        "youden": 0.0323
       }
     },
     "pathtraver": {
       "strict": {
-        "cases": 1958,
-        "tp": 166,
-        "fp": 155,
-        "tn": 843,
-        "fn": 794,
-        "tpr": 0.1729,
-        "fpr": 0.1553,
-        "precision": 0.5171,
-        "f1": 0.2592,
-        "youden": 0.0176
+        "cases": 1586,
+        "tp": 137,
+        "fp": 136,
+        "tn": 676,
+        "fn": 637,
+        "tpr": 0.177,
+        "fpr": 0.1675,
+        "precision": 0.5018,
+        "f1": 0.2617,
+        "youden": 0.0095
       },
       "relaxed": {
-        "cases": 1958,
-        "tp": 196,
-        "fp": 181,
-        "tn": 817,
-        "fn": 764,
-        "tpr": 0.2042,
-        "fpr": 0.1814,
-        "precision": 0.5199,
-        "f1": 0.2932,
-        "youden": 0.0228
+        "cases": 1586,
+        "tp": 167,
+        "fp": 162,
+        "tn": 650,
+        "fn": 607,
+        "tpr": 0.2158,
+        "fpr": 0.1995,
+        "precision": 0.5076,
+        "f1": 0.3028,
+        "youden": 0.0163
       }
     },
     "proto": {
@@ -1128,28 +1076,28 @@
     },
     "redirect": {
       "strict": {
-        "cases": 1182,
+        "cases": 928,
         "tp": 11,
         "fp": 7,
-        "tn": 588,
-        "fn": 576,
-        "tpr": 0.0187,
-        "fpr": 0.0118,
+        "tn": 461,
+        "fn": 449,
+        "tpr": 0.0239,
+        "fpr": 0.015,
         "precision": 0.6111,
-        "f1": 0.0364,
-        "youden": 0.007
+        "f1": 0.046,
+        "youden": 0.009
       },
       "relaxed": {
-        "cases": 1182,
+        "cases": 928,
         "tp": 25,
         "fp": 18,
-        "tn": 577,
-        "fn": 562,
-        "tpr": 0.0426,
-        "fpr": 0.0303,
+        "tn": 450,
+        "fn": 435,
+        "tpr": 0.0543,
+        "fpr": 0.0385,
         "precision": 0.5814,
-        "f1": 0.0794,
-        "youden": 0.0123
+        "f1": 0.0994,
+        "youden": 0.0159
       }
     },
     "redos": {
@@ -1206,106 +1154,106 @@
     },
     "secrets": {
       "strict": {
-        "cases": 1232,
-        "tp": 70,
+        "cases": 164,
+        "tp": 1,
         "fp": 0,
-        "tn": 614,
-        "fn": 548,
-        "tpr": 0.1133,
+        "tn": 80,
+        "fn": 83,
+        "tpr": 0.0119,
         "fpr": 0.0,
         "precision": 1.0,
-        "f1": 0.2035,
-        "youden": 0.1133
+        "f1": 0.0235,
+        "youden": 0.0119
       },
       "relaxed": {
-        "cases": 1232,
-        "tp": 72,
-        "fp": 71,
-        "tn": 543,
-        "fn": 546,
-        "tpr": 0.1165,
-        "fpr": 0.1156,
-        "precision": 0.5035,
-        "f1": 0.1892,
-        "youden": 0.0009
+        "cases": 164,
+        "tp": 3,
+        "fp": 2,
+        "tn": 78,
+        "fn": 81,
+        "tpr": 0.0357,
+        "fpr": 0.025,
+        "precision": 0.6,
+        "f1": 0.0674,
+        "youden": 0.0107
       }
     },
     "securecookie": {
       "strict": {
-        "cases": 1216,
+        "cases": 840,
         "tp": 101,
         "fp": 15,
-        "tn": 586,
-        "fn": 514,
-        "tpr": 0.1642,
-        "fpr": 0.025,
+        "tn": 398,
+        "fn": 326,
+        "tpr": 0.2365,
+        "fpr": 0.0363,
         "precision": 0.8707,
-        "f1": 0.2763,
-        "youden": 0.1393
+        "f1": 0.372,
+        "youden": 0.2002
       },
       "relaxed": {
-        "cases": 1216,
+        "cases": 840,
         "tp": 101,
         "fp": 15,
-        "tn": 586,
-        "fn": 514,
-        "tpr": 0.1642,
-        "fpr": 0.025,
+        "tn": 398,
+        "fn": 326,
+        "tpr": 0.2365,
+        "fpr": 0.0363,
         "precision": 0.8707,
-        "f1": 0.2763,
-        "youden": 0.1393
+        "f1": 0.372,
+        "youden": 0.2002
       }
     },
     "sqli": {
       "strict": {
-        "cases": 2143,
-        "tp": 396,
+        "cases": 1615,
+        "tp": 367,
         "fp": 217,
-        "tn": 837,
-        "fn": 693,
-        "tpr": 0.3636,
-        "fpr": 0.2059,
-        "precision": 0.646,
-        "f1": 0.4653,
-        "youden": 0.1578
+        "tn": 573,
+        "fn": 458,
+        "tpr": 0.4448,
+        "fpr": 0.2747,
+        "precision": 0.6284,
+        "f1": 0.5209,
+        "youden": 0.1702
       },
       "relaxed": {
-        "cases": 2143,
-        "tp": 404,
+        "cases": 1615,
+        "tp": 375,
         "fp": 230,
-        "tn": 824,
-        "fn": 685,
-        "tpr": 0.371,
-        "fpr": 0.2182,
-        "precision": 0.6372,
-        "f1": 0.4689,
-        "youden": 0.1528
+        "tn": 560,
+        "fn": 450,
+        "tpr": 0.4545,
+        "fpr": 0.2911,
+        "precision": 0.6198,
+        "f1": 0.5245,
+        "youden": 0.1634
       }
     },
     "ssrf": {
       "strict": {
-        "cases": 1064,
-        "tp": 28,
+        "cases": 910,
+        "tp": 19,
         "fp": 14,
-        "tn": 518,
-        "fn": 504,
-        "tpr": 0.0526,
-        "fpr": 0.0263,
-        "precision": 0.6667,
-        "f1": 0.0976,
-        "youden": 0.0263
+        "tn": 441,
+        "fn": 436,
+        "tpr": 0.0418,
+        "fpr": 0.0308,
+        "precision": 0.5758,
+        "f1": 0.0779,
+        "youden": 0.011
       },
       "relaxed": {
-        "cases": 1064,
-        "tp": 84,
-        "fp": 77,
-        "tn": 455,
-        "fn": 448,
-        "tpr": 0.1579,
-        "fpr": 0.1447,
-        "precision": 0.5217,
-        "f1": 0.2424,
-        "youden": 0.0132
+        "cases": 910,
+        "tp": 66,
+        "fp": 68,
+        "tn": 387,
+        "fn": 389,
+        "tpr": 0.1451,
+        "fpr": 0.1495,
+        "precision": 0.4925,
+        "f1": 0.2241,
+        "youden": -0.0044
       }
     },
     "ssti": {
@@ -1360,56 +1308,30 @@
         "youden": 0.0947
       }
     },
-    "uninit_variable": {
-      "strict": {
-        "cases": 156,
-        "tp": 0,
-        "fp": 0,
-        "tn": 78,
-        "fn": 78,
-        "tpr": 0.0,
-        "fpr": 0.0,
-        "precision": 0.0,
-        "f1": 0.0,
-        "youden": 0.0
-      },
-      "relaxed": {
-        "cases": 156,
-        "tp": 0,
-        "fp": 0,
-        "tn": 78,
-        "fn": 78,
-        "tpr": 0.0,
-        "fpr": 0.0,
-        "precision": 0.0,
-        "f1": 0.0,
-        "youden": 0.0
-      }
-    },
     "weakrand": {
       "strict": {
-        "cases": 1729,
+        "cases": 1651,
         "tp": 258,
         "fp": 0,
-        "tn": 957,
-        "fn": 514,
-        "tpr": 0.3342,
+        "tn": 918,
+        "fn": 475,
+        "tpr": 0.352,
         "fpr": 0.0,
         "precision": 1.0,
-        "f1": 0.501,
-        "youden": 0.3342
+        "f1": 0.5207,
+        "youden": 0.352
       },
       "relaxed": {
-        "cases": 1729,
+        "cases": 1651,
         "tp": 266,
         "fp": 22,
-        "tn": 935,
-        "fn": 506,
-        "tpr": 0.3446,
-        "fpr": 0.023,
+        "tn": 896,
+        "fn": 467,
+        "tpr": 0.3629,
+        "fpr": 0.024,
         "precision": 0.9236,
-        "f1": 0.5019,
-        "youden": 0.3216
+        "f1": 0.5211,
+        "youden": 0.3389
       }
     },
     "xpathi": {
@@ -1440,54 +1362,54 @@
     },
     "xss": {
       "strict": {
-        "cases": 2018,
-        "tp": 318,
-        "fp": 183,
-        "tn": 821,
-        "fn": 696,
-        "tpr": 0.3136,
-        "fpr": 0.1823,
-        "precision": 0.6347,
-        "f1": 0.4198,
-        "youden": 0.1313
+        "cases": 1468,
+        "tp": 289,
+        "fp": 173,
+        "tn": 556,
+        "fn": 450,
+        "tpr": 0.3911,
+        "fpr": 0.2373,
+        "precision": 0.6255,
+        "f1": 0.4813,
+        "youden": 0.1538
       },
       "relaxed": {
-        "cases": 2018,
-        "tp": 341,
-        "fp": 205,
-        "tn": 799,
-        "fn": 673,
-        "tpr": 0.3363,
-        "fpr": 0.2042,
-        "precision": 0.6245,
-        "f1": 0.4372,
-        "youden": 0.1321
+        "cases": 1468,
+        "tp": 312,
+        "fp": 195,
+        "tn": 534,
+        "fn": 427,
+        "tpr": 0.4222,
+        "fpr": 0.2675,
+        "precision": 0.6154,
+        "f1": 0.5008,
+        "youden": 0.1547
       }
     },
     "xxe": {
       "strict": {
-        "cases": 788,
+        "cases": 670,
         "tp": 40,
         "fp": 37,
-        "tn": 363,
-        "fn": 348,
-        "tpr": 0.1031,
-        "fpr": 0.0925,
+        "tn": 304,
+        "fn": 289,
+        "tpr": 0.1216,
+        "fpr": 0.1085,
         "precision": 0.5195,
-        "f1": 0.172,
-        "youden": 0.0106
+        "f1": 0.197,
+        "youden": 0.0131
       },
       "relaxed": {
-        "cases": 788,
+        "cases": 670,
         "tp": 40,
         "fp": 38,
-        "tn": 362,
-        "fn": 348,
-        "tpr": 0.1031,
-        "fpr": 0.095,
+        "tn": 303,
+        "fn": 289,
+        "tpr": 0.1216,
+        "fpr": 0.1114,
         "precision": 0.5128,
-        "f1": 0.1717,
-        "youden": 0.0081
+        "f1": 0.1966,
+        "youden": 0.0101
       }
     }
   },
@@ -1700,58 +1622,6 @@
         "youden": 0.1627
       }
     },
-    "polyglot_extended": {
-      "strict": {
-        "cases": 10240,
-        "tp": 300,
-        "fp": 0,
-        "tn": 5120,
-        "fn": 4820,
-        "tpr": 0.0586,
-        "fpr": 0.0,
-        "precision": 1.0,
-        "f1": 0.1107,
-        "youden": 0.0586
-      },
-      "relaxed": {
-        "cases": 10240,
-        "tp": 420,
-        "fp": 120,
-        "tn": 5000,
-        "fn": 4700,
-        "tpr": 0.082,
-        "fpr": 0.0234,
-        "precision": 0.7778,
-        "f1": 0.1484,
-        "youden": 0.0586
-      }
-    },
-    "polyglot_independent": {
-      "strict": {
-        "cases": 1460,
-        "tp": 170,
-        "fp": 40,
-        "tn": 690,
-        "fn": 560,
-        "tpr": 0.2329,
-        "fpr": 0.0548,
-        "precision": 0.8095,
-        "f1": 0.3617,
-        "youden": 0.1781
-      },
-      "relaxed": {
-        "cases": 1460,
-        "tp": 180,
-        "fp": 70,
-        "tn": 660,
-        "fn": 550,
-        "tpr": 0.2466,
-        "fpr": 0.0959,
-        "precision": 0.72,
-        "f1": 0.3673,
-        "youden": 0.1507
-      }
-    },
     "polyglot_infra_cli": {
       "strict": {
         "cases": 6,
@@ -1776,6 +1646,32 @@
         "precision": 1.0,
         "f1": 0.5,
         "youden": 0.3333
+      }
+    },
+    "polyglot_unique": {
+      "strict": {
+        "cases": 196,
+        "tp": 12,
+        "fp": 2,
+        "tn": 96,
+        "fn": 86,
+        "tpr": 0.1224,
+        "fpr": 0.0204,
+        "precision": 0.8571,
+        "f1": 0.2143,
+        "youden": 0.102
+      },
+      "relaxed": {
+        "cases": 196,
+        "tp": 14,
+        "fp": 4,
+        "tn": 94,
+        "fn": 84,
+        "tpr": 0.1429,
+        "fpr": 0.0408,
+        "precision": 0.7778,
+        "f1": 0.2414,
+        "youden": 0.102
       }
     },
     "real_cve": {
@@ -1832,10 +1728,10 @@
     }
   },
   "performance": {
-    "elapsed_sec": 83.818,
-    "files": 32414,
-    "bytes": 34192798,
-    "files_per_sec": 386.72,
-    "mb_per_sec": 0.408
+    "elapsed_sec": 176.083,
+    "files": 20910,
+    "bytes": 32471612,
+    "files_per_sec": 118.75,
+    "mb_per_sec": 0.184
   }
 }

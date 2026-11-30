@@ -1,0 +1,8 @@
+{
+  "jwt": {
+    "algorithms": [
+      "EdDSA"
+    ],
+    "verify_signature": true
+  }
+}

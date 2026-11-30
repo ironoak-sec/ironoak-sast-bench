@@ -1,5 +1,0 @@
-[session.webhooks]
-cookie_name = "webhooks_sid"
-http_only = false
-secure = false
-same_site = "None"

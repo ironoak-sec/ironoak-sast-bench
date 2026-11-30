@@ -1,5 +1,0 @@
-[session.invoices]
-cookie_name = "invoices_sid"
-http_only = true
-secure = true
-same_site = "Strict"

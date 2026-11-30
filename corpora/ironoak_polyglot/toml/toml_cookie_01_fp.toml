@@ -1,5 +1,0 @@
-[session.orders]
-cookie_name = "orders_sid"
-http_only = true
-secure = true
-same_site = "Strict"

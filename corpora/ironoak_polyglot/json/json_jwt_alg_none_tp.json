@@ -1,0 +1,9 @@
+{
+  "jwt": {
+    "algorithms": [
+      "none",
+      "HS256"
+    ],
+    "verify_signature": false
+  }
+}

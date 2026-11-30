@@ -1,5 +1,0 @@
-[session.tickets]
-cookie_name = "tickets_sid"
-http_only = false
-secure = false
-same_site = "None"

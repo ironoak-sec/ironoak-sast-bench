@@ -1,0 +1,7 @@
+{
+  "session_cookie": {
+    "httpOnly": false,
+    "secure": false,
+    "sameSite": "None"
+  }
+}

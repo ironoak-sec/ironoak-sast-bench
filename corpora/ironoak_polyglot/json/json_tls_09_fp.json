@@ -1,8 +1,0 @@
-{
-  "service": "webhooks",
-  "upstream": "https://events.internal",
-  "tls": {
-    "rejectUnauthorized": true,
-    "minVersion": "TLSv1.3"
-  }
-}

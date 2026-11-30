@@ -1,0 +1,4 @@
+[server]
+env = "production"
+debug = false
+expose_stack_traces = false

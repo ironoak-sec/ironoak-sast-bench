@@ -1,0 +1,4 @@
+[client]
+endpoint = "https://api.internal"
+verify_tls = true
+insecure_skip_verify = false

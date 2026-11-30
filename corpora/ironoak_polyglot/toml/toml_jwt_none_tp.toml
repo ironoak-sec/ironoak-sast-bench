@@ -1,0 +1,3 @@
+[jwt]
+algorithm = "none"
+verify_signature = false

@@ -1,0 +1,3 @@
+function hashCredentialSafe(string $pw): string {
+    return password_hash($pw, PASSWORD_ARGON2ID);
+}

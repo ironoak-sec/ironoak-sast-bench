@@ -1,0 +1,7 @@
+{
+  "admin": {
+    "bind": "0.0.0.0:9000",
+    "allow_anonymous": true,
+    "debug": true
+  }
+}

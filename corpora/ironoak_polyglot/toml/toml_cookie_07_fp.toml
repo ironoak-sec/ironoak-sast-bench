@@ -1,5 +1,0 @@
-[session.catalog]
-cookie_name = "catalog_sid"
-http_only = true
-secure = true
-same_site = "Strict"

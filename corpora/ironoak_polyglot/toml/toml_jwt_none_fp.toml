@@ -1,0 +1,3 @@
+[jwt]
+algorithm = "EdDSA"
+verify_signature = true

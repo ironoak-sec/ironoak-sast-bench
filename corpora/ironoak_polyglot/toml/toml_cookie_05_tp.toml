@@ -1,5 +1,0 @@
-[session.shipments]
-cookie_name = "shipments_sid"
-http_only = false
-secure = false
-same_site = "None"

@@ -1,8 +1,0 @@
-{
-  "service": "devices",
-  "upstream": "https://telemetry.internal",
-  "tls": {
-    "rejectUnauthorized": false,
-    "minVersion": "TLSv1.0"
-  }
-}

@@ -1,8 +1,0 @@
-{
-  "service": "shipments",
-  "upstream": "https://logistics.internal",
-  "tls": {
-    "rejectUnauthorized": false,
-    "minVersion": "TLSv1.0"
-  }
-}

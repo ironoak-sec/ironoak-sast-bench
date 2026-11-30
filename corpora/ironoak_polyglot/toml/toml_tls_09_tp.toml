@@ -1,5 +1,0 @@
-[client.webhooks]
-endpoint = "https://events.internal"
-verify_tls = false
-insecure_skip_verify = true
-min_tls_version = "1.0"

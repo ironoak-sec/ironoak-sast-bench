@@ -1,8 +1,0 @@
-{
-  "service": "orders",
-  "upstream": "https://billing.internal",
-  "tls": {
-    "rejectUnauthorized": true,
-    "minVersion": "TLSv1.3"
-  }
-}

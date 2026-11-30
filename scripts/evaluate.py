@@ -36,7 +36,6 @@ INDEPENDENT_TRACKS: set[str] = {
     "juliet_csharp",
     "castle_c250",
     "ironoak_polyglot",
-    "polyglot_extended",
     "ironoak_challenge",
 }
 
@@ -62,9 +61,10 @@ CWE_FAMILIES: dict[str, set[str]] = {
     "redos": {"1333", "400"},
     "proto": {"1321", "915"},
     "secrets": {"259", "321", "522", "798"},
-    "memory": {"119", "120", "121", "122", "125", "134", "190", "401", "415", "416", "476", "761", "787", "822", "843"},
+    "memory": {"119", "120", "121", "122", "125", "126", "134", "190", "401", "415", "416", "457", "476", "761", "787", "822", "843"},
     "reliability": {"253", "362", "369", "617", "628", "674", "770", "835"},
     "header": {"113", "444"},
+    "loginjection": {"117"},
     "ssti": {"94", "1336"},
     "csrf": {"352"},
 }
@@ -91,6 +91,8 @@ CATEGORY_ALIASES = {
     "headeri": "header",
     "formatstr": "memory",
     "bufover": "memory",
+    "buffer_overread": "memory",
+    "uninit_variable": "memory",
     "uaf": "memory",
     "intover": "memory",
     "hardcoded": "secrets",
@@ -433,34 +435,10 @@ def load_juliet_csharp() -> list[dict[str, Any]]:
     return out
 
 
-def load_polyglot_extended() -> list[dict[str, Any]]:
-    manifest_p = ROOT / "corpora" / "external" / "ironoak-polyglot-extended" / "manifest.json"
-    if not manifest_p.exists():
-        return []
-    data = json.loads(manifest_p.read_text(encoding="utf-8"))
-    out = []
-    for c in data["cases"]:
-        cwe_num = normalize_cwe_num(c["cwe"])
-        out.append({
-            "id": c["id"],
-            "track": "polyglot_extended",
-            "tier": "polyglot_extended",
-            "language": c["language"],
-            "expected_vulnerable": bool(c["expected_vulnerable"]),
-            "cwe": cwe_num,
-            "cwe_family": infer_family(c["cwe_family"], cwe_num),
-            "match_paths": [c["target_file"]],
-            "primary_path": c["target_file"],
-            "description": c["description"],
-        })
-    return out
-
-
 def load_all_cases(tracks: set[str] | None = None) -> list[dict[str, Any]]:
     loaders = {
         "ironoak_challenge": load_ironoak_challenge,
         "ironoak_polyglot": load_ironoak_polyglot,
-        "polyglot_extended": load_polyglot_extended,
         "castle_c250": load_castle_c250,
         "benchproctor": load_benchproctor,
         "juliet_csharp": load_juliet_csharp,

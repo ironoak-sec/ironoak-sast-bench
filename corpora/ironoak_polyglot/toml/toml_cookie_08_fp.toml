@@ -1,5 +1,0 @@
-[session.sessions]
-cookie_name = "sessions_sid"
-http_only = true
-secure = true
-same_site = "Strict"

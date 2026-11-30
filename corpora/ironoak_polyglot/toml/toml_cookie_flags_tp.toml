@@ -1,0 +1,5 @@
+[session]
+cookie_name = "sid"
+http_only = false
+secure = false
+same_site = "None"

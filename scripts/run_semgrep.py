@@ -84,9 +84,6 @@ def main() -> None:
         juliet_cs = ROOT / "corpora" / "external" / "juliet-csharp-split"
         if juliet_cs.exists():
             targets.append(juliet_cs)
-        poly_ext = ROOT / "corpora" / "external" / "ironoak-polyglot-extended"
-        if poly_ext.exists():
-            targets.append(poly_ext)
 
     run_config("semgrep_default", ["p/default"], targets, ROOT / "results" / "semgrep_default.json")
     run_config(

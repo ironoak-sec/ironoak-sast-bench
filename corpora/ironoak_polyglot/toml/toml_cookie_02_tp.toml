@@ -1,5 +1,0 @@
-[session.users]
-cookie_name = "users_sid"
-http_only = false
-secure = false
-same_site = "None"

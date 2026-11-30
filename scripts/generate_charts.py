@@ -54,13 +54,13 @@ def svg_footer(parts: list[str], w: int, h: int, footnote: str) -> str:
 
 
 def chart_owasp_roc_quadrant(tools: dict[str, dict[str, Any]]) -> None:
-    """Strictly Independent Multi-Tool SAST Accuracy Quadrant (31,300 independent cases)."""
+    """Strictly Independent Multi-Tool SAST Accuracy Quadrant (19,796 independent cases)."""
     w, h = 1130, 594
     parts = svg_header(
         w,
         h,
         "Strictly Independent Multi-Tool SAST Accuracy Quadrant (TPR vs. FPR)",
-        "31,300 strictly independent cases (excl. Batou tracks) across 18 Ironoak languages & 21+ frameworks · Strict CWE SARIF 2.1.0",
+        "19,796 strictly independent, zero-padding cases (excl. Batou tracks) across 18 Ironoak languages & 21+ frameworks",
     )
 
     ly = 78
@@ -116,13 +116,13 @@ def chart_owasp_roc_quadrant(tools: dict[str, dict[str, Any]]) -> None:
     # CodeQL Py: (7.9, 15.0)
     plot_specs = [
         ("codeql_java", "CodeQL (Java, 4.2K)", PALETTE["violet"], "diamond", 10, 4),
-        ("batou_with_regex", "Batou --with-regex (18L)", PALETTE["emerald"], "diamond", 10, -4),
-        ("bandit_python", "Bandit (Py, 3.4K)", PALETTE["sky"], "square", 32, 3),
-        ("gosec_go", "Gosec (Go, 1.3K)", PALETTE["rose"], "square", 26, 16),
-        ("batou_default", "Batou default (18L)", PALETTE["teal"], "circle", 14, -10),
-        ("semgrep_default", "Semgrep p/default (18L)", PALETTE["amber"], "circle", 14, 3),
-        ("codeql_js_ts", "CodeQL (JS/TS, 3.2K)", PALETTE["violet"], "diamond", 34, 14),
-        ("codeql_python", "CodeQL (Py, 3.4K)", PALETTE["violet"], "diamond", 24, 24),
+        ("batou_with_regex", "Batou --with-regex (18L)", PALETTE["emerald"], "diamond", 10, 4),
+        ("bandit_python", "Bandit (Py, 3.4K)", PALETTE["sky"], "square", 11, -7),
+        ("batou_default", "Batou default (18L)", PALETTE["teal"], "circle", 11, 3),
+        ("gosec_go", "Gosec (Go, 1.2K)", PALETTE["rose"], "square", 24, 2),
+        ("semgrep_default", "Semgrep p/default (18L)", PALETTE["amber"], "circle", 14, 7),
+        ("codeql_python", "CodeQL (Py, 3.4K)", PALETTE["violet"], "diamond", 16, 10),
+        ("codeql_js_ts", "CodeQL (JS/TS, 2.9K)", PALETTE["violet"], "diamond", 26, 22),
     ]
     for key, label, col, shape, dx, dy in plot_specs:
         m = tools[key]["independent_overall"]["strict"]
@@ -156,13 +156,13 @@ def chart_owasp_roc_quadrant(tools: dict[str, dict[str, Any]]) -> None:
 
     table_rows = [
         ("CodeQL 2.27 (Java, n=4,180)", "codeql_java", PALETTE["violet"]),
+        ("Batou --with-regex (18L, n=19,796)", "batou_with_regex", PALETTE["emerald"]),
         ("Bandit 1.9 (Python, n=3,398)", "bandit_python", PALETTE["sky"]),
-        ("Batou --with-regex (18L, n=31,300)", "batou_with_regex", PALETTE["emerald"]),
-        ("Gosec 2.30 (Go, n=1,328)", "gosec_go", PALETTE["rose"]),
-        ("Batou default (18L, n=31,300)", "batou_default", PALETTE["teal"]),
-        ("CodeQL 2.27 (JS/TS, n=3,166)", "codeql_js_ts", PALETTE["violet"]),
-        ("Semgrep p/default (18L, n=31,300)", "semgrep_default", PALETTE["amber"]),
-        ("Semgrep sec-audit (18L, n=31,300)", "semgrep_security_audit", PALETTE["amber"]),
+        ("Batou default (18L, n=19,796)", "batou_default", PALETTE["teal"]),
+        ("Gosec 2.30 (Go, n=1,220)", "gosec_go", PALETTE["rose"]),
+        ("Semgrep sec-audit (18L, n=19,796)", "semgrep_security_audit", PALETTE["amber"]),
+        ("Semgrep p/default (18L, n=19,796)", "semgrep_default", PALETTE["amber"]),
+        ("CodeQL 2.27 (JS/TS, n=2,902)", "codeql_js_ts", PALETTE["violet"]),
         ("CodeQL 2.27 (Python, n=3,398)", "codeql_python", PALETTE["violet"]),
     ]
     for idx, (lbl, key, col) in enumerate(table_rows):
@@ -180,9 +180,9 @@ def chart_owasp_roc_quadrant(tools: dict[str, dict[str, Any]]) -> None:
         parts.append(f'<text x="{cx + 544}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="10.8" font-weight="700" fill="{col}">{ind["youden"]*100:+6.1f}%</text>')
 
     parts.append(f'<line x1="{cx + 16}" y1="{cy + 360}" x2="{cx + cw - 16}" y2="{cy + 360}" stroke="{PALETTE["border"]}"/>')
-    parts.append(f'<text x="{cx + 16}" y="{cy + 378}" font-family="{FONT}" font-size="9.5" fill="{PALETTE["subtle"]}">No full-stack OSS scanner exceeds +24.4% Youden on 31,300 real-framework independent cases.</text>')
+    parts.append(f'<text x="{cx + 16}" y="{cy + 378}" font-family="{FONT}" font-size="9.5" fill="{PALETTE["subtle"]}">Verified by scripts/audit_benchmark.py: 0 clone padding, 0 unmapped CWEs, 6/6 CodeQL Java POMs.</text>')
 
-    footnote = "Youden J = TPR - FPR · Semgrep run with --no-git-ignore; Batou run with neutral staging; CodeQL Java build-mode=none"
+    footnote = "Youden J = TPR - FPR · CodeQL Java run per-Maven project (6/6); Semgrep --no-git-ignore; Batou neutral staging"
     (CHARTS_DIR / "owasp_roc_quadrant.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
@@ -194,7 +194,7 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
         ("benchproctor", "BenchProctor\n14,012 (21 FWs)"),
         ("juliet_csharp", "Juliet C#\n1,326 (17 CWEs)"),
         ("castle_c250", "CASTLE-C250\n250 C (25 CWEs)"),
-        ("ironoak_polyglot", "Polyglot Core\n1,460 (15 langs)"),
+        ("ironoak_challenge", "Ironoak Challenge\n42 hard multi-file"),
     ]
     series = [
         ("Semgrep p/default", "semgrep_default", PALETTE["amber"]),
@@ -217,7 +217,10 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
         "owasp_java": tools["codeql_java"]["by_track"]["owasp_java"]["strict"]["youden"] * 100.0,
         "owasp_python": tools["codeql_python"]["by_track"]["owasp_python"]["strict"]["youden"] * 100.0,
         "benchproctor": cql_bp_youden,
-        "ironoak_polyglot": tools["codeql_js_ts"]["by_track"]["ironoak_polyglot"]["strict"]["youden"] * 100.0,
+        "ironoak_challenge": (
+            (tools["codeql_python"]["by_track"]["ironoak_challenge"]["strict"]["youden"]
+             + tools["codeql_js_ts"]["by_track"]["ironoak_challenge"]["strict"]["youden"]) / 2.0 * 100.0
+        ),
     }
 
     w = 1080
@@ -263,7 +266,7 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
                     parts.append(f'<text x="{bx + bw / 2:.1f}" y="{top + plot_h - 8}" text-anchor="middle" font-family="{MONO}" font-size="8.8" fill="#94a3b8">n/a</text>')
                     continue
                 j_val = max(0.0, codeql_track_map[tkey])
-                suffix = "*" if tkey in ("benchproctor", "ironoak_polyglot") else ""
+                suffix = "*" if tkey in ("benchproctor", "ironoak_challenge") else ""
             else:
                 j_val = max(0.0, tools[skey]["by_track"][tkey]["strict"]["youden"] * 100.0)
                 suffix = ""
@@ -278,7 +281,7 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
         parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 20}" text-anchor="middle" font-family="{FONT}" font-size="11.3" font-weight="700" fill="{PALETTE["text"]}">{escape(l1)}</text>')
         parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 36}" text-anchor="middle" font-family="{FONT}" font-size="10" fill="{PALETTE["subtle"]}">{escape(l2)}</text>')
 
-    footnote = "*CodeQL BenchProctor combines its Java/JS/TS/Py subsets (6,480 cases); Polyglot covers JS/TS (280, 0% FPR)."
+    footnote = "*CodeQL BenchProctor combines per-Maven Java (+18.8%), Py (+9.8%), JS/TS (+8.2%); Challenge averages Py & JS/TS."
     (CHARTS_DIR / "semgrep_challenge_gaps.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
@@ -308,8 +311,8 @@ def chart_language_heatmap(tools: dict[str, dict[str, Any]]) -> None:
     parts = svg_header(
         w,
         h,
-        "18-Language Coverage & Blind-Spot Matrix Across 32,390 Cases (5 SAST Tools)",
-        "Strict CWE Youden J (%) per Ironoak language (1,400–4,200 cases/lang) · Gray = unsupported · Red = <=0% · Teal = stronger",
+        "18-Language Coverage & Blind-Spot Matrix Across 20,886 Zero-Padding Cases",
+        "Strict CWE Youden J (%) per Ironoak language · Gray = unsupported · Red = <=0% · Teal = stronger",
     )
 
     for ci, (cname, _) in enumerate(cols):
@@ -390,7 +393,7 @@ def chart_corpus_overview(sg_def: dict[str, Any]) -> None:
         w,
         h,
         f"ironoak-sast-bench Ground-Truth Corpus Coverage ({tot_all:,} Cases · All 18 Ironoak Languages)",
-        "31,300 strictly independent cases (BenchProctor 14K + Extended 10.2K + OWASP 4K + Polyglot 1.5K + Juliet C# 1.3K + CASTLE 250) + 1,090 Batou",
+        "19,796 strictly independent, zero-clone cases (BenchProctor 14K + OWASP 4K + Juliet C# 1.3K + CASTLE 250 + Unique Polyglot/Challenge) + 1,090 Batou",
     )
 
     ly = 78
@@ -422,7 +425,7 @@ def chart_corpus_overview(sg_def: dict[str, Any]) -> None:
         parts.append(f'<rect x="{left + max(vw, 2.0):.1f}" y="{y + 5}" width="{max(sw, 2.0):.1f}" height="15" rx="2.5" fill="{PALETTE["teal"]}" opacity="0.85"/>')
         parts.append(f'<text x="{left + max(vw, 2.0) + max(sw, 2.0) + 8:.1f}" y="{y + 17}" font-family="{MONO}" font-size="10.2" font-weight="600" fill="{PALETTE["muted"]}">{tot:,} ({vuln:,}V / {safe:,}S)</text>')
 
-    footnote = "Every single Ironoak language has 1,400–4,200 labeled TP/FP cases · All 10 tracks scored via unified SARIF 2.1.0"
+    footnote = "Zero rename-clone padding: 10 major languages at 1,346–4,200 upstream cases; 7 config/ASM/query modes at 20–26 unique cases"
     (CHARTS_DIR / "corpus_overview.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
@@ -443,7 +446,7 @@ def main() -> None:
     chart_track_comparison(tools)
     chart_language_heatmap(tools)
     chart_corpus_overview(tools["semgrep_default"])
-    print("Generated 4 multi-tool 32,390-case 18-language SVG charts in", CHARTS_DIR)
+    print("Generated 4 multi-tool 20,886-case 18-language SVG charts in", CHARTS_DIR)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,3 @@
+[cors]
+allow_origin = "https://app.internal"
+allow_credentials = true

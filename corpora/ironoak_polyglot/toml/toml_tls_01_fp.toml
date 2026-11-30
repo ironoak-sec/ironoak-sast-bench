@@ -1,5 +1,0 @@
-[client.orders]
-endpoint = "https://billing.internal"
-verify_tls = true
-insecure_skip_verify = false
-min_tls_version = "1.3"

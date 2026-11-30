@@ -1022,10 +1022,10 @@
     }
   },
   "performance": {
-    "elapsed_sec": 0.0,
+    "elapsed_sec": 1.77,
     "files": 7312,
     "bytes": 6141860,
-    "files_per_sec": 7312000000.0,
-    "mb_per_sec": 6141860.0
+    "files_per_sec": 4131.07,
+    "mb_per_sec": 3.47
   }
 }

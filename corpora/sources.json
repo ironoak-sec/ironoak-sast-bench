@@ -37,6 +37,13 @@
       "description": "24 strictly unique Dockerfile TP/FP cases (12/12) covering container secrets, TLS bypass, curl|sh supply-chain risks, sudo NOPASSWD, chmod 777, and multi-stage secret leaks."
     },
     {
+      "id": "ironoak-aws-cdk",
+      "kind": "in_repo",
+      "license": "MIT",
+      "path": "corpora/ironoak_aws_cdk",
+      "description": "100 strictly unique programmatic AWS CDK v2 IaC TP/FP cases (60 TypeScript aws-cdk-lib + 40 Python aws_cdk) aligned with cdk-nag AwsSolutions rules across S3, EC2/SG, IAM, RDS, KMS, SQS, SNS, Lambda, API Gateway, CloudFront, EKS, ECS, CodeBuild, DynamoDB, EFS, ALB, CloudTrail, Cognito, ECR, OpenSearch, Kinesis, Logs, and Redshift."
+    },
+    {
       "id": "castle-c250",
       "kind": "vendored_mit",
       "repository": "https://github.com/CASTLE-Benchmark/CASTLE-Benchmark.git",

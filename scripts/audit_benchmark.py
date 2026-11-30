@@ -47,7 +47,7 @@ def audit() -> int:
     print(f"[PASS] 1. Corpus integrity: unique IDs, all files exist, all {len(by_lang)} languages have TP & TN")
 
     # 2. Structural Uniqueness Gate on authored suites
-    for track in ("ironoak_polyglot", "ironoak_challenge", "ironoak_kotlin", "ironoak_swift", "ironoak_dockerfile"):
+    for track in ("ironoak_polyglot", "ironoak_challenge", "ironoak_kotlin", "ironoak_swift", "ironoak_dockerfile", "ironoak_aws_cdk"):
         t_cases = [c for c in cases if c["track"] == track]
         per_lang_raw: dict[str, int] = Counter()
         per_lang_norm: dict[str, set[str]] = defaultdict(set)

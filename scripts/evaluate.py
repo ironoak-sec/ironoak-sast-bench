@@ -49,6 +49,7 @@ INDEPENDENT_TRACKS: set[str] = {
     "ironoak_kotlin",
     "ironoak_swift",
     "ironoak_dockerfile",
+    "ironoak_aws_cdk",
 }
 
 # Canonical CWE equivalence families (matching OWASP Benchmark + MITRE CWE parent/child relations)
@@ -521,6 +522,7 @@ def load_all_cases(tracks: set[str] | None = None) -> list[dict[str, Any]]:
         "ironoak_kotlin": lambda: load_in_repo_suite("ironoak_kotlin"),
         "ironoak_swift": lambda: load_in_repo_suite("ironoak_swift"),
         "ironoak_dockerfile": lambda: load_in_repo_suite("ironoak_dockerfile"),
+        "ironoak_aws_cdk": lambda: load_in_repo_suite("ironoak_aws_cdk"),
         "castle_c250": load_castle_c250,
         "benchproctor": load_benchproctor,
         "juliet_csharp": load_juliet_csharp,
@@ -559,7 +561,7 @@ def normalize_sarif_path(uri: str) -> str:
         p = p[idx:]
     elif any(
         p.startswith(prefix)
-        for prefix in ("ironoak_challenge/", "ironoak_polyglot/", "ironoak_kotlin/", "ironoak_swift/", "ironoak_dockerfile/", "castle_c250/", "batou/", "external/")
+        for prefix in ("ironoak_challenge/", "ironoak_polyglot/", "ironoak_kotlin/", "ironoak_swift/", "ironoak_dockerfile/", "ironoak_aws_cdk/", "castle_c250/", "batou/", "external/")
     ):
         p = "corpora/" + p
     return p

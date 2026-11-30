@@ -1,0 +1,1308 @@
+{
+  "schema_version": 1,
+  "corpus": "ironoak_aws_cdk",
+  "license": "MIT",
+  "total_cases": 100,
+  "cases": [
+    {
+      "id": "ironoak_aws_cdk/cdk_01_s3_public_read_bucket_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-732",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_01_s3_public_read_bucket_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_01_s3_public_read_bucket_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): S3 Bucket with publicReadAccess and unrestricted BlockPublicAccess"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_01_s3_public_read_bucket_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-732",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_01_s3_public_read_bucket_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_01_s3_public_read_bucket_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): S3 Bucket with publicReadAccess and unrestricted BlockPublicAccess"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_02_s3_missing_ssl_enforcement_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-319",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_02_s3_missing_ssl_enforcement_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_02_s3_missing_ssl_enforcement_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): S3 Bucket allowing plaintext HTTP transport (enforceSSL: false)"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_02_s3_missing_ssl_enforcement_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-319",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_02_s3_missing_ssl_enforcement_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_02_s3_missing_ssl_enforcement_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): S3 Bucket allowing plaintext HTTP transport (enforceSSL: false)"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_03_s3_unencrypted_bucket_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_03_s3_unencrypted_bucket_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_03_s3_unencrypted_bucket_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): S3 Bucket configured with BucketEncryption.UNENCRYPTED"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_03_s3_unencrypted_bucket_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_03_s3_unencrypted_bucket_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_03_s3_unencrypted_bucket_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): S3 Bucket configured with BucketEncryption.UNENCRYPTED"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_04_ec2_sg_open_ssh_world_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_04_ec2_sg_open_ssh_world_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_04_ec2_sg_open_ssh_world_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): EC2 SecurityGroup allowing SSH port 22 from 0.0.0.0/0"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_04_ec2_sg_open_ssh_world_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_04_ec2_sg_open_ssh_world_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_04_ec2_sg_open_ssh_world_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): EC2 SecurityGroup allowing SSH port 22 from 0.0.0.0/0"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_05_ec2_sg_open_all_traffic_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_05_ec2_sg_open_all_traffic_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_05_ec2_sg_open_all_traffic_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): EC2 SecurityGroup allowing all ports from any IPv4 and IPv6 address"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_05_ec2_sg_open_all_traffic_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_05_ec2_sg_open_all_traffic_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_05_ec2_sg_open_all_traffic_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): EC2 SecurityGroup allowing all ports from any IPv4 and IPv6 address"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_06_ec2_imdsv1_unencrypted_ebs_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_06_ec2_imdsv1_unencrypted_ebs_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_06_ec2_imdsv1_unencrypted_ebs_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): EC2 Instance allowing IMDSv1 and unencrypted EBS root volume"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_06_ec2_imdsv1_unencrypted_ebs_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_06_ec2_imdsv1_unencrypted_ebs_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_06_ec2_imdsv1_unencrypted_ebs_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): EC2 Instance allowing IMDSv1 and unencrypted EBS root volume"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_07_iam_wildcard_admin_policy_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_07_iam_wildcard_admin_policy_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_07_iam_wildcard_admin_policy_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): IAM PolicyStatement granting wildcard actions '*' on all resources '*'"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_07_iam_wildcard_admin_policy_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_07_iam_wildcard_admin_policy_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_07_iam_wildcard_admin_policy_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): IAM PolicyStatement granting wildcard actions '*' on all resources '*'"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_08_iam_wildcard_trust_principal_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-285",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_08_iam_wildcard_trust_principal_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_08_iam_wildcard_trust_principal_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): IAM Role trust policy allowing AnyPrincipal ('*') to assume role"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_08_iam_wildcard_trust_principal_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-285",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_08_iam_wildcard_trust_principal_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_08_iam_wildcard_trust_principal_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): IAM Role trust policy allowing AnyPrincipal ('*') to assume role"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_09_rds_public_unencrypted_db_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_09_rds_public_unencrypted_db_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_09_rds_public_unencrypted_db_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): RDS DatabaseInstance publicly accessible and unencrypted with hardcoded password"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_09_rds_public_unencrypted_db_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_09_rds_public_unencrypted_db_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_09_rds_public_unencrypted_db_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): RDS DatabaseInstance publicly accessible and unencrypted with hardcoded password"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_10_kms_key_rotation_disabled_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-326",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_10_kms_key_rotation_disabled_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_10_kms_key_rotation_disabled_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): KMS Customer Managed Key with automatic key rotation disabled"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_10_kms_key_rotation_disabled_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-326",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_10_kms_key_rotation_disabled_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_10_kms_key_rotation_disabled_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): KMS Customer Managed Key with automatic key rotation disabled"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_11_sqs_unencrypted_queue_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_11_sqs_unencrypted_queue_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_11_sqs_unencrypted_queue_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): SQS Queue configured with QueueEncryption.UNENCRYPTED and no SSL enforcement"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_11_sqs_unencrypted_queue_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_11_sqs_unencrypted_queue_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_11_sqs_unencrypted_queue_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): SQS Queue configured with QueueEncryption.UNENCRYPTED and no SSL enforcement"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_12_sns_unencrypted_topic_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_12_sns_unencrypted_topic_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_12_sns_unencrypted_topic_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): SNS Topic without KMS encryption and allowing non-SSL subscribers"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_12_sns_unencrypted_topic_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_12_sns_unencrypted_topic_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_12_sns_unencrypted_topic_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): SNS Topic without KMS encryption and allowing non-SSL subscribers"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_13_codebuild_public_privileged_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_13_codebuild_public_privileged_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_13_codebuild_public_privileged_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): CodeBuild Project with public build badge and privileged root container mode"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_13_codebuild_public_privileged_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_13_codebuild_public_privileged_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_13_codebuild_public_privileged_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): CodeBuild Project with public build badge and privileged root container mode"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_14_lambda_hardcoded_secret_env_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_14_lambda_hardcoded_secret_env_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_14_lambda_hardcoded_secret_env_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): Lambda Function embedding hardcoded API secret and DB password in environment"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_14_lambda_hardcoded_secret_env_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_14_lambda_hardcoded_secret_env_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_14_lambda_hardcoded_secret_env_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): Lambda Function embedding hardcoded API secret and DB password in environment"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_15_lambda_public_function_url_none_auth_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-306",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_15_lambda_public_function_url_none_auth_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_15_lambda_public_function_url_none_auth_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): Lambda Function URL exposed publicly with FunctionUrlAuthType.NONE and wildcard CORS"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_15_lambda_public_function_url_none_auth_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-306",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_15_lambda_public_function_url_none_auth_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_15_lambda_public_function_url_none_auth_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): Lambda Function URL exposed publicly with FunctionUrlAuthType.NONE and wildcard CORS"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_16_apigw_unauthenticated_method_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-306",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_16_apigw_unauthenticated_method_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_16_apigw_unauthenticated_method_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): API Gateway REST endpoint configured with AuthorizationType.NONE"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_16_apigw_unauthenticated_method_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-306",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_16_apigw_unauthenticated_method_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_16_apigw_unauthenticated_method_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): API Gateway REST endpoint configured with AuthorizationType.NONE"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_17_cloudfront_allow_http_weak_tls_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-319",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_17_cloudfront_allow_http_weak_tls_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_17_cloudfront_allow_http_weak_tls_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): CloudFront Distribution allowing plaintext HTTP and TLS 1.0"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_17_cloudfront_allow_http_weak_tls_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-319",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_17_cloudfront_allow_http_weak_tls_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_17_cloudfront_allow_http_weak_tls_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): CloudFront Distribution allowing plaintext HTTP and TLS 1.0"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_18_eks_public_cluster_endpoint_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_18_eks_public_cluster_endpoint_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_18_eks_public_cluster_endpoint_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): EKS Cluster with unrestricted public API server endpoint and no control plane logging"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_18_eks_public_cluster_endpoint_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_18_eks_public_cluster_endpoint_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_18_eks_public_cluster_endpoint_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): EKS Cluster with unrestricted public API server endpoint and no control plane logging"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_19_ecs_privileged_root_container_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_19_ecs_privileged_root_container_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_19_ecs_privileged_root_container_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): ECS TaskDefinition running privileged root container with writable rootfs"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_19_ecs_privileged_root_container_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_19_ecs_privileged_root_container_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_19_ecs_privileged_root_container_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): ECS TaskDefinition running privileged root container with writable rootfs"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_20_dynamodb_no_pitr_cmk_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_20_dynamodb_no_pitr_cmk_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_20_dynamodb_no_pitr_cmk_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): DynamoDB Table with default AWS-owned encryption and PITR disabled"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_20_dynamodb_no_pitr_cmk_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_20_dynamodb_no_pitr_cmk_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_20_dynamodb_no_pitr_cmk_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): DynamoDB Table with default AWS-owned encryption and PITR disabled"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_21_efs_unencrypted_filesystem_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_21_efs_unencrypted_filesystem_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_21_efs_unencrypted_filesystem_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): EFS FileSystem created with encrypted: false"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_21_efs_unencrypted_filesystem_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_21_efs_unencrypted_filesystem_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_21_efs_unencrypted_filesystem_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): EFS FileSystem created with encrypted: false"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_22_alb_plaintext_http_listener_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-319",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_22_alb_plaintext_http_listener_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_22_alb_plaintext_http_listener_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): Internet-facing ApplicationLoadBalancer forwarding cleartext HTTP port 80"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_22_alb_plaintext_http_listener_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-319",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_22_alb_plaintext_http_listener_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_22_alb_plaintext_http_listener_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): Internet-facing ApplicationLoadBalancer forwarding cleartext HTTP port 80"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_23_cloudtrail_no_validation_unencrypted_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-778",
+      "cwe_family": "logging",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_23_cloudtrail_no_validation_unencrypted_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_23_cloudtrail_no_validation_unencrypted_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): CloudTrail Trail with log file validation disabled and single-region only"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_23_cloudtrail_no_validation_unencrypted_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-778",
+      "cwe_family": "logging",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_23_cloudtrail_no_validation_unencrypted_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_23_cloudtrail_no_validation_unencrypted_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): CloudTrail Trail with log file validation disabled and single-region only"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_24_cognito_weak_password_no_mfa_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-521",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_24_cognito_weak_password_no_mfa_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_24_cognito_weak_password_no_mfa_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): Cognito UserPool with weak 6-char password policy and MFA disabled"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_24_cognito_weak_password_no_mfa_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-521",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_24_cognito_weak_password_no_mfa_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_24_cognito_weak_password_no_mfa_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): Cognito UserPool with weak 6-char password policy and MFA disabled"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_25_ecr_mutable_no_scan_unencrypted_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-693",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_25_ecr_mutable_no_scan_unencrypted_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_25_ecr_mutable_no_scan_unencrypted_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): ECR Repository with mutable image tags and imageScanOnPush disabled"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_25_ecr_mutable_no_scan_unencrypted_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-693",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_25_ecr_mutable_no_scan_unencrypted_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_25_ecr_mutable_no_scan_unencrypted_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): ECR Repository with mutable image tags and imageScanOnPush disabled"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_26_opensearch_unencrypted_no_https_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_26_opensearch_unencrypted_no_https_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_26_opensearch_unencrypted_no_https_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): OpenSearch Domain without encryption at rest, node-to-node encryption, or HTTPS"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_26_opensearch_unencrypted_no_https_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_26_opensearch_unencrypted_no_https_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_26_opensearch_unencrypted_no_https_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): OpenSearch Domain without encryption at rest, node-to-node encryption, or HTTPS"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_27_kinesis_unencrypted_stream_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_27_kinesis_unencrypted_stream_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_27_kinesis_unencrypted_stream_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): Kinesis Stream configured with StreamEncryption.UNENCRYPTED"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_27_kinesis_unencrypted_stream_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_27_kinesis_unencrypted_stream_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_27_kinesis_unencrypted_stream_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): Kinesis Stream configured with StreamEncryption.UNENCRYPTED"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_28_logs_unencrypted_loggroup_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_28_logs_unencrypted_loggroup_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_28_logs_unencrypted_loggroup_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): CloudWatch LogGroup without KMS encryption or retention policy"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_28_logs_unencrypted_loggroup_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_28_logs_unencrypted_loggroup_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_28_logs_unencrypted_loggroup_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): CloudWatch LogGroup without KMS encryption or retention policy"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_29_cfn_escape_hatch_public_sg_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_29_cfn_escape_hatch_public_sg_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_29_cfn_escape_hatch_public_sg_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): L1 CfnSecurityGroup exposing RDP port 3389 to 0.0.0.0/0"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_29_cfn_escape_hatch_public_sg_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_29_cfn_escape_hatch_public_sg_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_29_cfn_escape_hatch_public_sg_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): L1 CfnSecurityGroup exposing RDP port 3389 to 0.0.0.0/0"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_30_redshift_public_unencrypted_tp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_30_redshift_public_unencrypted_tp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_30_redshift_public_unencrypted_tp.ts"
+      ],
+      "description": "AWS CDK typescript (tp): L1 Redshift CfnCluster publicly accessible and unencrypted with hardcoded password"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_30_redshift_public_unencrypted_fp",
+      "language": "typescript",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_30_redshift_public_unencrypted_fp.ts",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_30_redshift_public_unencrypted_fp.ts"
+      ],
+      "description": "AWS CDK typescript (fp): L1 Redshift CfnCluster publicly accessible and unencrypted with hardcoded password"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_31_py_s3_public_bucket_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-732",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_31_py_s3_public_bucket_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_31_py_s3_public_bucket_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK S3 Bucket with public_read_access=True and enforce_ssl=False"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_31_py_s3_public_bucket_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-732",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_31_py_s3_public_bucket_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_31_py_s3_public_bucket_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK S3 Bucket with public_read_access=True and enforce_ssl=False"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_32_py_s3_unencrypted_bucket_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_32_py_s3_unencrypted_bucket_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_32_py_s3_unencrypted_bucket_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK S3 Bucket using BucketEncryption.UNENCRYPTED"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_32_py_s3_unencrypted_bucket_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_32_py_s3_unencrypted_bucket_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_32_py_s3_unencrypted_bucket_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK S3 Bucket using BucketEncryption.UNENCRYPTED"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_33_py_ec2_sg_open_ssh_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_33_py_ec2_sg_open_ssh_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_33_py_ec2_sg_open_ssh_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK EC2 SecurityGroup exposing SSH 22 to 0.0.0.0/0"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_33_py_ec2_sg_open_ssh_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_33_py_ec2_sg_open_ssh_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_33_py_ec2_sg_open_ssh_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK EC2 SecurityGroup exposing SSH 22 to 0.0.0.0/0"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_34_py_ec2_sg_open_postgres_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_34_py_ec2_sg_open_postgres_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_34_py_ec2_sg_open_postgres_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK EC2 SecurityGroup exposing PostgreSQL 5432 to internet"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_34_py_ec2_sg_open_postgres_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_34_py_ec2_sg_open_postgres_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_34_py_ec2_sg_open_postgres_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK EC2 SecurityGroup exposing PostgreSQL 5432 to internet"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_35_py_iam_wildcard_policy_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_35_py_iam_wildcard_policy_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_35_py_iam_wildcard_policy_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK IAM PolicyStatement granting '*' actions on '*' resources"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_35_py_iam_wildcard_policy_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_35_py_iam_wildcard_policy_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_35_py_iam_wildcard_policy_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK IAM PolicyStatement granting '*' actions on '*' resources"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_36_py_iam_any_principal_trust_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-285",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_36_py_iam_any_principal_trust_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_36_py_iam_any_principal_trust_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK IAM Role assumable by AnyPrincipal with PowerUserAccess"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_36_py_iam_any_principal_trust_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-285",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_36_py_iam_any_principal_trust_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_36_py_iam_any_principal_trust_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK IAM Role assumable by AnyPrincipal with PowerUserAccess"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_37_py_rds_public_unencrypted_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_37_py_rds_public_unencrypted_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_37_py_rds_public_unencrypted_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK RDS DatabaseInstance publicly_accessible=True and storage_encrypted=False"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_37_py_rds_public_unencrypted_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_37_py_rds_public_unencrypted_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_37_py_rds_public_unencrypted_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK RDS DatabaseInstance publicly_accessible=True and storage_encrypted=False"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_38_py_kms_no_rotation_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-326",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_38_py_kms_no_rotation_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_38_py_kms_no_rotation_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK KMS Key with enable_key_rotation=False"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_38_py_kms_no_rotation_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-326",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_38_py_kms_no_rotation_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_38_py_kms_no_rotation_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK KMS Key with enable_key_rotation=False"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_39_py_sqs_unencrypted_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_39_py_sqs_unencrypted_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_39_py_sqs_unencrypted_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK SQS Queue with QueueEncryption.UNENCRYPTED and enforce_ssl=False"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_39_py_sqs_unencrypted_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_39_py_sqs_unencrypted_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_39_py_sqs_unencrypted_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK SQS Queue with QueueEncryption.UNENCRYPTED and enforce_ssl=False"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_40_py_sns_unencrypted_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_40_py_sns_unencrypted_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_40_py_sns_unencrypted_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK SNS Topic without KMS encryption or SSL enforcement"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_40_py_sns_unencrypted_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_40_py_sns_unencrypted_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_40_py_sns_unencrypted_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK SNS Topic without KMS encryption or SSL enforcement"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_41_py_lambda_hardcoded_secrets_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_41_py_lambda_hardcoded_secrets_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_41_py_lambda_hardcoded_secrets_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK Lambda Function with hardcoded AWS key and API secret in environment"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_41_py_lambda_hardcoded_secrets_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_41_py_lambda_hardcoded_secrets_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_41_py_lambda_hardcoded_secrets_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK Lambda Function with hardcoded AWS key and API secret in environment"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_42_py_lambda_url_unauth_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-306",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_42_py_lambda_url_unauth_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_42_py_lambda_url_unauth_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK Lambda Function URL with FunctionUrlAuthType.NONE"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_42_py_lambda_url_unauth_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-306",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_42_py_lambda_url_unauth_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_42_py_lambda_url_unauth_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK Lambda Function URL with FunctionUrlAuthType.NONE"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_43_py_apigw_open_method_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-306",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_43_py_apigw_open_method_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_43_py_apigw_open_method_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK API Gateway method with AuthorizationType.NONE"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_43_py_apigw_open_method_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-306",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_43_py_apigw_open_method_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_43_py_apigw_open_method_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK API Gateway method with AuthorizationType.NONE"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_44_py_cloudfront_cleartext_http_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-319",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_44_py_cloudfront_cleartext_http_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_44_py_cloudfront_cleartext_http_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK CloudFront Distribution allowing HTTP and TLS 1.0"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_44_py_cloudfront_cleartext_http_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-319",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_44_py_cloudfront_cleartext_http_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_44_py_cloudfront_cleartext_http_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK CloudFront Distribution allowing HTTP and TLS 1.0"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_45_py_ecs_privileged_container_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_45_py_ecs_privileged_container_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_45_py_ecs_privileged_container_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK ECS container running privileged as root with writable filesystem"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_45_py_ecs_privileged_container_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_45_py_ecs_privileged_container_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_45_py_ecs_privileged_container_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK ECS container running privileged as root with writable filesystem"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_46_py_eks_public_cluster_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_46_py_eks_public_cluster_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_46_py_eks_public_cluster_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK EKS Cluster with public endpoint access and no audit logging"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_46_py_eks_public_cluster_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-284",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_46_py_eks_public_cluster_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_46_py_eks_public_cluster_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK EKS Cluster with public endpoint access and no audit logging"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_47_py_codebuild_privileged_public_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_47_py_codebuild_privileged_public_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_47_py_codebuild_privileged_public_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK CodeBuild project with public badge and privileged mode"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_47_py_codebuild_privileged_public_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_47_py_codebuild_privileged_public_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_47_py_codebuild_privileged_public_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK CodeBuild project with public badge and privileged mode"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_48_py_efs_unencrypted_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_48_py_efs_unencrypted_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_48_py_efs_unencrypted_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK EFS FileSystem with encrypted=False"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_48_py_efs_unencrypted_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-311",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_48_py_efs_unencrypted_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_48_py_efs_unencrypted_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK EFS FileSystem with encrypted=False"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_49_py_cloudtrail_disabled_validation_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-778",
+      "cwe_family": "logging",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_49_py_cloudtrail_disabled_validation_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_49_py_cloudtrail_disabled_validation_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK CloudTrail Trail with log file validation disabled"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_49_py_cloudtrail_disabled_validation_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-778",
+      "cwe_family": "logging",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_49_py_cloudtrail_disabled_validation_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_49_py_cloudtrail_disabled_validation_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK CloudTrail Trail with log file validation disabled"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_50_py_ecr_mutable_no_scan_tp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": true,
+      "cwe": "CWE-693",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_50_py_ecr_mutable_no_scan_tp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_50_py_ecr_mutable_no_scan_tp.py"
+      ],
+      "description": "AWS CDK python (tp): Python CDK ECR Repository with mutable tags and scan-on-push disabled"
+    },
+    {
+      "id": "ironoak_aws_cdk/cdk_50_py_ecr_mutable_no_scan_fp",
+      "language": "python",
+      "tier": "ironoak_aws_cdk",
+      "expected_vulnerable": false,
+      "cwe": "CWE-693",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_aws_cdk/cdk_50_py_ecr_mutable_no_scan_fp.py",
+      "files": [
+        "corpora/ironoak_aws_cdk/cdk_50_py_ecr_mutable_no_scan_fp.py"
+      ],
+      "description": "AWS CDK python (fp): Python CDK ECR Repository with mutable tags and scan-on-push disabled"
+    }
+  ]
+}

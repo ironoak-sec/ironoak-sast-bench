@@ -465,7 +465,7 @@ def chart_per_language_quadrants(tools: dict[str, dict[str, Any]]) -> None:
 
 
 def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
-    """Multi-tool Youden J comparison across 10 Strictly Independent upstream/authored tracks (True Defaults)."""
+    """Multi-tool Youden J comparison across 11 Strictly Independent upstream/authored tracks (True Defaults)."""
     tracks = [
         ("owasp_java", "OWASP Java\n2,740"),
         ("owasp_python", "OWASP Py\n1,230"),
@@ -475,6 +475,7 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
         ("kics_json", "KICS JSON\n1,858"),
         ("kics_yaml", "KICS YAML\n2,864"),
         ("kics_dockerfile", "KICS Docker\n266"),
+        ("ironoak_aws_cdk", "AWS CDK\n100 (TS+Py)"),
         ("ironoak_kotlin", "Kotlin\n140"),
         ("ironoak_swift", "Swift\n120"),
     ]
@@ -502,13 +503,17 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
         "owasp_python": tools["codeql_python"]["by_track"]["owasp_python"]["strict"]["youden"] * 100.0,
         "benchproctor": cql_bp_youden,
         "juliet_csharp": tools["codeql_csharp"]["by_track"]["juliet_csharp"]["strict"]["youden"] * 100.0,
+        "ironoak_aws_cdk": (
+            (tools["codeql_js_ts"]["by_track"]["ironoak_aws_cdk"]["strict"]["youden"] * 60.0
+             + tools["codeql_python"]["by_track"]["ironoak_aws_cdk"]["strict"]["youden"] * 40.0)
+        ),
         "ironoak_kotlin": tools["codeql_kotlin"]["by_track"]["ironoak_kotlin"]["strict"]["youden"] * 100.0,
         "ironoak_swift": tools["codeql_swift"]["by_track"]["ironoak_swift"]["strict"]["youden"] * 100.0,
     }
 
     bearer_track_map = {
         k: tools["bearer"]["by_track"][k]["strict"]["youden"] * 100.0
-        for k in ("owasp_java", "owasp_python", "benchproctor")
+        for k in ("owasp_java", "owasp_python", "benchproctor", "ironoak_aws_cdk")
         if k in tools["bearer"]["by_track"]
     }
 
@@ -519,9 +524,10 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
         "kics_json": tools["checkov_iac"]["by_track"]["kics_json"]["strict"]["youden"] * 100.0,
         "kics_yaml": tools["checkov_iac"]["by_track"]["kics_yaml"]["strict"]["youden"] * 100.0,
         "kics_dockerfile": tools["trivy_iac"]["by_track"]["kics_dockerfile"]["strict"]["youden"] * 100.0,
+        "ironoak_aws_cdk": 0.0,
     }
 
-    w = 1240
+    w = 1260
     h = 484
     left = 60
     right = 24
@@ -533,8 +539,8 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
     parts = svg_header(
         w,
         h,
-        "Generalization Collapse Across 10 Strictly Independent Tracks (True Defaults)",
-        "Out-of-the-box engines drop sharply from OWASP servlets to BenchProctor (15.4K, incl. Ruby), KICS (7.2K, incl. Dockerfile), Kotlin, and Swift",
+        "Generalization Collapse Across 11 Strictly Independent Tracks (True Defaults)",
+        "Out-of-the-box engines drop sharply on BenchProctor (15.4K), KICS IaC (7.2K), AWS CDK v2 (0%–4% static!), Kotlin, and Swift",
     )
 
     ly = 78
@@ -587,7 +593,7 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
         parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 20}" text-anchor="middle" font-family="{FONT}" font-size="10.8" font-weight="700" fill="{PALETTE["text"]}">{escape(l1)}</text>')
         parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 36}" text-anchor="middle" font-family="{FONT}" font-size="9.5" fill="{PALETTE["subtle"]}">{escape(l2)}</text>')
 
-    footnote = "*Best Specialist: Bandit (OWASP Py), Ruff (BenchProctor Py), Checkov (KICS HCL/JSON/YAML), Trivy (KICS Dockerfile)"
+    footnote = "*Best Specialist: Bandit (OWASP Py), Ruff (BenchProctor Py / AWS CDK Py), Checkov (KICS HCL/JSON/YAML & CDK), Trivy (KICS Dockerfile)"
     (CHARTS_DIR / "semgrep_challenge_gaps.svg").write_text(svg_footer(parts, w, h, footnote))
 
 

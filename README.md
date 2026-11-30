@@ -1,6 +1,6 @@
 # Ironoak SAST Benchmark Suite (`ironoak-sast-bench`)
 
-> **A reproducible, SARIF 2.1.0–native polyglot SAST benchmark spanning ALL 23 Ironoak languages — 35,736 zero-clone TP/FP cases (34,646 strictly independent) evaluated head-to-head across 25 open-source SAST engines as the foundation for [Ironoak SAST](https://github.com/ironoak-sec).**
+> **A reproducible, SARIF 2.1.0–native polyglot SAST benchmark spanning ALL 23 Ironoak languages — 35,836 zero-clone TP/FP cases (34,746 strictly independent, including Terraform HCL, CloudFormation YAML/JSON, Kubernetes, Dockerfile, and AWS CDK v2) evaluated head-to-head across 25 open-source SAST engines as the foundation for [Ironoak SAST](https://github.com/ironoak-sec).**
 
 > **True out-of-the-box open-source defaults:** Every engine is evaluated strictly on its **stock, un-tuned default open-source ruleset** — no custom benchmark rules, no paid Pro tiers (e.g., Semgrep Pro inter-file engine), no third-party framework stub plugins (e.g., Psalm Laravel/Symfony plugins), and no opt-in noisy regex-spray modes (`batou --with-regex` is excluded from default rankings because it fires on 57%–81% of safe controls, e.g. 720/720 FastAPI & NestJS files, gaming Strict-CWE Youden's J via off-target alerts): OpenGrep (`opengrep-rules` security), Semgrep OSS (`p/default`), CodeQL (`*-security-extended.qls`), Bearer (`bearer scan`), Batou (default dataflow), Ruff (`--select S`), Bandit, Gosec, Brakeman, RuboCop (`--only Security`), Hadolint, Detekt, Cppcheck, Clang SA (`core,unix,cplusplus,security`), Flawfinder, PMD (`java/security.xml`), ESLint (`eslint-plugin-security`), Psalm (`--taint-analysis`), Checkov, Trivy (`config`), KubeLinter, Kubescape, cfn-lint, ShellCheck, and Gitleaks.
 
@@ -24,10 +24,10 @@ Each quadrant compares every applicable SAST engine **apples-to-apples on strict
 | :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
 | **`java`** | 4,182 | **CodeQL +48.0%** *(57.6%)* | +37.0% | +33.7% | +41.2% | **+48.0%** | +29.3% | PMD 0.0% |
 | **`go`** | 1,220 | **Batou +34.3%** *(22.8%)* | +23.9% | +23.9% | **+34.3%** | +18.7% | +19.0% | Gosec +18.0% |
-| **`python`** | 3,398 | **Ruff +25.7%** *(18.1%)* | +16.3% | +13.6% | +23.8% | +9.0% | +21.1% | **Ruff +25.7%** *(0.82s)*, Bandit +24.5% |
+| **`python`** | 3,438 | **Ruff +25.3%** *(17.9%)* | +16.1% | +13.4% | +23.5% | +8.8% | +20.8% | **Ruff +25.3%** *(0.87s)*, Bandit +24.2% |
 | **`swift`** | 120 | **Batou +21.7%** *(16.7%)* | +10.0% | +3.3% | **+21.7%** | +3.3% | — | Gitleaks +3.3% |
-| **`typescript`** | 1,462 | **CodeQL +18.1%** *(13.8%)* | +6.8% | +5.5% | +3.7% | **+18.1%** | +6.6% | ESLint +0.8% |
 | **`javascript`** | 1,440 | **CodeQL +17.4%** *(11.7%)* | +6.4% | +5.0% | +8.3% | **+17.4%** | +5.4% | ESLint +0.6% |
+| **`typescript`** | 1,522 | **CodeQL +17.3%** *(13.3%)* | +6.7% | +5.3% | +3.5% | **+17.3%** | +6.4% | ESLint +0.7% |
 | **`c`** | 1,392 | **Cppcheck +14.0%** *(0.0%)* | +3.9% | 0.0% | +7.0% | +3.1% | — | **Cppcheck +14.0%**, Clang SA +12.6%, Flawfinder +1.9%, Gitleaks +0.3% |
 | **`php`** | 1,444 | **Batou +13.3%** *(16.5%)* | +6.1% | +2.5% | **+13.3%** | — | +2.2% | Psalm +0.3% *(+100% Challenge / +66.7% CVEs)* |
 | **`kotlin`** | 140 | **Batou +12.9%** *(10.0%)* | +10.0% | +7.1% | **+12.9%** | +8.6% | — | Gitleaks +2.9%, Detekt 0.0% *(100% style rFPR)* |
@@ -56,9 +56,9 @@ Each quadrant compares every applicable SAST engine **apples-to-apples on strict
 
 ## Generalization Collapse Across Independent Tracks
 
-![Generalization Collapse Across 10 Strictly Independent Tracks](charts/semgrep_challenge_gaps.svg)
+![Generalization Collapse Across 11 Strictly Independent Tracks](charts/semgrep_challenge_gaps.svg)
 
-### Benchmark Tracks (21 Tracks · 35,736 Cases)
+### Benchmark Tracks (22 Tracks · 35,836 Cases)
 
 | Track | Scope | Source & License | Cases (Vuln / Safe) | Languages |
 | :--- | :---: | :--- | :---: | :--- |
@@ -79,6 +79,7 @@ Each quadrant compares every applicable SAST engine **apples-to-apples on strict
 | **`ironoak_polyglot`** | Independent | [`scripts/build_polyglot_corpus.py`](scripts/build_polyglot_corpus.py) (MIT, in-repo) | **196** (98 / 98) | 100%-unique 10-language polyglot suite |
 | **`ironoak_kotlin`** | Independent | [`scripts/build_kotlin_corpus.py`](scripts/build_kotlin_corpus.py) (MIT, in-repo) | **140** (70 / 70) | 100%-unique Ktor, Spring Boot, Android & JVM Kotlin (`kotlinc` + Ironoak verified) |
 | **`ironoak_swift`** | Independent | [`scripts/build_swift_corpus.py`](scripts/build_swift_corpus.py) (MIT, in-repo) | **120** (60 / 60) | 100%-unique Vapor, iOS/UIKit, Foundation & CryptoKit Swift (`swiftc` + Ironoak verified) |
+| **`ironoak_aws_cdk`** | Independent | [`scripts/build_aws_cdk_corpus.py`](scripts/build_aws_cdk_corpus.py) (MIT, in-repo) | **100** (50 / 50) | 100%-unique programmatic AWS CDK v2 IaC (60 TypeScript `aws-cdk-lib` + 40 Python `aws_cdk`) |
 | **`ironoak_challenge`** | Independent | Original hard multi-file suite (MIT, in-repo) | **42** (21 / 21) | Cross-file wrappers, secondary-parse sinks, sanitizer traps |
 | **`ironoak_dockerfile`** | Independent | [`scripts/build_dockerfile_corpus.py`](scripts/build_dockerfile_corpus.py) (MIT, in-repo) | **24** (12 / 12) | 100%-unique container secrets, TLS bypass, `curl\|sh`, sudo/chmod |
 | **`batou_bench`** | *In-sample* | [`turenlabs/batou`](https://github.com/turenlabs/batou) `@080cfa8e` (MIT, vendored) | **996** (498 / 498) | C, C++, C#, Go, JS, PHP, Rust *(excl. from indep.)* |

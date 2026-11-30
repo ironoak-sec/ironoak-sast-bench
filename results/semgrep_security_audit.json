@@ -1624,10 +1624,10 @@
     }
   },
   "performance": {
-    "elapsed_sec": 137.072,
+    "elapsed_sec": 26.929,
     "files": 6836,
-    "bytes": 14704379,
-    "files_per_sec": 49.87,
-    "mb_per_sec": 0.107
+    "bytes": 14713084,
+    "files_per_sec": 253.85,
+    "mb_per_sec": 0.546
   }
 }

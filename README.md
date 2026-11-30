@@ -58,13 +58,13 @@ All baselines were executed through the exact same **SARIF 2.1.0** evaluator ([`
 | Tool & Configuration | Independent Scope | Scan Time | Throughput | Indep. TPR | Indep. FPR | Indep. F1 | **Indep. Youden (J)** | All-Track J (`n`) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **Gosec `2.30.0`** | Go (`n = 128`) | 4.03 s | 80.0 f/s | 98.4% | 18.8% | 90.6% | **+79.7%** | +57.9% (318) |
-| **Batou `080cfa8e` (`--with-regex`)**\* | All 18 langs (`n = 5,722`) | 25.04 s | 273.0 f/s | 79.6% | 6.0% | 85.6% | **+73.7%** | +76.1% (6,812) |
+| **Batou `080cfa8e` (`--with-regex`)**\* | All 18 langs (`n = 5,722`) | 17.49 s | 390.9 f/s | 79.8% | 6.0% | 85.8% | **+73.9%** | +76.2% (6,812) |
 | **CodeQL `2.27.6` (Java `security-extended`)** | Java (`n = 2,740`) | 123.33 s | 22.2 f/s | 84.7% | 31.5% | 79.1% | **+53.3%** | +53.3% (2,740) |
 | **CodeQL `2.27.6` (JS/TS `security-extended`)** | JS/TS (`n = 286`) | 55.39 s | 8.8 f/s | 49.6% | **0.0%** | 66.4% | **+49.6%** | +35.9% (484) |
-| **Batou `080cfa8e` (default dataflow)**\* | All 18 langs (`n = 5,722`) | 21.18 s | 322.8 f/s | 45.1% | 3.1% | 60.8% | **+42.0%** | +47.2% (6,812) |
+| **Batou `080cfa8e` (default dataflow)**\* | All 18 langs (`n = 5,722`) | 16.37 s | 417.6 f/s | 45.5% | 3.1% | 61.1% | **+42.3%** | +47.5% (6,812) |
 | **Bandit `1.9.4`** | Python (`n = 1,238`) | **2.31 s** | **550.4 f/s** | 45.6% | 8.3% | 57.1% | **+37.3%** | +36.9% (1,268) |
-| **Semgrep OSS `1.165.0` (`p/default`)** | All 18 langs (`n = 5,722`) | 32.85 s | 208.1 f/s | 57.7% | 22.6% | 63.5% | **+35.1%** | +31.8% (6,812) |
-| **Semgrep OSS `1.165.0` (`sec-audit+owasp+cwe25`)** | All 18 langs (`n = 5,722`) | 137.07 s | 49.9 f/s | 55.3% | 21.6% | 62.0% | **+33.8%** | +30.5% (6,812) |
+| **Semgrep OSS `1.165.0` (`p/default`)** | All 18 langs (`n = 5,722`) | 59.95 s | 114.0 f/s | 56.9% | 22.9% | 62.7% | **+34.0%** | +30.8% (6,812) |
+| **Semgrep OSS `1.165.0` (`sec-audit+owasp+cwe25`)** | All 18 langs (`n = 5,722`) | 26.93 s | 253.8 f/s | 55.3% | 21.6% | 62.0% | **+33.8%** | +30.5% (6,812) |
 | **CodeQL `2.27.6` (Python `security-extended`)** | Python (`n = 1,238`) | 39.40 s | 32.3 f/s | 13.8% | 10.9% | 20.9% | **+2.9%** | +4.1% (1,268) |
 
 *\*Note: Batou's independent total includes OWASP Java (`+85.7%`) and OWASP Python (`+92.2%`), which Batou's rules were explicitly tuned against; its relaxed-mode FPR across all 6,812 cases rises from `12.5%` (default) to `43.7%` (`--with-regex`).*
@@ -81,7 +81,7 @@ All baselines were executed through the exact same **SARIF 2.1.0** evaluator ([`
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **`owasp_java`** (2,740 Java) | +46.5% *(88.2% / 41.7%)* | +47.9% *(86.5% / 38.6%)* | +55.5% | **+85.7%** | +53.3% *(84.7% / 31.5%)* | — |
 | **`owasp_python`** (1,230 Py) | +14.0% | +18.1% | +38.8% | **+92.2%** | +2.6% | +37.0% (Bandit) |
-| **`ironoak_polyglot`** (1,460, 15L) | +26.6% | +17.8% | +26.0% | **+52.6%** | +50.0%\* *(JS/TS, **0% FPR**)* | +83.3%\* (Gosec, Go) |
+| **`ironoak_polyglot`** (1,460, 15L) | +21.9% | +17.8% | +27.4% | **+53.4%** | +50.0%\* *(JS/TS, **0% FPR**)* | +83.3%\* (Gosec, Go) |
 | **`castle_c250`** (250 C, 25 CWEs) | **0.0%** | **-4.3%** | +3.7% | **+3.3%** *(29.3% / 26.0%)* | — | — |
 | **`ironoak_challenge`** (42 hard) | +33.3% | +19.1% | +33.3% | **+52.4%** *(81.0% / 28.6%)* | +50.0% Py / +33.3% JS-TS | +50.0% Py / +25.0% Go |
 
@@ -98,8 +98,8 @@ Key empirical takeaways:
 
 | Language | Total Cases | Indep. Cases | Semgrep `p/default` (J) | Semgrep `sec-audit` (J) | Batou default (J) | Batou `--with-regex` (J) | CodeQL 2.27 (J) | Bandit / Gosec (J) |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`asm`** | 60 | 60 | +33.3% | 0.0% | 0.0% | 0.0% | — | — |
-| **`bash`** | 102 | 102 | +7.8% | 0.0% | +41.2% | +68.6% | — | — |
+| **`asm`** | 60 | 60 | 0.0% | 0.0% | 0.0% | 0.0% | — | — |
+| **`bash`** | 102 | 102 | 0.0% | 0.0% | +41.2% | +80.4% | — | — |
 | **`c`** | 352 | 252 | 0.0% | -2.6% | +16.1% | +26.7% | — | — |
 | **`cpp`** | 180 | 80 | 0.0% | 0.0% | +33.3% | +96.7% | — | — |
 | **`csharp`** | 222 | 82 | +32.4% | +29.7% | +54.9% | +79.3% | — | — |
@@ -108,16 +108,16 @@ Key empirical takeaways:
 | **`html`** | 80 | 80 | +25.0% | 0.0% | 0.0% | 0.0% | — | — |
 | **`java`** | 2,760 | 2,740 | +46.7% | +48.0% | +55.7% | +85.7% | +53.3% | — |
 | **`javascript`** | 318 | 120 | +22.0% | +23.3% | +81.8% | +92.5% | +22.6% | — |
-| **`json`** | 80 | 80 | +25.0% | 0.0% | 0.0% | 0.0% | — | — |
-| **`php`** | 258 | 82 | +24.0% | +33.3% | +67.4% | +79.8% | — | — |
+| **`json`** | 80 | 80 | 0.0% | 0.0% | 0.0% | 0.0% | — | — |
+| **`php`** | 258 | 82 | +24.0% | +33.3% | +75.2% | +87.6% | — | — |
 | **`php_only`** | 120 | 120 | 0.0% | 0.0% | 0.0% | +100.0% | — | — |
 | **`python`** | 1,268 | 1,238 | +14.9% | +18.6% | +40.1% | +92.2% | +4.1% | +36.9% |
-| **`rust`** | 266 | 126 | +7.5% | 0.0% | +63.2% | +81.2% | — | — |
+| **`rust`** | 266 | 126 | 0.0% | 0.0% | +63.2% | +73.7% | — | — |
 | **`sql`** | 80 | 80 | 0.0% | 0.0% | 0.0% | 0.0% | — | — |
 | **`toml`** | 80 | 80 | 0.0% | 0.0% | 0.0% | 0.0% | — | — |
 | **`typescript`** | 166 | 166 | +25.3% | +25.3% | +13.2% | +62.6% | +61.5% | — |
 
-**Zero existing open-source SAST tool covers all 18 Ironoak languages:** Batou has `0%` coverage on `hcl`, `html`, `json`, `sql`, `toml`, and `asm` (and `0%` dataflow on `php_only`); Semgrep OSS has `0%` coverage on `c`, `cpp`, `php_only`, `sql`, and `toml`; CodeQL covers only 4 of the 18 modes here without custom extractors/build setups.
+**Zero existing open-source SAST tool covers all 18 Ironoak languages:** Batou has `0%` coverage on `hcl`, `html`, `json`, `sql`, `toml`, and `asm` (and `0%` dataflow on `php_only`); Semgrep OSS has `0%` coverage on 9 of 18 languages (`asm`, `bash`, `c`, `cpp`, `json`, `php_only`, `rust`, `sql`, `toml`); CodeQL covers only 4 of the 18 modes here without custom extractors/build setups.
 
 ---
 

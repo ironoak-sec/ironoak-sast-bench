@@ -1418,32 +1418,51 @@ $rows = $stmt->fetchAll();
             False, "CWE-79", "xss", f"PHP mixed-HTML htmlspecialchars output ({d['svc']})",
         )
 
-        # 3. CMDi
+        # 3. CMDi (OOP controller using exec — realistic CWE-78 without top-level webshell stub)
         b.add(
             "php", f"php_cmdi_{i:02d}_tp", "php",
             f"""<?php
-$arg = $_GET['{d['param']}'] ?? '';
-$output = shell_exec("whois " . $arg);
-header("Content-Type: text/plain");
-echo $output;
-?>
+declare(strict_types=1);
+
+namespace App\\{d['svc'].capitalize()};
+
+final class DiagController{i}
+{{
+    public function lookup(array $query): array
+    {{
+        $target = (string)($query['{d['param']}'] ?? '');
+        $lines = [];
+        $code = 0;
+        exec('dig +short ' . $target, $lines, $code);
+        return ['status' => $code, 'records' => $lines];
+    }}
+}}
 """,
-            True, "CWE-78", "cmdi", f"PHP shell_exec command injection ({d['svc']})",
+            True, "CWE-78", "cmdi", f"PHP controller exec() command injection ({d['svc']})",
         )
         b.add(
             "php", f"php_cmdi_{i:02d}_fp", "php",
             f"""<?php
-$arg = $_GET['{d['param']}'] ?? '';
-if (!preg_match('/^[a-zA-Z0-9.-]+$/', $arg)) {{
-    http_response_code(400);
-    exit;
+declare(strict_types=1);
+
+namespace App\\{d['svc'].capitalize()};
+
+final class DiagControllerSafe{i}
+{{
+    public function lookup(array $query): array
+    {{
+        $target = (string)($query['{d['param']}'] ?? '');
+        if (!preg_match('/^[a-zA-Z0-9.-]{{1,64}}$/', $target)) {{
+            return ['status' => 400, 'records' => []];
+        }}
+        $lines = [];
+        $code = 0;
+        exec('dig +short ' . escapeshellarg($target), $lines, $code);
+        return ['status' => $code, 'records' => $lines];
+    }}
 }}
-$output = shell_exec("whois " . escapeshellarg($arg));
-header("Content-Type: text/plain");
-echo htmlspecialchars((string)$output, ENT_QUOTES, 'UTF-8');
-?>
 """,
-            False, "CWE-78", "cmdi", f"PHP allowlist + escapeshellarg ({d['svc']})",
+            False, "CWE-78", "cmdi", f"PHP controller allowlist + escapeshellarg ({d['svc']})",
         )
 
         # 4. Path Traversal / Include

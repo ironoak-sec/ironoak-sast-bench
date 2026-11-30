@@ -8907,7 +8907,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_01_tp.php"
       ],
-      "description": "PHP shell_exec command injection (orders)"
+      "description": "PHP controller exec() command injection (orders)"
     },
     {
       "id": "ironoak_polyglot/php/php_cmdi_01_fp",
@@ -8920,7 +8920,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_01_fp.php"
       ],
-      "description": "PHP allowlist + escapeshellarg (orders)"
+      "description": "PHP controller allowlist + escapeshellarg (orders)"
     },
     {
       "id": "ironoak_polyglot/php/php_pathtrav_01_tp",
@@ -9011,7 +9011,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_02_tp.php"
       ],
-      "description": "PHP shell_exec command injection (users)"
+      "description": "PHP controller exec() command injection (users)"
     },
     {
       "id": "ironoak_polyglot/php/php_cmdi_02_fp",
@@ -9024,7 +9024,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_02_fp.php"
       ],
-      "description": "PHP allowlist + escapeshellarg (users)"
+      "description": "PHP controller allowlist + escapeshellarg (users)"
     },
     {
       "id": "ironoak_polyglot/php/php_pathtrav_02_tp",
@@ -9115,7 +9115,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_03_tp.php"
       ],
-      "description": "PHP shell_exec command injection (invoices)"
+      "description": "PHP controller exec() command injection (invoices)"
     },
     {
       "id": "ironoak_polyglot/php/php_cmdi_03_fp",
@@ -9128,7 +9128,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_03_fp.php"
       ],
-      "description": "PHP allowlist + escapeshellarg (invoices)"
+      "description": "PHP controller allowlist + escapeshellarg (invoices)"
     },
     {
       "id": "ironoak_polyglot/php/php_pathtrav_03_tp",
@@ -9219,7 +9219,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_04_tp.php"
       ],
-      "description": "PHP shell_exec command injection (tickets)"
+      "description": "PHP controller exec() command injection (tickets)"
     },
     {
       "id": "ironoak_polyglot/php/php_cmdi_04_fp",
@@ -9232,7 +9232,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_04_fp.php"
       ],
-      "description": "PHP allowlist + escapeshellarg (tickets)"
+      "description": "PHP controller allowlist + escapeshellarg (tickets)"
     },
     {
       "id": "ironoak_polyglot/php/php_pathtrav_04_tp",
@@ -9323,7 +9323,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_05_tp.php"
       ],
-      "description": "PHP shell_exec command injection (shipments)"
+      "description": "PHP controller exec() command injection (shipments)"
     },
     {
       "id": "ironoak_polyglot/php/php_cmdi_05_fp",
@@ -9336,7 +9336,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_05_fp.php"
       ],
-      "description": "PHP allowlist + escapeshellarg (shipments)"
+      "description": "PHP controller allowlist + escapeshellarg (shipments)"
     },
     {
       "id": "ironoak_polyglot/php/php_pathtrav_05_tp",
@@ -9427,7 +9427,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_06_tp.php"
       ],
-      "description": "PHP shell_exec command injection (reports)"
+      "description": "PHP controller exec() command injection (reports)"
     },
     {
       "id": "ironoak_polyglot/php/php_cmdi_06_fp",
@@ -9440,7 +9440,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_06_fp.php"
       ],
-      "description": "PHP allowlist + escapeshellarg (reports)"
+      "description": "PHP controller allowlist + escapeshellarg (reports)"
     },
     {
       "id": "ironoak_polyglot/php/php_pathtrav_06_tp",
@@ -9531,7 +9531,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_07_tp.php"
       ],
-      "description": "PHP shell_exec command injection (catalog)"
+      "description": "PHP controller exec() command injection (catalog)"
     },
     {
       "id": "ironoak_polyglot/php/php_cmdi_07_fp",
@@ -9544,7 +9544,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_07_fp.php"
       ],
-      "description": "PHP allowlist + escapeshellarg (catalog)"
+      "description": "PHP controller allowlist + escapeshellarg (catalog)"
     },
     {
       "id": "ironoak_polyglot/php/php_pathtrav_07_tp",
@@ -9635,7 +9635,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_08_tp.php"
       ],
-      "description": "PHP shell_exec command injection (sessions)"
+      "description": "PHP controller exec() command injection (sessions)"
     },
     {
       "id": "ironoak_polyglot/php/php_cmdi_08_fp",
@@ -9648,7 +9648,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_08_fp.php"
       ],
-      "description": "PHP allowlist + escapeshellarg (sessions)"
+      "description": "PHP controller allowlist + escapeshellarg (sessions)"
     },
     {
       "id": "ironoak_polyglot/php/php_pathtrav_08_tp",
@@ -9739,7 +9739,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_09_tp.php"
       ],
-      "description": "PHP shell_exec command injection (webhooks)"
+      "description": "PHP controller exec() command injection (webhooks)"
     },
     {
       "id": "ironoak_polyglot/php/php_cmdi_09_fp",
@@ -9752,7 +9752,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_09_fp.php"
       ],
-      "description": "PHP allowlist + escapeshellarg (webhooks)"
+      "description": "PHP controller allowlist + escapeshellarg (webhooks)"
     },
     {
       "id": "ironoak_polyglot/php/php_pathtrav_09_tp",
@@ -9843,7 +9843,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_10_tp.php"
       ],
-      "description": "PHP shell_exec command injection (devices)"
+      "description": "PHP controller exec() command injection (devices)"
     },
     {
       "id": "ironoak_polyglot/php/php_cmdi_10_fp",
@@ -9856,7 +9856,7 @@
       "files": [
         "corpora/ironoak_polyglot/php/php_cmdi_10_fp.php"
       ],
-      "description": "PHP allowlist + escapeshellarg (devices)"
+      "description": "PHP controller allowlist + escapeshellarg (devices)"
     },
     {
       "id": "ironoak_polyglot/php/php_pathtrav_10_tp",

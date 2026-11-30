@@ -1,6 +1,6 @@
 # Ironoak SAST Benchmark Suite (`ironoak-sast-bench`)
 
-> **A reproducible, SARIF 2.1.0–native polyglot SAST benchmark spanning ALL 18 Ironoak languages — 30,962 zero-clone TP/FP cases (29,872 strictly independent) evaluated head-to-head across 11 open-source SAST engines as the foundation for [Ironoak SAST](https://github.com/ironoak-sec).**
+> **A reproducible, SARIF 2.1.0–native polyglot SAST benchmark spanning ALL 18 Ironoak languages — 30,962 zero-clone TP/FP cases (29,872 strictly independent) evaluated head-to-head across 14 open-source SAST engines as the foundation for [Ironoak SAST](https://github.com/ironoak-sec).**
 
 Every Ironoak language carries **458 to 4,200 real upstream security cases** (zero template clones), scored with Strict CWE-Aware Youden's Index (`J = TPR - FPR`) on strictly independent tracks (excluding Batou's own suites from per-language and aggregate comparisons).
 
@@ -8,7 +8,7 @@ Every Ironoak language carries **458 to 4,200 real upstream security cases** (ze
 
 ---
 
-## Per-Language SAST Accuracy Quadrants (18 Languages · 11 Open-Source Engines)
+## Per-Language SAST Accuracy Quadrants (18 Languages · 14 Open-Source Engines)
 
 Each quadrant compares every applicable SAST engine **apples-to-apples on strictly independent cases for that language** — eliminating the polyglot dilution of single-number aggregate rankings.
 
@@ -16,32 +16,32 @@ Each quadrant compares every applicable SAST engine **apples-to-apples on strict
 
 ### Strictly Independent Per-Language Scorecard (Strict CWE Youden's J)
 
-| Language | Indep. Cases | Semgrep `p/def` | Semgrep `sec` | Batou `def` | Batou `regex` | CodeQL `2.27` | Bearer `2.1` | Specialist Engines |
+| Language | Indep. Cases | OpenGrep `2.1` | Semgrep `p/def` | Batou `def` | Batou `regex` | CodeQL `2.27` | Bearer `2.1` | Specialist Engines |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`java`** | 4,182 | +33.7% | +34.8% | +41.2% | **+64.2%** | +41.9% | +26.2% | — |
-| **`python`** | 3,398 | +13.8% | +15.6% | +23.8% | **+47.9%** | +7.1% | +19.9% | Bandit **+25.8%** |
-| **`go`** | 1,220 | +23.9% | +23.4% | +34.3% | **+40.8%** | +16.7% | +19.8% | Gosec **+18.0%** |
-| **`javascript`** | 1,440 | +5.0% | +4.3% | +8.3% | **+28.5%** | +8.2% | +3.2% | — |
-| **`typescript`** | 1,462 | +5.5% | +4.8% | +3.7% | **+25.7%** | +8.8% | +3.7% | — |
-| **`php`** | 1,444 | +3.5% | 0.0% | +13.3% | **+20.5%** | — | +2.2% | — |
-| **`rust`** | 1,206 | 0.0% | 0.0% | +8.3% | **+18.2%** | +4.7% *(0.3% FPR)* | — | — |
+| **`java`** | 4,182 | +36.3% | +33.7% | +41.2% | **+64.2%** | +41.9% | +26.2% | — |
+| **`python`** | 3,398 | +16.5% | +13.8% | +23.8% | **+47.9%** | +7.1% | +19.9% | Bandit **+25.8%** |
+| **`go`** | 1,220 | +23.9% | +23.9% | +34.3% | **+40.8%** | +16.7% | +19.8% | Gosec **+18.0%** |
+| **`javascript`** | 1,440 | +6.4% | +5.0% | +8.3% | **+28.5%** | +8.2% | +3.2% | — |
+| **`typescript`** | 1,462 | +6.8% | +5.5% | +3.7% | **+25.7%** | +8.8% | +3.7% | — |
+| **`php`** | 1,444 | +7.1% | +3.5% | +13.3% | **+20.5%** | — | +2.2% | Psalm +0.3% *(+100% Challenge / +66.7% CVEs)* |
+| **`rust`** | 1,206 | +4.6% | 0.0% | +8.3% | **+18.2%** | +4.7% *(0.3% FPR)* | — | — |
 | **`csharp`** | 1,328 | +0.1% | +0.1% | +3.8% | **+16.3%** | +7.2% *(1.4% FPR)* | — | — |
-| **`c`** | 1,392 | 0.0% | +0.8% | +7.0% | +9.1% | +3.1% | — | **Cppcheck +14.0%**, Flawfinder +1.9% |
-| **`cpp`** | 2,112 | 0.0% | 0.0% | +5.8% | +4.7% | +3.2% | — | **Cppcheck +12.2%**, Flawfinder +4.8% |
-| **`hcl`** | 2,280 | +7.8% | +1.8% | 0.0% | 0.0% | — | — | **Checkov +11.2%**, Trivy +4.8% |
-| **`json`** | 1,878 | +1.0% | +0.6% | 0.0% | 0.0% | — | — | **Trivy +3.4%** |
+| **`c`** | 1,392 | +3.9% | 0.0% | +7.0% | +9.1% | +3.1% | — | **Cppcheck +14.0%**, **Clang SA +12.6%**, Flawfinder +1.9% |
+| **`cpp`** | 2,112 | 0.0% | 0.0% | +5.8% | +4.7% | +3.2% | — | **Cppcheck +12.2%**, **Clang SA +9.2%**, Flawfinder +4.8% |
+| **`hcl`** | 2,280 | +10.8% | +7.8% | 0.0% | 0.0% | — | — | **Checkov +11.2%**, Trivy +4.8% |
+| **`json`** | 1,878 | +1.0% | +1.0% | 0.0% | 0.0% | — | — | **Checkov +8.1%**, Trivy +3.4% |
 | **`bash`** | 458 | 0.0% | 0.0% | +0.9% | +1.3% | — | — | **ShellCheck +2.2%** *(+9.6% relaxed)* |
-| **`html`** | 1,238 | **+0.2%** | 0.0% | 0.0% | 0.0% | — | — | — |
-| **`php_only`** | 1,424 | 0.0% | 0.0% | 0.0% | -5.6% | — | — | — |
-| **`toml`** | 1,420 | 0.0% | 0.0% | 0.0% | 0.0% | — | — | — |
-| **`asm`** | 1,170 | 0.0% | 0.0% | 0.0% | 0.0% | — | — | — |
+| **`html`** | 1,238 | **+1.0%** | +0.2% | 0.0% | 0.0% | — | — | — |
+| **`asm`** | 1,170 | **+0.2%** | 0.0% | 0.0% | 0.0% | — | — | — |
+| **`php_only`** | 1,424 | 0.0% | 0.0% | 0.0% | -5.6% | — | — | Psalm 0.0% |
+| **`toml`** | 1,420 | -0.1% | 0.0% | 0.0% | 0.0% | — | — | — |
 | **`sql`** | 820 | 0.0% | 0.0% | 0.0% | 0.0% | — | — | — |
 
 ---
 
-## 18-Language × 11-Engine Blind-Spot Matrix
+## 18-Language × 14-Engine Blind-Spot Matrix
 
-![18-Language x 11-Engine Blind-Spot Matrix](charts/language_blindspot_matrix.svg)
+![18-Language x 14-Engine Blind-Spot Matrix](charts/language_blindspot_matrix.svg)
 
 ---
 

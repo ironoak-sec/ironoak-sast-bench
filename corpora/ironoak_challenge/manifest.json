@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "ironoak_challenge/py_crossfile_sqli_tp",
+      "track": "ironoak_challenge",
+      "tier": "cross_file_wrapper",
+      "language": "python",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/cross_file_wrapper/py_crossfile_sqli_tp/repo.py",
+      "files": [
+        "corpora/ironoak_challenge/cross_file_wrapper/py_crossfile_sqli_tp/routes.py",
+        "corpora/ironoak_challenge/cross_file_wrapper/py_crossfile_sqli_tp/service.py",
+        "corpora/ironoak_challenge/cross_file_wrapper/py_crossfile_sqli_tp/repo.py"
+      ],
+      "description": "3-file cross-module SQLi: Flask route -> service helper -> raw SQL execution wrapper"
+    },
+    {
+      "id": "ironoak_challenge/py_crossfile_sqli_fp",
+      "track": "ironoak_challenge",
+      "tier": "cross_file_wrapper",
+      "language": "python",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/cross_file_wrapper/py_crossfile_sqli_fp/repo.py",
+      "files": [
+        "corpora/ironoak_challenge/cross_file_wrapper/py_crossfile_sqli_fp/routes.py",
+        "corpora/ironoak_challenge/cross_file_wrapper/py_crossfile_sqli_fp/service.py",
+        "corpora/ironoak_challenge/cross_file_wrapper/py_crossfile_sqli_fp/repo.py"
+      ],
+      "description": "3-file safe parameterized query across route -> service -> repo"
+    },
+    {
+      "id": "ironoak_challenge/ts_crossfile_sqli_tp",
+      "track": "ironoak_challenge",
+      "tier": "cross_file_wrapper",
+      "language": "typescript",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/cross_file_wrapper/ts_crossfile_sqli_tp/repo.ts",
+      "files": [
+        "corpora/ironoak_challenge/cross_file_wrapper/ts_crossfile_sqli_tp/controller.ts",
+        "corpora/ironoak_challenge/cross_file_wrapper/ts_crossfile_sqli_tp/service.ts",
+        "corpora/ironoak_challenge/cross_file_wrapper/ts_crossfile_sqli_tp/repo.ts"
+      ],
+      "description": "3-file cross-module TypeScript SQLi: controller -> service -> raw query wrapper"
+    },
+    {
+      "id": "ironoak_challenge/ts_crossfile_sqli_fp",
+      "track": "ironoak_challenge",
+      "tier": "cross_file_wrapper",
+      "language": "typescript",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/cross_file_wrapper/ts_crossfile_sqli_fp/repo.ts",
+      "files": [
+        "corpora/ironoak_challenge/cross_file_wrapper/ts_crossfile_sqli_fp/controller.ts",
+        "corpora/ironoak_challenge/cross_file_wrapper/ts_crossfile_sqli_fp/service.ts",
+        "corpora/ironoak_challenge/cross_file_wrapper/ts_crossfile_sqli_fp/repo.ts"
+      ],
+      "description": "3-file safe TypeScript parameterized query wrapper"
+    },
+    {
+      "id": "ironoak_challenge/go_crossfile_cmdi_tp",
+      "track": "ironoak_challenge",
+      "tier": "cross_file_wrapper",
+      "language": "go",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/cross_file_wrapper/go_crossfile_cmdi_tp/exec_helper.go",
+      "files": [
+        "corpora/ironoak_challenge/cross_file_wrapper/go_crossfile_cmdi_tp/handler.go",
+        "corpora/ironoak_challenge/cross_file_wrapper/go_crossfile_cmdi_tp/service.go",
+        "corpora/ironoak_challenge/cross_file_wrapper/go_crossfile_cmdi_tp/exec_helper.go"
+      ],
+      "description": "3-file Go command injection: HTTP handler -> service -> shell wrapper"
+    },
+    {
+      "id": "ironoak_challenge/go_crossfile_cmdi_fp",
+      "track": "ironoak_challenge",
+      "tier": "cross_file_wrapper",
+      "language": "go",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/cross_file_wrapper/go_crossfile_cmdi_fp/exec_helper.go",
+      "files": [
+        "corpora/ironoak_challenge/cross_file_wrapper/go_crossfile_cmdi_fp/handler.go",
+        "corpora/ironoak_challenge/cross_file_wrapper/go_crossfile_cmdi_fp/service.go",
+        "corpora/ironoak_challenge/cross_file_wrapper/go_crossfile_cmdi_fp/exec_helper.go"
+      ],
+      "description": "3-file safe Go exec.Command with argv array and no shell interpolation"
+    },
+    {
+      "id": "ironoak_challenge/rs_crossfile_pathtrav_tp",
+      "track": "ironoak_challenge",
+      "tier": "cross_file_wrapper",
+      "language": "rust",
+      "expected_vulnerable": true,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_challenge/cross_file_wrapper/rs_crossfile_pathtrav_tp/store.rs",
+      "files": [
+        "corpora/ironoak_challenge/cross_file_wrapper/rs_crossfile_pathtrav_tp/api.rs",
+        "corpora/ironoak_challenge/cross_file_wrapper/rs_crossfile_pathtrav_tp/service.rs",
+        "corpora/ironoak_challenge/cross_file_wrapper/rs_crossfile_pathtrav_tp/store.rs"
+      ],
+      "description": "3-file Rust path traversal: HTTP handler -> service -> unvalidated fs::read_to_string"
+    },
+    {
+      "id": "ironoak_challenge/rs_crossfile_pathtrav_fp",
+      "track": "ironoak_challenge",
+      "tier": "cross_file_wrapper",
+      "language": "rust",
+      "expected_vulnerable": false,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_challenge/cross_file_wrapper/rs_crossfile_pathtrav_fp/store.rs",
+      "files": [
+        "corpora/ironoak_challenge/cross_file_wrapper/rs_crossfile_pathtrav_fp/api.rs",
+        "corpora/ironoak_challenge/cross_file_wrapper/rs_crossfile_pathtrav_fp/service.rs",
+        "corpora/ironoak_challenge/cross_file_wrapper/rs_crossfile_pathtrav_fp/store.rs"
+      ],
+      "description": "3-file safe Rust file read with canonicalize() + starts_with(base) containment check"
+    },
+    {
+      "id": "ironoak_challenge/java_crossfile_sqli_tp",
+      "track": "ironoak_challenge",
+      "tier": "cross_file_wrapper",
+      "language": "java",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/cross_file_wrapper/java_crossfile_sqli_tp/SqlHelper.java",
+      "files": [
+        "corpora/ironoak_challenge/cross_file_wrapper/java_crossfile_sqli_tp/UserController.java",
+        "corpora/ironoak_challenge/cross_file_wrapper/java_crossfile_sqli_tp/UserService.java",
+        "corpora/ironoak_challenge/cross_file_wrapper/java_crossfile_sqli_tp/SqlHelper.java"
+      ],
+      "description": "3-file Java SQLi: servlet -> service -> Statement.executeQuery wrapper"
+    },
+    {
+      "id": "ironoak_challenge/java_crossfile_sqli_fp",
+      "track": "ironoak_challenge",
+      "tier": "cross_file_wrapper",
+      "language": "java",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/cross_file_wrapper/java_crossfile_sqli_fp/SqlHelper.java",
+      "files": [
+        "corpora/ironoak_challenge/cross_file_wrapper/java_crossfile_sqli_fp/UserController.java",
+        "corpora/ironoak_challenge/cross_file_wrapper/java_crossfile_sqli_fp/UserService.java",
+        "corpora/ironoak_challenge/cross_file_wrapper/java_crossfile_sqli_fp/SqlHelper.java"
+      ],
+      "description": "3-file safe Java PreparedStatement query wrapper"
+    },
+    {
+      "id": "ironoak_challenge/php_crossfile_sqli_tp",
+      "track": "ironoak_challenge",
+      "tier": "cross_file_wrapper",
+      "language": "php",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/cross_file_wrapper/php_crossfile_sqli_tp/query.php",
+      "files": [
+        "corpora/ironoak_challenge/cross_file_wrapper/php_crossfile_sqli_tp/index.php",
+        "corpora/ironoak_challenge/cross_file_wrapper/php_crossfile_sqli_tp/service.php",
+        "corpora/ironoak_challenge/cross_file_wrapper/php_crossfile_sqli_tp/query.php"
+      ],
+      "description": "3-file PHP SQLi: $_GET entrypoint -> service -> PDO::query wrapper"
+    },
+    {
+      "id": "ironoak_challenge/php_crossfile_sqli_fp",
+      "track": "ironoak_challenge",
+      "tier": "cross_file_wrapper",
+      "language": "php",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/cross_file_wrapper/php_crossfile_sqli_fp/query.php",
+      "files": [
+        "corpora/ironoak_challenge/cross_file_wrapper/php_crossfile_sqli_fp/index.php",
+        "corpora/ironoak_challenge/cross_file_wrapper/php_crossfile_sqli_fp/service.php",
+        "corpora/ironoak_challenge/cross_file_wrapper/php_crossfile_sqli_fp/query.php"
+      ],
+      "description": "3-file safe PHP PDO::prepare parameterized query"
+    },
+    {
+      "id": "ironoak_challenge/py_unknown_sql_wrapper_tp",
+      "track": "ironoak_challenge",
+      "tier": "secondary_parse_sink",
+      "language": "python",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/secondary_parse_sink/py_unknown_sql_wrapper_tp/handler.py",
+      "files": [
+        "corpora/ironoak_challenge/secondary_parse_sink/py_unknown_sql_wrapper_tp/handler.py"
+      ],
+      "description": "Unknown proprietary DB function acme_wire.dispatch_frame() receiving concatenated SQL string"
+    },
+    {
+      "id": "ironoak_challenge/py_unknown_sql_wrapper_fp",
+      "track": "ironoak_challenge",
+      "tier": "secondary_parse_sink",
+      "language": "python",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/secondary_parse_sink/py_unknown_sql_wrapper_fp/handler.py",
+      "files": [
+        "corpora/ironoak_challenge/secondary_parse_sink/py_unknown_sql_wrapper_fp/handler.py"
+      ],
+      "description": "Unknown proprietary DB function receiving constant SQL template with separate bind parameter"
+    },
+    {
+      "id": "ironoak_challenge/go_unknown_shell_wrapper_tp",
+      "track": "ironoak_challenge",
+      "tier": "secondary_parse_sink",
+      "language": "go",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/secondary_parse_sink/go_unknown_shell_wrapper_tp/runner.go",
+      "files": [
+        "corpora/ironoak_challenge/secondary_parse_sink/go_unknown_shell_wrapper_tp/runner.go"
+      ],
+      "description": "Unknown internal runner corpBus.Invoke() receiving interpolated Bash pipeline"
+    },
+    {
+      "id": "ironoak_challenge/go_unknown_shell_wrapper_fp",
+      "track": "ironoak_challenge",
+      "tier": "secondary_parse_sink",
+      "language": "go",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/secondary_parse_sink/go_unknown_shell_wrapper_fp/runner.go",
+      "files": [
+        "corpora/ironoak_challenge/secondary_parse_sink/go_unknown_shell_wrapper_fp/runner.go"
+      ],
+      "description": "Unknown internal runner corpBus.Invoke() receiving static constant command only"
+    },
+    {
+      "id": "ironoak_challenge/ts_unknown_html_wrapper_tp",
+      "track": "ironoak_challenge",
+      "tier": "secondary_parse_sink",
+      "language": "typescript",
+      "expected_vulnerable": true,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_challenge/secondary_parse_sink/ts_unknown_html_wrapper_tp/view.ts",
+      "files": [
+        "corpora/ironoak_challenge/secondary_parse_sink/ts_unknown_html_wrapper_tp/view.ts"
+      ],
+      "description": "Unknown custom UI helper mountFragment() receiving unescaped HTML template with user bio"
+    },
+    {
+      "id": "ironoak_challenge/ts_unknown_html_wrapper_fp",
+      "track": "ironoak_challenge",
+      "tier": "secondary_parse_sink",
+      "language": "typescript",
+      "expected_vulnerable": false,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_challenge/secondary_parse_sink/ts_unknown_html_wrapper_fp/view.ts",
+      "files": [
+        "corpora/ironoak_challenge/secondary_parse_sink/ts_unknown_html_wrapper_fp/view.ts"
+      ],
+      "description": "Unknown custom UI helper mountFragment() receiving HTML-escaped bio"
+    },
+    {
+      "id": "ironoak_challenge/rs_unknown_sql_wrapper_tp",
+      "track": "ironoak_challenge",
+      "tier": "secondary_parse_sink",
+      "language": "rust",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/secondary_parse_sink/rs_unknown_sql_wrapper_tp/bridge.rs",
+      "files": [
+        "corpora/ironoak_challenge/secondary_parse_sink/rs_unknown_sql_wrapper_tp/bridge.rs"
+      ],
+      "description": "Unknown FFI bridge raw_sql_bridge() receiving format!-interpolated DELETE statement"
+    },
+    {
+      "id": "ironoak_challenge/rs_unknown_sql_wrapper_fp",
+      "track": "ironoak_challenge",
+      "tier": "secondary_parse_sink",
+      "language": "rust",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/secondary_parse_sink/rs_unknown_sql_wrapper_fp/bridge.rs",
+      "files": [
+        "corpora/ironoak_challenge/secondary_parse_sink/rs_unknown_sql_wrapper_fp/bridge.rs"
+      ],
+      "description": "Unknown FFI bridge receiving u64-narrowed numeric ID (safe integer cast)"
+    },
+    {
+      "id": "ironoak_challenge/c_unknown_sql_wrapper_tp",
+      "track": "ironoak_challenge",
+      "tier": "secondary_parse_sink",
+      "language": "c",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/secondary_parse_sink/c_unknown_sql_wrapper_tp/query.c",
+      "files": [
+        "corpora/ironoak_challenge/secondary_parse_sink/c_unknown_sql_wrapper_tp/query.c"
+      ],
+      "description": "Custom C wire packet function send_query_packet() fed by snprintf SQL string with untrusted input"
+    },
+    {
+      "id": "ironoak_challenge/c_unknown_sql_wrapper_fp",
+      "track": "ironoak_challenge",
+      "tier": "secondary_parse_sink",
+      "language": "c",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/secondary_parse_sink/c_unknown_sql_wrapper_fp/query.c",
+      "files": [
+        "corpora/ironoak_challenge/secondary_parse_sink/c_unknown_sql_wrapper_fp/query.c"
+      ],
+      "description": "Custom C wire packet function fed by integer-narrowed strtol() value"
+    },
+    {
+      "id": "ironoak_challenge/py_wrong_sanitizer_html_to_sqli_tp",
+      "track": "ironoak_challenge",
+      "tier": "bitmask_sanitizer",
+      "language": "python",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/bitmask_sanitizer/py_wrong_sanitizer_html_to_sqli_tp/app.py",
+      "files": [
+        "corpora/ironoak_challenge/bitmask_sanitizer/py_wrong_sanitizer_html_to_sqli_tp/app.py"
+      ],
+      "description": "Wrong-context sanitizer: html.escape() protects XSS but NOT SQL injection"
+    },
+    {
+      "id": "ironoak_challenge/py_right_sanitizer_int_to_sqli_fp",
+      "track": "ironoak_challenge",
+      "tier": "bitmask_sanitizer",
+      "language": "python",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/bitmask_sanitizer/py_right_sanitizer_int_to_sqli_fp/app.py",
+      "files": [
+        "corpora/ironoak_challenge/bitmask_sanitizer/py_right_sanitizer_int_to_sqli_fp/app.py"
+      ],
+      "description": "Type-narrowing sanitizer: int() eliminates SQL injection completely"
+    },
+    {
+      "id": "ironoak_challenge/go_wrong_sanitizer_html_to_path_tp",
+      "track": "ironoak_challenge",
+      "tier": "bitmask_sanitizer",
+      "language": "go",
+      "expected_vulnerable": true,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_challenge/bitmask_sanitizer/go_wrong_sanitizer_html_to_path_tp/files.go",
+      "files": [
+        "corpora/ironoak_challenge/bitmask_sanitizer/go_wrong_sanitizer_html_to_path_tp/files.go"
+      ],
+      "description": "Wrong-context sanitizer: html.EscapeString() does NOT block '../' path traversal"
+    },
+    {
+      "id": "ironoak_challenge/go_right_sanitizer_atoi_to_path_fp",
+      "track": "ironoak_challenge",
+      "tier": "bitmask_sanitizer",
+      "language": "go",
+      "expected_vulnerable": false,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_challenge/bitmask_sanitizer/go_right_sanitizer_atoi_to_path_fp/files.go",
+      "files": [
+        "corpora/ironoak_challenge/bitmask_sanitizer/go_right_sanitizer_atoi_to_path_fp/files.go"
+      ],
+      "description": "Type-narrowing sanitizer: strconv.Atoi() eliminates path traversal"
+    },
+    {
+      "id": "ironoak_challenge/ts_wrong_sanitizer_urldecode_to_cmdi_tp",
+      "track": "ironoak_challenge",
+      "tier": "bitmask_sanitizer",
+      "language": "typescript",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/bitmask_sanitizer/ts_wrong_sanitizer_urldecode_to_cmdi_tp/exec.ts",
+      "files": [
+        "corpora/ironoak_challenge/bitmask_sanitizer/ts_wrong_sanitizer_urldecode_to_cmdi_tp/exec.ts"
+      ],
+      "description": "Wrong-context sanitizer: trim()/toLowerCase() does NOT neutralize shell metacharacters"
+    },
+    {
+      "id": "ironoak_challenge/ts_right_sanitizer_parseint_to_sqli_fp",
+      "track": "ironoak_challenge",
+      "tier": "bitmask_sanitizer",
+      "language": "typescript",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/bitmask_sanitizer/ts_right_sanitizer_parseint_to_sqli_fp/query.ts",
+      "files": [
+        "corpora/ironoak_challenge/bitmask_sanitizer/ts_right_sanitizer_parseint_to_sqli_fp/query.ts"
+      ],
+      "description": "Type-narrowing sanitizer: Number.parseInt() + isFinite guard prevents SQLi"
+    },
+    {
+      "id": "ironoak_challenge/php_wrong_sanitizer_htmlspecialchars_to_sqli_tp",
+      "track": "ironoak_challenge",
+      "tier": "bitmask_sanitizer",
+      "language": "php",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/bitmask_sanitizer/php_wrong_sanitizer_htmlspecialchars_to_sqli_tp/search.php",
+      "files": [
+        "corpora/ironoak_challenge/bitmask_sanitizer/php_wrong_sanitizer_htmlspecialchars_to_sqli_tp/search.php"
+      ],
+      "description": "Wrong-context sanitizer: htmlspecialchars() without ENT_QUOTES allows single-quote SQLi"
+    },
+    {
+      "id": "ironoak_challenge/php_right_sanitizer_intval_to_sqli_fp",
+      "track": "ironoak_challenge",
+      "tier": "bitmask_sanitizer",
+      "language": "php",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/bitmask_sanitizer/php_right_sanitizer_intval_to_sqli_fp/search.php",
+      "files": [
+        "corpora/ironoak_challenge/bitmask_sanitizer/php_right_sanitizer_intval_to_sqli_fp/search.php"
+      ],
+      "description": "Type-narrowing sanitizer: intval() eliminates SQL injection"
+    },
+    {
+      "id": "ironoak_challenge/py_cfg_guard_missing_return_tp",
+      "track": "ironoak_challenge",
+      "tier": "cfg_allowlist_guard",
+      "language": "python",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/cfg_allowlist_guard/py_cfg_guard_missing_return_tp/ops.py",
+      "files": [
+        "corpora/ironoak_challenge/cfg_allowlist_guard/py_cfg_guard_missing_return_tp/ops.py"
+      ],
+      "description": "Broken allowlist guard: logs warning on invalid action but forgets to return before subprocess.run"
+    },
+    {
+      "id": "ironoak_challenge/py_cfg_guard_dominating_fp",
+      "track": "ironoak_challenge",
+      "tier": "cfg_allowlist_guard",
+      "language": "python",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/cfg_allowlist_guard/py_cfg_guard_dominating_fp/ops.py",
+      "files": [
+        "corpora/ironoak_challenge/cfg_allowlist_guard/py_cfg_guard_dominating_fp/ops.py"
+      ],
+      "description": "Sound dominating allowlist guard: rejects any value outside ('status', 'version') before sink"
+    },
+    {
+      "id": "ironoak_challenge/rs_cfg_match_unguarded_tp",
+      "track": "ironoak_challenge",
+      "tier": "cfg_allowlist_guard",
+      "language": "rust",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/cfg_allowlist_guard/rs_cfg_match_unguarded_tp/deploy.rs",
+      "files": [
+        "corpora/ironoak_challenge/cfg_allowlist_guard/rs_cfg_match_unguarded_tp/deploy.rs"
+      ],
+      "description": "Rust shell command executes unvalidated environment string via sh -c"
+    },
+    {
+      "id": "ironoak_challenge/rs_cfg_match_allowlist_fp",
+      "track": "ironoak_challenge",
+      "tier": "cfg_allowlist_guard",
+      "language": "rust",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/cfg_allowlist_guard/rs_cfg_match_allowlist_fp/deploy.rs",
+      "files": [
+        "corpora/ironoak_challenge/cfg_allowlist_guard/rs_cfg_match_allowlist_fp/deploy.rs"
+      ],
+      "description": "Rust exhaustive match maps untrusted input to compile-time static literals only"
+    },
+    {
+      "id": "ironoak_challenge/go_cfg_switch_unguarded_tp",
+      "track": "ironoak_challenge",
+      "tier": "cfg_allowlist_guard",
+      "language": "go",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/cfg_allowlist_guard/go_cfg_switch_unguarded_tp/task.go",
+      "files": [
+        "corpora/ironoak_challenge/cfg_allowlist_guard/go_cfg_switch_unguarded_tp/task.go"
+      ],
+      "description": "Go switch guard logs error in default branch without returning before exec.Command"
+    },
+    {
+      "id": "ironoak_challenge/go_cfg_switch_allowlist_fp",
+      "track": "ironoak_challenge",
+      "tier": "cfg_allowlist_guard",
+      "language": "go",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/cfg_allowlist_guard/go_cfg_switch_allowlist_fp/task.go",
+      "files": [
+        "corpora/ironoak_challenge/cfg_allowlist_guard/go_cfg_switch_allowlist_fp/task.go"
+      ],
+      "description": "Go switch allowlist returns in default branch, dominating exec.Command"
+    },
+    {
+      "id": "ironoak_challenge/csharp_sqli_tp",
+      "track": "ironoak_challenge",
+      "tier": "polyglot_infra_cli",
+      "language": "csharp",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/polyglot_infra_cli/csharp_sqli_tp/OrderRepo.cs",
+      "files": [
+        "corpora/ironoak_challenge/polyglot_infra_cli/csharp_sqli_tp/OrderRepo.cs"
+      ],
+      "description": "C# SqlCommand built via string interpolation with untrusted userId"
+    },
+    {
+      "id": "ironoak_challenge/csharp_sqli_fp",
+      "track": "ironoak_challenge",
+      "tier": "polyglot_infra_cli",
+      "language": "csharp",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_challenge/polyglot_infra_cli/csharp_sqli_fp/OrderRepo.cs",
+      "files": [
+        "corpora/ironoak_challenge/polyglot_infra_cli/csharp_sqli_fp/OrderRepo.cs"
+      ],
+      "description": "C# safe parameterized SqlCommand using SqlParameter"
+    },
+    {
+      "id": "ironoak_challenge/bash_eval_injection_tp",
+      "track": "ironoak_challenge",
+      "tier": "polyglot_infra_cli",
+      "language": "bash",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/polyglot_infra_cli/bash_eval_injection_tp/deploy.sh",
+      "files": [
+        "corpora/ironoak_challenge/polyglot_infra_cli/bash_eval_injection_tp/deploy.sh"
+      ],
+      "description": "Bash script passes external positional argument directly to eval"
+    },
+    {
+      "id": "ironoak_challenge/bash_case_allowlist_fp",
+      "track": "ironoak_challenge",
+      "tier": "polyglot_infra_cli",
+      "language": "bash",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_challenge/polyglot_infra_cli/bash_case_allowlist_fp/deploy.sh",
+      "files": [
+        "corpora/ironoak_challenge/polyglot_infra_cli/bash_case_allowlist_fp/deploy.sh"
+      ],
+      "description": "Bash script dispatches positional argument via strict case allowlist"
+    },
+    {
+      "id": "ironoak_challenge/hcl_open_sg_wildcard_iam_tp",
+      "track": "ironoak_challenge",
+      "tier": "polyglot_infra_cli",
+      "language": "hcl",
+      "expected_vulnerable": true,
+      "cwe": "CWE-732",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_challenge/polyglot_infra_cli/hcl_open_sg_wildcard_iam_tp/main.tf",
+      "files": [
+        "corpora/ironoak_challenge/polyglot_infra_cli/hcl_open_sg_wildcard_iam_tp/main.tf"
+      ],
+      "description": "Terraform security group opens SSH (22) to 0.0.0.0/0 and IAM grants Action='*' Resource='*'"
+    },
+    {
+      "id": "ironoak_challenge/hcl_scoped_sg_least_priv_fp",
+      "track": "ironoak_challenge",
+      "tier": "polyglot_infra_cli",
+      "language": "hcl",
+      "expected_vulnerable": false,
+      "cwe": "CWE-732",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_challenge/polyglot_infra_cli/hcl_scoped_sg_least_priv_fp/main.tf",
+      "files": [
+        "corpora/ironoak_challenge/polyglot_infra_cli/hcl_scoped_sg_least_priv_fp/main.tf"
+      ],
+      "description": "Terraform security group restricts HTTPS to internal VPC CIDR and IAM scopes specific S3 bucket"
+    }
+  ]
+}

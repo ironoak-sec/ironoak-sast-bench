@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "ironoak-challenge",
+      "kind": "in_repo",
+      "license": "MIT",
+      "path": "corpora/ironoak_challenge",
+      "description": "Original multi-file polyglot SAST challenge suite testing cross-file wrapper taint, secondary-parse SQL/Bash/HTML sinks, context-aware bitmask sanitizers, CFG guards, and FFI/IaC boundaries."
+    },
+    {
+      "id": "batou-testdata",
+      "kind": "vendored_mit",
+      "repository": "https://github.com/turenlabs/batou.git",
+      "commit": "080cfa8e258ba12195e3b28b1f93e7b186332a1a",
+      "license": "MIT",
+      "path": "corpora/batou",
+      "description": "Batou polyglot OWASP-style benchmark suite (C, C++, C#, Go, JS, PHP, Rust) and real-world paired CVE benchmarks (Go, Java, JS, PHP, Python)."
+    },
+    {
+      "id": "owasp-benchmark-python",
+      "kind": "external_fetch",
+      "repository": "https://github.com/OWASP-Benchmark/BenchmarkPython.git",
+      "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+      "license": "GPL-3.0",
+      "path": "corpora/external/owasp-benchmark-python",
+      "description": "Official OWASP Benchmark for Python with ground-truth expectedresults-0.1.csv."
+    },
+    {
+      "id": "owasp-benchmark-java",
+      "kind": "external_fetch",
+      "repository": "https://github.com/OWASP-Benchmark/BenchmarkJava.git",
+      "commit": "10dfcc54ad02dcfcb358b0ba4a0fef8c919a6d17",
+      "license": "GPL-2.0",
+      "path": "corpora/external/owasp-benchmark-java",
+      "description": "Official OWASP Benchmark for Java (2,740 labeled TP/FP servlets) with expectedresults-1.2.csv."
+    }
+  ]
+}

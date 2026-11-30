@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 504" width="1000" height="504" role="img" aria-label="Where Legacy SAST Struggles: Semgrep OSS Recall (TPR) vs. False Positive Rate (FPR)">
+<rect x="0.5" y="0.5" width="999" height="503" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0f172a">Where Legacy SAST Struggles: Semgrep OSS Recall (TPR) vs. False Positive Rate (FPR)</text>
+<text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Semgrep OSS 1.165 (p/default) strict CWE scoring · High FPR or low TPR reveals architectural blind spots</text>
+<rect x="28" y="69" width="14" height="10" rx="2.5" fill="#0f766e"/>
+<text x="48" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0f172a">True Positive Rate / Recall (higher is better)</text>
+<rect x="360" y="69" width="14" height="10" rx="2.5" fill="#e11d48"/>
+<text x="380" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0f172a">False Positive Rate (lower is better)</text>
+<text x="926" y="102" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#475569">Youden (J)</text>
+<rect x="200" y="108" width="672" height="342" rx="6" fill="#f8fafc"/>
+<line x1="200.0" y1="108" x2="200.0" y2="450" stroke="#e2e8f0"/>
+<text x="200.0" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">0%</text>
+<line x1="334.4" y1="108" x2="334.4" y2="450" stroke="#e2e8f0"/>
+<text x="334.4" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">20%</text>
+<line x1="468.8" y1="108" x2="468.8" y2="450" stroke="#e2e8f0"/>
+<text x="468.8" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">40%</text>
+<line x1="603.2" y1="108" x2="603.2" y2="450" stroke="#e2e8f0"/>
+<text x="603.2" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">60%</text>
+<line x1="737.6" y1="108" x2="737.6" y2="450" stroke="#e2e8f0"/>
+<text x="737.6" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">80%</text>
+<line x1="872.0" y1="108" x2="872.0" y2="450" stroke="#e2e8f0"/>
+<text x="872.0" y="102" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">100%</text>
+<text x="188" y="131" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Secondary-Parse</text>
+<text x="188" y="145" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Unknown Wrappers (10)</text>
+<rect x="200" y="120" width="134.4" height="13" rx="3" fill="#0f766e"/>
+<rect x="200" y="136" width="2.0" height="12" rx="3" fill="#e11d48" opacity="0.85"/>
+<text x="341.4" y="130" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">20.0%</text>
+<text x="207.0" y="146" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#e11d48">0.0%</text>
+<rect x="890" y="124" width="74" height="22" rx="11" fill="#fefce8" stroke="#fde68a"/>
+<text x="927" y="139" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#92400e">+20.0%</text>
+<rect x="200" y="156" width="672" height="42" fill="#f1f5f9" opacity="0.6"/>
+<text x="188" y="173" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">CFG Allowlist</text>
+<text x="188" y="187" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Guards (6)</text>
+<rect x="200" y="162" width="448.0" height="13" rx="3" fill="#0f766e"/>
+<rect x="200" y="178" width="448.0" height="12" rx="3" fill="#e11d48" opacity="0.85"/>
+<text x="655.0" y="172" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">66.7%</text>
+<text x="655.0" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#e11d48">66.7%</text>
+<rect x="890" y="166" width="74" height="22" rx="11" fill="#fef2f2" stroke="#fecaca"/>
+<text x="927" y="181" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#991b1b">+0.0%</text>
+<text x="188" y="215" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Bitmask Sanitizer</text>
+<text x="188" y="229" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Traps (8)</text>
+<rect x="200" y="204" width="504.0" height="13" rx="3" fill="#0f766e"/>
+<rect x="200" y="220" width="336.0" height="12" rx="3" fill="#e11d48" opacity="0.85"/>
+<text x="711.0" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">75.0%</text>
+<text x="543.0" y="230" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#e11d48">50.0%</text>
+<rect x="890" y="208" width="74" height="22" rx="11" fill="#fefce8" stroke="#fde68a"/>
+<text x="927" y="223" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#92400e">+25.0%</text>
+<rect x="200" y="240" width="672" height="42" fill="#f1f5f9" opacity="0.6"/>
+<text x="188" y="257" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">3-File Cross-Module</text>
+<text x="188" y="271" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Wrappers (12)</text>
+<rect x="200" y="246" width="336.0" height="13" rx="3" fill="#0f766e"/>
+<rect x="200" y="262" width="2.0" height="12" rx="3" fill="#e11d48" opacity="0.85"/>
+<text x="543.0" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">50.0%</text>
+<text x="207.0" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#e11d48">0.0%</text>
+<rect x="890" y="250" width="74" height="22" rx="11" fill="#f0fdfa" stroke="#99f6e4"/>
+<text x="927" y="265" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#115e59">+50.0%</text>
+<text x="188" y="299" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Polyglot CLI / HCL /</text>
+<text x="188" y="313" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">C# (6)</text>
+<rect x="200" y="288" width="448.0" height="13" rx="3" fill="#0f766e"/>
+<rect x="200" y="304" width="2.0" height="12" rx="3" fill="#e11d48" opacity="0.85"/>
+<text x="655.0" y="298" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">66.7%</text>
+<text x="207.0" y="314" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#e11d48">0.0%</text>
+<rect x="890" y="292" width="74" height="22" rx="11" fill="#f0fdfa" stroke="#99f6e4"/>
+<text x="927" y="307" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#115e59">+66.7%</text>
+<rect x="200" y="324" width="672" height="42" fill="#f1f5f9" opacity="0.6"/>
+<text x="188" y="341" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Batou Real-World</text>
+<text x="188" y="355" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">CVEs (94)</text>
+<rect x="200" y="330" width="300.2" height="13" rx="3" fill="#0f766e"/>
+<rect x="200" y="346" width="143.0" height="12" rx="3" fill="#e11d48" opacity="0.85"/>
+<text x="507.2" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">44.7%</text>
+<text x="350.0" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#e11d48">21.3%</text>
+<rect x="890" y="334" width="74" height="22" rx="11" fill="#fefce8" stroke="#fde68a"/>
+<text x="927" y="349" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#92400e">+23.4%</text>
+<text x="188" y="383" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">Batou OWASP</text>
+<text x="188" y="397" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Polyglot (996)</text>
+<rect x="200" y="372" width="180.8" height="13" rx="3" fill="#0f766e"/>
+<rect x="200" y="388" width="83.7" height="12" rx="3" fill="#e11d48" opacity="0.85"/>
+<text x="387.8" y="382" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">26.9%</text>
+<text x="290.7" y="398" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#e11d48">12.4%</text>
+<rect x="890" y="376" width="74" height="22" rx="11" fill="#fef2f2" stroke="#fecaca"/>
+<text x="927" y="391" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#991b1b">+14.5%</text>
+<rect x="200" y="408" width="672" height="42" fill="#f1f5f9" opacity="0.6"/>
+<text x="188" y="425" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#0f172a">OWASP Official</text>
+<text x="188" y="439" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" fill="#64748b">Python (1,230)</text>
+<rect x="200" y="414" width="154.6" height="13" rx="3" fill="#0f766e"/>
+<rect x="200" y="430" width="60.5" height="12" rx="3" fill="#e11d48" opacity="0.85"/>
+<text x="361.6" y="424" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0f766e">23.0%</text>
+<text x="267.5" y="440" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="600" fill="#e11d48">9.0%</text>
+<rect x="890" y="418" width="74" height="22" rx="11" fill="#fef2f2" stroke="#fecaca"/>
+<text x="927" y="433" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#991b1b">+14.0%</text>
+<line x1="28" y1="470" x2="972" y2="470" stroke="#e2e8f0"/>
+<text x="28" y="489" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">Semgrep OSS 1.165 (p/default) · CFG allowlist guards score J=0.0% (coin flip); unknown custom wrappers score only 20.0% recall</text>
+<text x="972" y="489" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">ironoak-sec/ironoak-sast-bench</text>
+</svg>

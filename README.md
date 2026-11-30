@@ -4,6 +4,8 @@
 
 ![Per-Language SAST Engine Ranking](charts/per_language_ranking.svg)
 
+> **Out-of-the-box open-source defaults:** Every engine is evaluated with its **stock, un-tuned open-source ruleset** — no custom benchmark rules, no paid Pro tiers (e.g., Semgrep Pro inter-file engine), and no third-party framework stub plugins (e.g., Psalm Laravel/Symfony plugins): Semgrep OSS (`p/default`, `p/security-audit+p/owasp-top-ten+p/cwe-top-25`), OpenGrep (`opengrep-rules` security pack), CodeQL (`*-security-extended.qls`), Bearer (`bearer scan`), Batou (`default`, `--with-regex`), Bandit, Gosec, Cppcheck, Clang SA (`core,unix,cplusplus,security`), Flawfinder, Psalm (`--taint-analysis`), Checkov, Trivy (`config`), and ShellCheck.
+
 Every Ironoak language carries **458 to 4,200 real upstream security cases** (zero template clones), scored with Strict CWE-Aware Youden's Index (`J = TPR - FPR`) on strictly independent tracks (excluding Batou's own suites from per-language and aggregate comparisons).
 
 ![Corpus Coverage Overview](charts/corpus_overview.svg)

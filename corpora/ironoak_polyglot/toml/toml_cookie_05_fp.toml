@@ -1,0 +1,5 @@
+[session.shipments]
+cookie_name = "shipments_sid"
+http_only = true
+secure = true
+same_site = "Strict"

@@ -1,0 +1,5 @@
+[session.sessions]
+cookie_name = "sessions_sid"
+http_only = false
+secure = false
+same_site = "None"

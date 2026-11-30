@@ -1,6 +1,12 @@
+import express, { Request, Response } from "express";
 import { execSync } from "child_process";
 
-export function checkHost(req: any): string {
+const app = express();
+
+export function checkHost(req: Request, res: Response): void {
   const host = String(req.query.host || "").trim().toLowerCase();
-  return execSync("nslookup " + host).toString();
+  res.send(execSync("nslookup " + host).toString());
 }
+
+app.get("/diag/host", checkHost);
+export default app;

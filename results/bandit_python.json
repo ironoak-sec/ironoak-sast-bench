@@ -1,19 +1,20 @@
 {
-  "schema_version": 1,
-  "tool": "Bandit 1.9.4 (Python)",
+  "schema_version": 2,
+  "tool": "Bandit (bandit 1.9.4)",
   "total_cases": 1268,
+  "independent_cases": 1238,
   "overall": {
     "strict": {
       "cases": 1268,
-      "tp": 207,
-      "fp": 61,
-      "tn": 736,
-      "fn": 264,
-      "tpr": 0.4395,
-      "fpr": 0.0765,
-      "precision": 0.7724,
-      "f1": 0.5602,
-      "youden": 0.363
+      "tp": 213,
+      "fp": 66,
+      "tn": 731,
+      "fn": 258,
+      "tpr": 0.4522,
+      "fpr": 0.0828,
+      "precision": 0.7634,
+      "f1": 0.568,
+      "youden": 0.3694
     },
     "relaxed": {
       "cases": 1268,
@@ -28,19 +29,45 @@
       "youden": 0.3333
     }
   },
+  "independent_overall": {
+    "strict": {
+      "cases": 1238,
+      "tp": 208,
+      "fp": 65,
+      "tn": 717,
+      "fn": 248,
+      "tpr": 0.4561,
+      "fpr": 0.0831,
+      "precision": 0.7619,
+      "f1": 0.5706,
+      "youden": 0.373
+    },
+    "relaxed": {
+      "cases": 1238,
+      "tp": 228,
+      "fp": 130,
+      "tn": 652,
+      "fn": 228,
+      "tpr": 0.5,
+      "fpr": 0.1662,
+      "precision": 0.6369,
+      "f1": 0.5602,
+      "youden": 0.3338
+    }
+  },
   "by_track": {
     "batou_cve": {
       "strict": {
         "cases": 30,
-        "tp": 4,
+        "tp": 5,
         "fp": 1,
         "tn": 14,
-        "fn": 11,
-        "tpr": 0.2667,
+        "fn": 10,
+        "tpr": 0.3333,
         "fpr": 0.0667,
-        "precision": 0.8,
-        "f1": 0.4,
-        "youden": 0.2
+        "precision": 0.8333,
+        "f1": 0.4762,
+        "youden": 0.2667
       },
       "relaxed": {
         "cases": 30,
@@ -84,15 +111,15 @@
     "owasp_python": {
       "strict": {
         "cases": 1230,
-        "tp": 199,
-        "fp": 58,
-        "tn": 720,
-        "fn": 253,
-        "tpr": 0.4403,
-        "fpr": 0.0746,
-        "precision": 0.7743,
-        "f1": 0.5614,
-        "youden": 0.3657
+        "tp": 204,
+        "fp": 63,
+        "tn": 715,
+        "fn": 248,
+        "tpr": 0.4513,
+        "fpr": 0.081,
+        "precision": 0.764,
+        "f1": 0.5675,
+        "youden": 0.3704
       },
       "relaxed": {
         "cases": 1230,
@@ -112,15 +139,15 @@
     "python": {
       "strict": {
         "cases": 1268,
-        "tp": 207,
-        "fp": 61,
-        "tn": 736,
-        "fn": 264,
-        "tpr": 0.4395,
-        "fpr": 0.0765,
-        "precision": 0.7724,
-        "f1": 0.5602,
-        "youden": 0.363
+        "tp": 213,
+        "fp": 66,
+        "tn": 731,
+        "fn": 258,
+        "tpr": 0.4522,
+        "fpr": 0.0828,
+        "precision": 0.7634,
+        "f1": 0.568,
+        "youden": 0.3694
       },
       "relaxed": {
         "cases": 1268,
@@ -218,15 +245,15 @@
     "deser": {
       "strict": {
         "cases": 58,
-        "tp": 14,
-        "fp": 7,
-        "tn": 31,
-        "fn": 6,
-        "tpr": 0.7,
-        "fpr": 0.1842,
-        "precision": 0.6667,
-        "f1": 0.6829,
-        "youden": 0.5158
+        "tp": 20,
+        "fp": 12,
+        "tn": 26,
+        "fn": 0,
+        "tpr": 1.0,
+        "fpr": 0.3158,
+        "precision": 0.625,
+        "f1": 0.7692,
+        "youden": 0.6842
       },
       "relaxed": {
         "cases": 58,
@@ -688,15 +715,15 @@
     "owasp_official": {
       "strict": {
         "cases": 1230,
-        "tp": 199,
-        "fp": 58,
-        "tn": 720,
-        "fn": 253,
-        "tpr": 0.4403,
-        "fpr": 0.0746,
-        "precision": 0.7743,
-        "f1": 0.5614,
-        "youden": 0.3657
+        "tp": 204,
+        "fp": 63,
+        "tn": 715,
+        "fn": 248,
+        "tpr": 0.4513,
+        "fpr": 0.081,
+        "precision": 0.764,
+        "f1": 0.5675,
+        "youden": 0.3704
       },
       "relaxed": {
         "cases": 1230,
@@ -714,15 +741,15 @@
     "real_cve": {
       "strict": {
         "cases": 30,
-        "tp": 4,
+        "tp": 5,
         "fp": 1,
         "tn": 14,
-        "fn": 11,
-        "tpr": 0.2667,
+        "fn": 10,
+        "tpr": 0.3333,
         "fpr": 0.0667,
-        "precision": 0.8,
-        "f1": 0.4,
-        "youden": 0.2
+        "precision": 0.8333,
+        "f1": 0.4762,
+        "youden": 0.2667
       },
       "relaxed": {
         "cases": 30,
@@ -765,10 +792,10 @@
     }
   },
   "performance": {
-    "elapsed_sec": 1.51,
+    "elapsed_sec": 2.311,
     "files": 1272,
     "bytes": 2282557,
-    "files_per_sec": 842.38,
-    "mb_per_sec": 1.512
+    "files_per_sec": 550.41,
+    "mb_per_sec": 0.988
   }
 }

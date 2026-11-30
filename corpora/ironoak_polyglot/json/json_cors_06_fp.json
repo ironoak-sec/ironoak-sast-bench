@@ -1,0 +1,11 @@
+{
+  "service": "reports",
+  "cors": {
+    "allow_origin": "https://analytics.internal",
+    "allow_credentials": true,
+    "allow_methods": [
+      "GET",
+      "POST"
+    ]
+  }
+}

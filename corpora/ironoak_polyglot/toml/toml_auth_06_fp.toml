@@ -1,0 +1,4 @@
+[admin.reports]
+bind_addr = "127.0.0.1:9000"
+allow_anonymous = false
+debug_endpoints = false

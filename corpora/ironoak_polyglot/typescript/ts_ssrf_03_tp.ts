@@ -1,0 +1,12 @@
+import express, { Request, Response } from "express";
+
+const app = express();
+
+app.get("/proxy/invoices", async (req: Request, res: Response) => {
+  const upstream = String(req.query.inv || "");
+  const resp = await fetch(upstream);
+  const body = await resp.text();
+  res.send(body);
+});
+
+export default app;

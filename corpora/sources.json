@@ -1,12 +1,28 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "sources": [
     {
       "id": "ironoak-challenge",
       "kind": "in_repo",
       "license": "MIT",
       "path": "corpora/ironoak_challenge",
-      "description": "Original multi-file polyglot SAST challenge suite testing cross-file wrapper taint, secondary-parse SQL/Bash/HTML sinks, context-aware bitmask sanitizers, CFG guards, and FFI/IaC boundaries."
+      "description": "Original multi-file polyglot SAST challenge suite testing 3-file cross-module wrappers, secondary-parse SQL/Bash/HTML sinks, bitmask sanitizers, CFG allowlist guards, and FFI/IaC boundaries."
+    },
+    {
+      "id": "ironoak-polyglot",
+      "kind": "in_repo",
+      "license": "MIT",
+      "path": "corpora/ironoak_polyglot",
+      "description": "Large balanced TP/FP SAST corpora ensuring deep coverage across all 18 built-in Ironoak languages (TypeScript, Go, JS, Rust, PHP-only, Bash, HCL, SQL, HTML, JSON, TOML, Assembly)."
+    },
+    {
+      "id": "castle-c250",
+      "kind": "vendored_mit",
+      "repository": "https://github.com/CASTLE-Benchmark/CASTLE-Benchmark.git",
+      "commit": "c7391c9ec5dd944653103fbf55e7ebbf85842d82",
+      "license": "MIT",
+      "path": "corpora/castle_c250",
+      "description": "Peer-reviewed CASTLE-C250 academic C vulnerability benchmark (250 labeled vulnerable/safe C programs across 25 CWEs)."
     },
     {
       "id": "batou-testdata",
@@ -24,7 +40,7 @@
       "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
       "license": "GPL-3.0",
       "path": "corpora/external/owasp-benchmark-python",
-      "description": "Official OWASP Benchmark for Python with ground-truth expectedresults-0.1.csv."
+      "description": "Official OWASP Benchmark for Python (1,230 labeled TP/FP cases)."
     },
     {
       "id": "owasp-benchmark-java",
@@ -33,7 +49,34 @@
       "commit": "10dfcc54ad02dcfcb358b0ba4a0fef8c919a6d17",
       "license": "GPL-2.0",
       "path": "corpora/external/owasp-benchmark-java",
-      "description": "Official OWASP Benchmark for Java (2,740 labeled TP/FP servlets) with expectedresults-1.2.csv."
+      "description": "Official OWASP Benchmark for Java (2,740 labeled TP/FP servlets)."
+    },
+    {
+      "id": "juliet-c-cpp",
+      "kind": "external_fetch",
+      "repository": "https://github.com/arichardson/juliet-test-suite-c.git",
+      "commit": "f88433e3443648a17671398797a04ea1f8e1a274",
+      "license": "Public-Domain",
+      "path": "corpora/external/juliet-c-cpp",
+      "description": "NIST SARD Juliet Test Suite for C/C++ (Public Domain)."
+    },
+    {
+      "id": "juliet-csharp",
+      "kind": "external_fetch",
+      "repository": "https://github.com/snyk-schmidtty/juliet-test-suite-csharp.git",
+      "commit": "adf331414154ea85a3adfe64cb688c01855ab4f4",
+      "license": "Public-Domain",
+      "path": "corpora/external/juliet-csharp",
+      "description": "NIST SARD Juliet Test Suite for C# (Public Domain)."
+    },
+    {
+      "id": "juliet-php",
+      "kind": "external_fetch",
+      "repository": "https://github.com/snyk-schmidtty/juliet-test-suite-php.git",
+      "commit": "6c8ea1814e3c6a4457d7ee02ded7c5358b318578",
+      "license": "Public-Domain",
+      "path": "corpora/external/juliet-php",
+      "description": "NIST SARD / Stivalet PHP Vulnerability Test Suite (Public Domain)."
     }
   ]
 }

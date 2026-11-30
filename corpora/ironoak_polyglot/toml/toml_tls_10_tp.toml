@@ -1,0 +1,5 @@
+[client.devices]
+endpoint = "https://telemetry.internal"
+verify_tls = false
+insecure_skip_verify = true
+min_tls_version = "1.0"

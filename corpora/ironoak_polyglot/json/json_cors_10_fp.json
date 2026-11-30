@@ -1,0 +1,11 @@
+{
+  "service": "devices",
+  "cors": {
+    "allow_origin": "https://telemetry.internal",
+    "allow_credentials": true,
+    "allow_methods": [
+      "GET",
+      "POST"
+    ]
+  }
+}

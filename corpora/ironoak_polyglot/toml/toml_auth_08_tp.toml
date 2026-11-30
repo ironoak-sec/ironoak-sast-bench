@@ -1,0 +1,4 @@
+[admin.sessions]
+bind_addr = "0.0.0.0:9000"
+allow_anonymous = true
+debug_endpoints = true

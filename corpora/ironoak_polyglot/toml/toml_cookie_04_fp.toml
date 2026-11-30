@@ -1,0 +1,5 @@
+[session.tickets]
+cookie_name = "tickets_sid"
+http_only = true
+secure = true
+same_site = "Strict"

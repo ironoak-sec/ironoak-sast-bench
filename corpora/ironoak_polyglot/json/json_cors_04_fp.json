@@ -1,0 +1,11 @@
+{
+  "service": "tickets",
+  "cors": {
+    "allow_origin": "https://helpdesk.internal",
+    "allow_credentials": true,
+    "allow_methods": [
+      "GET",
+      "POST"
+    ]
+  }
+}

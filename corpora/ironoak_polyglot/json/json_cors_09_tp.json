@@ -1,0 +1,13 @@
+{
+  "service": "webhooks",
+  "cors": {
+    "allow_origin": "*",
+    "allow_credentials": true,
+    "allow_methods": [
+      "GET",
+      "POST",
+      "PUT",
+      "DELETE"
+    ]
+  }
+}

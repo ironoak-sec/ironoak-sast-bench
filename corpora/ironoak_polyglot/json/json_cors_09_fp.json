@@ -1,0 +1,11 @@
+{
+  "service": "webhooks",
+  "cors": {
+    "allow_origin": "https://events.internal",
+    "allow_credentials": true,
+    "allow_methods": [
+      "GET",
+      "POST"
+    ]
+  }
+}

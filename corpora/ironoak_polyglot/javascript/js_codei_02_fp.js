@@ -1,0 +1,11 @@
+const express = require("express");
+
+const app = express();
+const OPS = { double: (x) => x * 2, inc: (x) => x + 1 };
+
+app.get("/v1/users/eval", (req, res) => {
+  const op = OPS[String(req.query.user || "inc")] || OPS.inc;
+  res.json({ result: op(1) });
+});
+
+module.exports = app;

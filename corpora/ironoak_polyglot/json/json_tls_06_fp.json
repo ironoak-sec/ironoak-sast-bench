@@ -1,0 +1,8 @@
+{
+  "service": "reports",
+  "upstream": "https://analytics.internal",
+  "tls": {
+    "rejectUnauthorized": true,
+    "minVersion": "TLSv1.3"
+  }
+}

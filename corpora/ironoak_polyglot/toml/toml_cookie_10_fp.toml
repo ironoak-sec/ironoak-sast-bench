@@ -1,0 +1,5 @@
+[session.devices]
+cookie_name = "devices_sid"
+http_only = true
+secure = true
+same_site = "Strict"

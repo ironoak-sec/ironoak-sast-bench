@@ -1,7 +1,8 @@
 {
-  "schema_version": 1,
-  "tool": "CodeQL 2.27.6 (Python security-extended)",
+  "schema_version": 2,
+  "tool": "CodeQL 2.27.6 (python-security-extended)",
   "total_cases": 1268,
+  "independent_cases": 1238,
   "overall": {
     "strict": {
       "cases": 1268,
@@ -26,6 +27,32 @@
       "precision": 0.4562,
       "f1": 0.3692,
       "youden": 0.0917
+    }
+  },
+  "independent_overall": {
+    "strict": {
+      "cases": 1238,
+      "tp": 63,
+      "fp": 85,
+      "tn": 697,
+      "fn": 393,
+      "tpr": 0.1382,
+      "fpr": 0.1087,
+      "precision": 0.4257,
+      "f1": 0.2086,
+      "youden": 0.0295
+    },
+    "relaxed": {
+      "cases": 1238,
+      "tp": 132,
+      "fp": 168,
+      "tn": 614,
+      "fn": 324,
+      "tpr": 0.2895,
+      "fpr": 0.2148,
+      "precision": 0.44,
+      "f1": 0.3492,
+      "youden": 0.0746
     }
   },
   "by_track": {
@@ -765,10 +792,10 @@
     }
   },
   "performance": {
-    "elapsed_sec": 17.95,
+    "elapsed_sec": 39.401,
     "files": 1272,
     "bytes": 2282557,
-    "files_per_sec": 70.86,
-    "mb_per_sec": 0.127
+    "files_per_sec": 32.28,
+    "mb_per_sec": 0.058
   }
 }

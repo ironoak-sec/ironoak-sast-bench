@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic fetcher for pinned external SAST corpora (OWASP BenchmarkPython, BenchmarkJava, Batou)."""
+"""Deterministic fetcher for pinned SAST benchmark corpora (OWASP, CASTLE, Batou, NIST Juliet)."""
 
 import argparse
 import json
@@ -26,39 +26,43 @@ def clone_pinned(repo: str, commit: str, dest: Path) -> None:
     run(["git", "checkout", "-q", "FETCH_HEAD"], cwd=dest)
 
 
+def import_castle(src_meta: dict) -> None:
+    dest = ROOT / src_meta["path"]
+    if dest.exists():
+        shutil.rmtree(dest)
+    dest.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp_p = Path(tmp) / "castle"
+        clone_pinned(src_meta["repository"], src_meta["commit"], tmp_p)
+        if (tmp_p / "LICENSE").exists():
+            shutil.copy2(tmp_p / "LICENSE", dest / "LICENSE.castle")
+        shutil.copy2(tmp_p / "datasets" / "CASTLE-C250.json", dest / "CASTLE-C250.json")
+        shutil.copytree(tmp_p / "datasets" / "CASTLE-C250", dest / "CASTLE-C250")
+    print(f"Imported CASTLE-C250 ({src_meta['commit'][:8]}) into {dest}")
+
+
 def import_batou(src_meta: dict) -> None:
     dest = ROOT / src_meta["path"]
     if dest.exists():
         shutil.rmtree(dest)
     dest.mkdir(parents=True, exist_ok=True)
-
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp) / "batou"
         clone_pinned(src_meta["repository"], src_meta["commit"], tmp_path)
-
-        # Copy MIT LICENSE for full upstream attribution
-        lic = tmp_path / "LICENSE"
-        if lic.exists():
-            shutil.copy2(lic, dest / "LICENSE.batou")
-
-        # Copy Ironoak-supported language suites from testdata/bench
-        ironoak_bench_langs = ["c", "cpp", "csharp", "go", "javascript", "php", "rust"]
+        if (tmp_path / "LICENSE").exists():
+            shutil.copy2(tmp_path / "LICENSE", dest / "LICENSE.batou")
         bench_dst = dest / "bench"
         bench_dst.mkdir(parents=True, exist_ok=True)
-        for lang in ironoak_bench_langs:
+        for lang in ["c", "cpp", "csharp", "go", "javascript", "php", "rust"]:
             src_dir = tmp_path / "testdata" / "bench" / lang
             if src_dir.is_dir():
                 shutil.copytree(src_dir, bench_dst / lang)
-
-        # Copy all real-world CVE benches for Ironoak-supported languages
-        cve_suites = ["gocve-bench", "javacve-bench", "jscve-bench", "phpcve-bench", "pycve-bench"]
         cve_dst = dest / "cve"
         cve_dst.mkdir(parents=True, exist_ok=True)
-        for suite in cve_suites:
+        for suite in ["gocve-bench", "javacve-bench", "jscve-bench", "phpcve-bench", "pycve-bench"]:
             src_dir = tmp_path / "testdata" / suite
             if src_dir.is_dir():
                 shutil.copytree(src_dir, cve_dst / suite)
-
     print(f"Imported Batou testdata ({src_meta['commit'][:8]}) into {dest}")
 
 
@@ -75,23 +79,32 @@ def fetch_external(src_meta: dict) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Fetch pinned SAST benchmark corpora.")
+    ap.add_argument("--castle", action="store_true", help="Refresh vendored MIT CASTLE-C250")
     ap.add_argument("--batou", action="store_true", help="Refresh vendored MIT Batou testdata")
-    ap.add_argument("--owasp-python", action="store_true", help="Fetch OWASP BenchmarkPython (GPL-3.0, gitignored)")
-    ap.add_argument("--owasp-java", action="store_true", help="Fetch OWASP BenchmarkJava (GPL-2.0, gitignored)")
-    ap.add_argument("--all-external", action="store_true", help="Fetch both OWASP BenchmarkPython and BenchmarkJava")
+    ap.add_argument("--owasp-python", action="store_true", help="Fetch OWASP BenchmarkPython (1,230 cases)")
+    ap.add_argument("--owasp-java", action="store_true", help="Fetch OWASP BenchmarkJava (2,740 cases)")
+    ap.add_argument("--juliet", action="store_true", help="Fetch NIST Juliet C/C++, C#, and PHP suites")
+    ap.add_argument("--all-external", action="store_true", help="Fetch all external OWASP + Juliet corpora")
     args = ap.parse_args()
 
     sources = {s["id"]: s for s in json.loads(SOURCES_FILE.read_text())["sources"]}
 
-    if not any([args.batou, args.owasp_python, args.owasp_java, args.all_external]):
+    if not any([args.castle, args.batou, args.owasp_python, args.owasp_java, args.juliet, args.all_external]):
         args.owasp_python = True
+        args.owasp_java = True
 
+    if args.castle:
+        import_castle(sources["castle-c250"])
     if args.batou:
         import_batou(sources["batou-testdata"])
     if args.owasp_python or args.all_external:
         fetch_external(sources["owasp-benchmark-python"])
     if args.owasp_java or args.all_external:
         fetch_external(sources["owasp-benchmark-java"])
+    if args.juliet or args.all_external:
+        fetch_external(sources["juliet-c-cpp"])
+        fetch_external(sources["juliet-csharp"])
+        fetch_external(sources["juliet-php"])
 
 
 if __name__ == "__main__":

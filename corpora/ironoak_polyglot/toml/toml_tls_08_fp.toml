@@ -1,0 +1,5 @@
+[client.sessions]
+endpoint = "https://auth.internal"
+verify_tls = true
+insecure_skip_verify = false
+min_tls_version = "1.3"

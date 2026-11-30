@@ -1,0 +1,5 @@
+[session.reports]
+cookie_name = "reports_sid"
+http_only = true
+secure = true
+same_site = "Strict"

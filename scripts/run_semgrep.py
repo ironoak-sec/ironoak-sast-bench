@@ -52,12 +52,29 @@ def main() -> None:
 
     targets = [
         ROOT / "corpora" / "ironoak_challenge",
+        ROOT / "corpora" / "ironoak_polyglot",
+        ROOT / "corpora" / "castle_c250" / "CASTLE-C250",
         ROOT / "corpora" / "batou",
     ]
     if not args.in_repo_only:
         owasp_py = ROOT / "corpora" / "external" / "owasp-benchmark-python" / "testcode"
         if owasp_py.exists():
             targets.append(owasp_py)
+        owasp_java = (
+            ROOT
+            / "corpora"
+            / "external"
+            / "owasp-benchmark-java"
+            / "src"
+            / "main"
+            / "java"
+            / "org"
+            / "owasp"
+            / "benchmark"
+            / "testcode"
+        )
+        if owasp_java.exists():
+            targets.append(owasp_java)
 
     run_config("semgrep_default", ["p/default"], targets, ROOT / "results" / "semgrep_default.json")
     run_config(

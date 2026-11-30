@@ -1,0 +1,5 @@
+[client.tickets]
+endpoint = "https://helpdesk.internal"
+verify_tls = true
+insecure_skip_verify = false
+min_tls_version = "1.3"

@@ -1,0 +1,5 @@
+[session.webhooks]
+cookie_name = "webhooks_sid"
+http_only = true
+secure = true
+same_site = "Strict"

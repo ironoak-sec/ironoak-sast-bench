@@ -1,0 +1,5 @@
+[session.invoices]
+cookie_name = "invoices_sid"
+http_only = false
+secure = false
+same_site = "None"

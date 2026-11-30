@@ -1,0 +1,8 @@
+{
+  "service": "catalog",
+  "upstream": "https://catalog.internal",
+  "tls": {
+    "rejectUnauthorized": true,
+    "minVersion": "TLSv1.3"
+  }
+}

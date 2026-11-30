@@ -1,7 +1,13 @@
+import express, { Request, Response } from "express";
 import { fetchOrderByCode } from "./service";
 
-export async function handleOrder(req: any, res: any) {
-  const code: string = req.query.code;
+const app = express();
+
+export async function handleOrder(req: Request, res: Response) {
+  const code = String(req.query.code || "");
   const rows = await fetchOrderByCode(code);
   res.json(rows);
 }
+
+app.get("/orders", handleOrder);
+export default app;

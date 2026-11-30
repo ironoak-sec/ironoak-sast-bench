@@ -1,0 +1,5 @@
+[session.catalog]
+cookie_name = "catalog_sid"
+http_only = false
+secure = false
+same_site = "None"

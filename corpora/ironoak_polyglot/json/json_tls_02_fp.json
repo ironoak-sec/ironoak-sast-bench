@@ -1,0 +1,8 @@
+{
+  "service": "users",
+  "upstream": "https://identity.internal",
+  "tls": {
+    "rejectUnauthorized": true,
+    "minVersion": "TLSv1.3"
+  }
+}

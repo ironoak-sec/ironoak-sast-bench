@@ -1,0 +1,11 @@
+{
+  "service": "shipments",
+  "cors": {
+    "allow_origin": "https://logistics.internal",
+    "allow_credentials": true,
+    "allow_methods": [
+      "GET",
+      "POST"
+    ]
+  }
+}

@@ -1,16 +1,22 @@
 #!/usr/bin/env python3
 """Universal SARIF 2.1.0 SAST benchmark evaluator for ironoak-sast-bench.
 
-Loads ground-truth cases across all tracks:
-  - ironoak_challenge : Original multi-file cross-module / secondary-parse / bitmask-sanitizer suite
-  - batou_cve         : Paired real-world CVEs (vuln vs. safe) from turenlabs/batou
-  - batou_bench       : Polyglot OWASP-style benchmark (7 languages) from turenlabs/batou
+Loads ground-truth cases across all 7 tracks covering all 18 Ironoak languages:
+  - ironoak_challenge : Multi-file cross-module / secondary-parse / bitmask-sanitizer suite (MIT)
+  - ironoak_polyglot  : 15-language balanced TP/FP suite covering all non-Java/Py/C Ironoak modes (MIT)
+  - castle_c250       : Peer-reviewed CASTLE-C250 C benchmark across 25 CWEs (MIT)
   - owasp_python      : Official OWASP BenchmarkPython (when fetched via fetch_corpora.py)
   - owasp_java        : Official OWASP BenchmarkJava (when fetched via fetch_corpora.py)
+  - batou_cve         : Paired real-world CVEs (vuln vs. safe) from turenlabs/batou (MIT; in-sample for Batou)
+  - batou_bench       : Polyglot OWASP-style benchmark (7 languages) from turenlabs/batou (MIT; in-sample for Batou)
 
-Scores any SARIF 2.1.0 report with both Strict CWE-Aware and Detection-Only metrics:
-  TP, FP, TN, FN, TPR (Recall), FPR, Precision, F1, and Youden's Index (J = TPR - FPR).
+Scores any SARIF 2.1.0 report with Strict CWE-Aware and Detection-Only metrics:
+  TP, FP, TN, FN, TPR (Recall), FPR, Precision, F1, and Youden's Index (J = TPR - FPR),
+reporting both All-Track Overall and Strictly Independent Overall (excluding
+in-sample Batou tracks) to prevent benchmark bias.
 """
+
+from __future__ import annotations
 
 import argparse
 import csv
@@ -22,6 +28,15 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 
+# Tracks strictly independent of every evaluated SAST tool's own test suite
+INDEPENDENT_TRACKS: set[str] = {
+    "owasp_java",
+    "owasp_python",
+    "castle_c250",
+    "ironoak_polyglot",
+    "ironoak_challenge",
+}
+
 # Canonical CWE equivalence families (matching OWASP Benchmark + MITRE CWE parent/child relations)
 CWE_FAMILIES: dict[str, set[str]] = {
     "sqli": {"89", "564", "943"},
@@ -30,7 +45,7 @@ CWE_FAMILIES: dict[str, set[str]] = {
     "pathtraver": {"22", "23", "36", "73", "98", "99"},
     "ssrf": {"918"},
     "deser": {"502"},
-    "crypto": {"326", "327", "328", "329", "330", "338", "347", "759", "760", "916"},
+    "crypto": {"295", "311", "319", "326", "327", "328", "329", "330", "338", "347", "759", "760", "916"},
     "hash": {"327", "328", "759", "760", "916"},
     "weakrand": {"330", "338"},
     "xxe": {"611", "776"},
@@ -40,11 +55,12 @@ CWE_FAMILIES: dict[str, set[str]] = {
     "redirect": {"601"},
     "trustbound": {"501"},
     "securecookie": {"614", "1004", "1275"},
-    "misconfig": {"16", "250", "269", "284", "732", "862", "863"},
+    "misconfig": {"16", "250", "269", "284", "353", "668", "693", "732", "862", "863", "942", "1022"},
     "redos": {"1333", "400"},
     "proto": {"1321", "915"},
-    "secrets": {"259", "321", "798"},
-    "memory": {"119", "120", "121", "122", "125", "134", "190", "416", "787"},
+    "secrets": {"259", "321", "522", "798"},
+    "memory": {"119", "120", "121", "122", "125", "134", "190", "401", "415", "416", "476", "761", "787", "822", "843"},
+    "reliability": {"253", "362", "369", "617", "628", "674", "770", "835"},
     "header": {"113", "444"},
     "ssti": {"94", "1336"},
     "csrf": {"352"},
@@ -270,9 +286,62 @@ def load_owasp_java() -> list[dict[str, Any]]:
     return cases
 
 
+def load_ironoak_polyglot() -> list[dict[str, Any]]:
+    manifest_p = ROOT / "corpora" / "ironoak_polyglot" / "manifest.json"
+    if not manifest_p.exists():
+        return []
+    data = json.loads(manifest_p.read_text(encoding="utf-8"))
+    out = []
+    for c in data["cases"]:
+        cwe_num = normalize_cwe_num(c["cwe"])
+        out.append({
+            "id": c["id"],
+            "track": "ironoak_polyglot",
+            "tier": c.get("tier", "polyglot_independent"),
+            "language": c["language"],
+            "expected_vulnerable": bool(c["expected_vulnerable"]),
+            "cwe": cwe_num,
+            "cwe_family": infer_family(c["cwe_family"], cwe_num),
+            "match_paths": [c["target_file"]] + [f for f in c["files"] if f != c["target_file"]],
+            "primary_path": c["target_file"],
+            "description": c["description"],
+        })
+    return out
+
+
+def load_castle_c250() -> list[dict[str, Any]]:
+    meta_p = ROOT / "corpora" / "castle_c250" / "CASTLE-C250.json"
+    if not meta_p.exists():
+        return []
+    data = json.loads(meta_p.read_text(encoding="utf-8"))
+    out = []
+    for t in data.get("tests", []):
+        fname = t["name"]
+        fpath = ROOT / "corpora" / "castle_c250" / "CASTLE-C250" / fname
+        if not fpath.exists():
+            continue
+        rel = fpath.relative_to(ROOT).as_posix()
+        cwe_num = normalize_cwe_num(str(t["cwe"]))
+        out.append({
+            "id": f"castle_c250/{t.get('id', fname)}",
+            "track": "castle_c250",
+            "tier": "castle_academic",
+            "language": "c",
+            "expected_vulnerable": bool(t["vulnerable"]),
+            "cwe": cwe_num,
+            "cwe_family": infer_family("", cwe_num),
+            "match_paths": [rel],
+            "primary_path": rel,
+            "description": f"CASTLE-C250 {fname} (CWE-{cwe_num}): {t.get('description', '')[:120]}",
+        })
+    return out
+
+
 def load_all_cases(tracks: set[str] | None = None) -> list[dict[str, Any]]:
     loaders = {
         "ironoak_challenge": load_ironoak_challenge,
+        "ironoak_polyglot": load_ironoak_polyglot,
+        "castle_c250": load_castle_c250,
         "batou_cve": load_batou_cve,
         "batou_bench": load_batou_bench,
         "owasp_python": load_owasp_python,
@@ -297,7 +366,10 @@ def normalize_sarif_path(uri: str) -> str:
     idx = p.find("corpora/")
     if idx >= 0:
         p = p[idx:]
-    elif any(p.startswith(prefix) for prefix in ("ironoak_challenge/", "batou/", "external/")):
+    elif any(
+        p.startswith(prefix)
+        for prefix in ("ironoak_challenge/", "ironoak_polyglot/", "castle_c250/", "batou/", "external/")
+    ):
         p = "corpora/" + p
     return p
 
@@ -383,6 +455,26 @@ def parse_sarif(sarif_path: Path) -> dict[str, list[dict[str, Any]]]:
                 ("security-group", "misconfig"),
                 ("iam", "misconfig"),
                 ("0.0.0.0", "misconfig"),
+                ("s3", "misconfig"),
+                ("cors", "misconfig"),
+                ("csp", "misconfig"),
+                ("noopener", "misconfig"),
+                ("sri", "misconfig"),
+                ("integrity", "misconfig"),
+                ("chmod", "misconfig"),
+                ("tls", "crypto"),
+                ("ssl", "crypto"),
+                ("encrypt", "crypto"),
+                ("secret", "secrets"),
+                ("password", "secrets"),
+                ("credential", "secrets"),
+                ("api-key", "secrets"),
+                ("token", "secrets"),
+                ("strcpy", "memory"),
+                ("buffer", "memory"),
+                ("overflow", "memory"),
+                ("format-string", "memory"),
+                ("unsafe", "memory"),
             ]:
                 if kw in rid_low:
                     families.add(fam)
@@ -470,13 +562,19 @@ def evaluate_sarif(
             for g, items in sorted(groups.items())
         }
 
+    indep_cases = [c for c in cases if c["track"] in INDEPENDENT_TRACKS]
     report: dict[str, Any] = {
-        "schema_version": 1,
+        "schema_version": 2,
         "tool": tool_name,
         "total_cases": len(cases),
+        "independent_cases": len(indep_cases),
         "overall": {
             "strict": score_subset(cases, strict=True),
             "relaxed": score_subset(cases, strict=False),
+        },
+        "independent_overall": {
+            "strict": score_subset(indep_cases, strict=True),
+            "relaxed": score_subset(indep_cases, strict=False),
         },
         "by_track": breakdown("track"),
         "by_language": breakdown("language"),
@@ -519,10 +617,15 @@ def print_summary(cases: list[dict[str, Any]]) -> None:
 def print_report(rep: dict[str, Any]) -> None:
     o = rep["overall"]["strict"]
     r = rep["overall"]["relaxed"]
+    ind = rep.get("independent_overall", {}).get("strict")
     print(f"\n=== SAST Evaluation Scorecard: {rep['tool']} ({rep['total_cases']} cases) ===")
     print(
         f"  Overall (Strict CWE) : TPR={o['tpr']*100:5.1f}%  FPR={o['fpr']*100:5.1f}%  Prec={o['precision']*100:5.1f}%  F1={o['f1']*100:5.1f}%  Youden={o['youden']*100:+6.1f}%  (TP={o['tp']} FP={o['fp']} TN={o['tn']} FN={o['fn']})"
     )
+    if ind and ind["cases"] > 0:
+        print(
+            f"  Independent Only     : TPR={ind['tpr']*100:5.1f}%  FPR={ind['fpr']*100:5.1f}%  Prec={ind['precision']*100:5.1f}%  F1={ind['f1']*100:5.1f}%  Youden={ind['youden']*100:+6.1f}%  (n={ind['cases']}, excl. Batou tracks)"
+        )
     print(
         f"  Overall (Relaxed)    : TPR={r['tpr']*100:5.1f}%  FPR={r['fpr']*100:5.1f}%  Prec={r['precision']*100:5.1f}%  F1={r['f1']*100:5.1f}%  Youden={r['youden']*100:+6.1f}%"
     )

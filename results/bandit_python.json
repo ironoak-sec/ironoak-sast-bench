@@ -189,6 +189,34 @@
       }
     }
   },
+  "independent_by_language": {
+    "python": {
+      "strict": {
+        "cases": 3398,
+        "tp": 526,
+        "fp": 158,
+        "tn": 1704,
+        "fn": 1010,
+        "tpr": 0.3424,
+        "fpr": 0.0849,
+        "precision": 0.769,
+        "f1": 0.4739,
+        "youden": 0.2576
+      },
+      "relaxed": {
+        "cases": 3398,
+        "tp": 694,
+        "fp": 387,
+        "tn": 1475,
+        "fn": 842,
+        "tpr": 0.4518,
+        "fpr": 0.2078,
+        "precision": 0.642,
+        "f1": 0.5304,
+        "youden": 0.244
+      }
+    }
+  },
   "by_cwe_family": {
     "cmdi": {
       "strict": {

@@ -137,6 +137,34 @@
       }
     }
   },
+  "independent_by_language": {
+    "java": {
+      "strict": {
+        "cases": 4180,
+        "tp": 1420,
+        "fp": 503,
+        "tn": 1542,
+        "fn": 715,
+        "tpr": 0.6651,
+        "fpr": 0.246,
+        "precision": 0.7384,
+        "f1": 0.6999,
+        "youden": 0.4191
+      },
+      "relaxed": {
+        "cases": 4180,
+        "tp": 1734,
+        "fp": 1177,
+        "tn": 868,
+        "fn": 401,
+        "tpr": 0.8122,
+        "fpr": 0.5756,
+        "precision": 0.5957,
+        "f1": 0.6873,
+        "youden": 0.2366
+      }
+    }
+  },
   "by_cwe_family": {
     "cmdi": {
       "strict": {

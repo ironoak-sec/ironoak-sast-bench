@@ -241,6 +241,60 @@
       }
     }
   },
+  "independent_by_language": {
+    "javascript": {
+      "strict": {
+        "cases": 1440,
+        "tp": 97,
+        "fp": 38,
+        "tn": 682,
+        "fn": 623,
+        "tpr": 0.1347,
+        "fpr": 0.0528,
+        "precision": 0.7185,
+        "f1": 0.2269,
+        "youden": 0.0819
+      },
+      "relaxed": {
+        "cases": 1440,
+        "tp": 223,
+        "fp": 84,
+        "tn": 636,
+        "fn": 497,
+        "tpr": 0.3097,
+        "fpr": 0.1167,
+        "precision": 0.7264,
+        "f1": 0.4343,
+        "youden": 0.1931
+      }
+    },
+    "typescript": {
+      "strict": {
+        "cases": 1462,
+        "tp": 108,
+        "fp": 44,
+        "tn": 687,
+        "fn": 623,
+        "tpr": 0.1477,
+        "fpr": 0.0602,
+        "precision": 0.7105,
+        "f1": 0.2446,
+        "youden": 0.0876
+      },
+      "relaxed": {
+        "cases": 1462,
+        "tp": 245,
+        "fp": 101,
+        "tn": 630,
+        "fn": 486,
+        "tpr": 0.3352,
+        "fpr": 0.1382,
+        "precision": 0.7081,
+        "f1": 0.455,
+        "youden": 0.197
+      }
+    }
+  },
   "by_cwe_family": {
     "cmdi": {
       "strict": {

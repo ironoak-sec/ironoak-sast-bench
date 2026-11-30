@@ -705,9 +705,10 @@ def evaluate_sarif(
                     tn += 1
         return compute_metrics(tp, fp, tn, fn)
 
-    def breakdown(key: str) -> dict[str, Any]:
+    def breakdown(key: str, subset: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+        src = cases if subset is None else subset
         groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
-        for c in cases:
+        for c in src:
             groups[c[key]].append(c)
         return {
             g: {
@@ -733,6 +734,7 @@ def evaluate_sarif(
         },
         "by_track": breakdown("track"),
         "by_language": breakdown("language"),
+        "independent_by_language": breakdown("language", indep_cases),
         "by_cwe_family": breakdown("cwe_family"),
         "by_tier": breakdown("tier"),
     }

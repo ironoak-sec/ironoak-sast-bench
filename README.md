@@ -2,11 +2,11 @@
 
 > **A reproducible, SARIF 2.1.0–native polyglot SAST benchmark spanning ALL 19 Ironoak languages — 33,826 zero-clone TP/FP cases (32,736 strictly independent) evaluated head-to-head across 21 open-source SAST engines as the foundation for [Ironoak SAST](https://github.com/ironoak-sec).**
 
-> **Out-of-the-box open-source defaults:** Every engine is evaluated with its **stock, un-tuned open-source ruleset** — no custom benchmark rules, no paid Pro tiers (e.g., Semgrep Pro inter-file engine), and no third-party framework stub plugins (e.g., Psalm Laravel/Symfony plugins): OpenGrep (`opengrep-rules` security), Semgrep OSS (`p/default`, `p/security-audit+p/owasp-top-ten+p/cwe-top-25`), CodeQL (`*-security-extended.qls`), Bearer (`bearer scan`), Batou (`default`, `--with-regex`), Ruff (`--select S`), Bandit, Gosec, Cppcheck, Clang SA (`core,unix,cplusplus,security`), Flawfinder, PMD (`java/security.xml`), ESLint (`eslint-plugin-security`), Psalm (`--taint-analysis`), Checkov, Trivy (`config`), KubeLinter, Kubescape, cfn-lint, ShellCheck, and Gitleaks.
+> **True out-of-the-box open-source defaults:** Every engine is evaluated strictly on its **stock, un-tuned default open-source ruleset** — no custom benchmark rules, no paid Pro tiers (e.g., Semgrep Pro inter-file engine), no third-party framework stub plugins (e.g., Psalm Laravel/Symfony plugins), and no opt-in noisy regex-spray modes (`batou --with-regex` is excluded from default rankings because it fires on 57%–81% of safe controls, e.g. 720/720 FastAPI & NestJS files, gaming Strict-CWE Youden's J via off-target alerts): OpenGrep (`opengrep-rules` security), Semgrep OSS (`p/default`), CodeQL (`*-security-extended.qls`), Bearer (`bearer scan`), Batou (default dataflow), Ruff (`--select S`), Bandit, Gosec, Cppcheck, Clang SA (`core,unix,cplusplus,security`), Flawfinder, PMD (`java/security.xml`), ESLint (`eslint-plugin-security`), Psalm (`--taint-analysis`), Checkov, Trivy (`config`), KubeLinter, Kubescape, cfn-lint, ShellCheck, and Gitleaks.
 
 ![Per-Language SAST Engine Ranking](charts/per_language_ranking.svg)
 
-Every Ironoak language carries **458 to 4,200 real upstream security cases** (zero template clones), scored with Strict CWE-Aware Youden's Index (`J = TPR - FPR`) on strictly independent tracks (excluding Batou's own suites from per-language and aggregate comparisons).
+Every Ironoak language carries **458 to 4,200 real upstream security cases** (zero template clones), scored with Strict CWE-Aware Youden's Index (`J = TPR - FPR`) and Any-Alert Safe-File FPR (`rFPR`) on strictly independent tracks (excluding Batou's own suites from per-language and aggregate comparisons).
 
 ![Corpus Coverage Overview](charts/corpus_overview.svg)
 
@@ -18,29 +18,29 @@ Each quadrant compares every applicable SAST engine **apples-to-apples on strict
 
 ![Per-Language Multi-Tool SAST Accuracy Quadrants](charts/per_language_quadrants.svg)
 
-### Strictly Independent Per-Language Scorecard (Strict CWE Youden's J)
+### Strictly Independent Per-Language Scorecard (True Defaults · Strict CWE Youden's J)
 
-| Language | Indep. Cases | OpenGrep `2.1` | Semgrep `p/def` | Batou `def` | Batou `regex` | CodeQL `2.27` | Bearer `2.1` | Specialist Engines |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
-| **`java`** | 4,182 | +37.0% | +33.7% | +41.2% | **+64.2%** | +48.0% | +29.3% | PMD 0.0% |
-| **`python`** | 3,398 | +16.3% | +13.6% | +23.8% | **+47.9%** | +9.0% | +21.1% | **Ruff +25.7%** *(0.82s)*, Bandit +24.5% |
-| **`go`** | 1,220 | +23.9% | +23.9% | +34.3% | **+40.8%** | +18.7% | +19.0% | Gosec +18.0% |
-| **`javascript`** | 1,440 | +6.4% | +5.0% | +8.3% | **+28.5%** | +17.4% | +5.4% | ESLint +0.6% |
-| **`typescript`** | 1,462 | +6.8% | +5.5% | +3.7% | **+25.7%** | +18.1% | +6.6% | ESLint +0.8% |
-| **`php`** | 1,444 | +6.1% | +2.5% | +13.3% | **+20.5%** | — | +2.2% | Psalm +0.3% *(+100% Challenge / +66.7% CVEs)* |
-| **`rust`** | 1,206 | +4.6% | 0.0% | +8.3% | **+18.2%** | +4.3% *(0.3% FPR)* | — | — |
-| **`csharp`** | 1,328 | +0.1% | +0.1% | +3.8% | **+16.3%** | +8.6% *(1.4% FPR)* | — | — |
-| **`c`** | 1,392 | +3.9% | 0.0% | +7.0% | +9.1% | +3.1% | — | **Cppcheck +14.0%**, **Clang SA +12.6%**, Flawfinder +1.9%, Gitleaks +0.3% |
-| **`cpp`** | 2,112 | 0.0% | 0.0% | +5.8% | +4.7% | +3.2% | — | **Cppcheck +12.2%**, **Clang SA +9.2%**, Flawfinder +4.8% |
-| **`hcl`** | 2,280 | +8.4% | +5.7% | 0.0% | 0.0% | — | — | **Checkov +11.2%**, Trivy +4.8%, Gitleaks +0.1% |
-| **`json`** | 1,878 | +0.3% | +0.3% | 0.0% | 0.0% | — | — | **Checkov +8.1%**, Trivy +3.4%, Gitleaks +0.4%, cfn-lint +0.3% |
-| **`yaml`** | 2,864 | +2.6% | +2.4% | 0.0% | 0.0% | — | — | **Checkov +5.7%**, Trivy +2.4%, Gitleaks +0.6%, Kubescape +0.2%, cfn-lint +0.2%, KubeLinter +0.1% |
-| **`bash`** | 458 | 0.0% | 0.0% | +0.9% | +1.3% | — | — | **ShellCheck +2.2%** *(+9.6% relaxed)* |
-| **`html`** | 1,238 | **+1.0%** | +0.2% | 0.0% | 0.0% | — | — | — |
-| **`asm`** | 1,170 | **+0.2%** | 0.0% | 0.0% | 0.0% | — | — | **Gitleaks +0.2%** |
-| **`php_only`** | 1,424 | 0.0% | 0.0% | 0.0% | -5.6% | — | — | Psalm 0.0% |
-| **`toml`** | 1,420 | -0.1% | 0.0% | 0.0% | 0.0% | — | — | — |
-| **`sql`** | 820 | 0.0% | 0.0% | 0.0% | 0.0% | — | — | — |
+| Language | Indep. Cases | #1 Default (`rFPR`) | OpenGrep `2.1` | Semgrep `p/def` | Batou `def` | CodeQL `2.27` | Bearer `2.1` | Specialist Engines |
+| :--- | ---: | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| **`java`** | 4,182 | **CodeQL +48.0%** *(57.6%)* | +37.0% | +33.7% | +41.2% | **+48.0%** | +29.3% | PMD 0.0% |
+| **`go`** | 1,220 | **Batou +34.3%** *(22.8%)* | +23.9% | +23.9% | **+34.3%** | +18.7% | +19.0% | Gosec +18.0% |
+| **`python`** | 3,398 | **Ruff +25.7%** *(18.1%)* | +16.3% | +13.6% | +23.8% | +9.0% | +21.1% | **Ruff +25.7%** *(0.82s)*, Bandit +24.5% |
+| **`typescript`** | 1,462 | **CodeQL +18.1%** *(13.8%)* | +6.8% | +5.5% | +3.7% | **+18.1%** | +6.6% | ESLint +0.8% |
+| **`javascript`** | 1,440 | **CodeQL +17.4%** *(11.7%)* | +6.4% | +5.0% | +8.3% | **+17.4%** | +5.4% | ESLint +0.6% |
+| **`c`** | 1,392 | **Cppcheck +14.0%** *(0.0%)* | +3.9% | 0.0% | +7.0% | +3.1% | — | **Cppcheck +14.0%**, Clang SA +12.6%, Flawfinder +1.9%, Gitleaks +0.3% |
+| **`php`** | 1,444 | **Batou +13.3%** *(16.5%)* | +6.1% | +2.5% | **+13.3%** | — | +2.2% | Psalm +0.3% *(+100% Challenge / +66.7% CVEs)* |
+| **`cpp`** | 2,112 | **Cppcheck +12.2%** *(4.1%)* | 0.0% | 0.0% | +5.8% | +3.2% | — | **Cppcheck +12.2%**, Clang SA +9.2%, Flawfinder +4.8% |
+| **`hcl`** | 2,280 | **Checkov +11.2%** *(69.4%)* | +8.4% | +5.7% | 0.0% | — | — | **Checkov +11.2%**, Trivy +4.8%, Gitleaks +0.1% |
+| **`csharp`** | 1,328 | **CodeQL +8.6%** *(1.4%)* | +0.1% | +0.1% | +3.8% | **+8.6%** | — | — |
+| **`rust`** | 1,206 | **Batou +8.3%** *(23.1%)* | +4.6% | 0.0% | **+8.3%** | +4.3% | — | — |
+| **`json`** | 1,878 | **Checkov +8.1%** *(69.3%)* | +0.3% | +0.3% | 0.0% | — | — | **Checkov +8.1%**, Trivy +3.4%, Gitleaks +0.4%, cfn-lint +0.3% |
+| **`yaml`** | 2,864 | **Checkov +5.7%** *(57.3%)* | +2.6% | +2.4% | 0.0% | — | — | **Checkov +5.7%**, Trivy +2.4%, Gitleaks +0.6%, Kubescape +0.2%, cfn-lint +0.2%, KubeLinter +0.1% |
+| **`bash`** | 458 | **ShellCheck +2.2%** *(35.8%)* | 0.0% | 0.0% | +0.9% | — | — | **ShellCheck +2.2%** *(+9.6% relaxed)* |
+| **`html`** | 1,238 | **OpenGrep +1.0%** *(0.8%)* | **+1.0%** | +0.2% | 0.0% | — | — | — |
+| **`asm`** | 1,170 | **OpenGrep +0.2%** *(0.0%)* | **+0.2%** | 0.0% | 0.0% | — | — | **Gitleaks +0.2%** |
+| **`php_only`** | 1,424 | *None > 0%* | 0.0% | 0.0% | 0.0% | — | — | Psalm 0.0% |
+| **`toml`** | 1,420 | *None > 0%* | -0.1% | 0.0% | 0.0% | — | — | — |
+| **`sql`** | 820 | *None > 0%* | 0.0% | 0.0% | 0.0% | — | — | — |
 
 ---
 

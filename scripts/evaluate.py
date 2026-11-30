@@ -735,18 +735,19 @@ def evaluate_sarif(
                     tn += 1
         return compute_metrics(tp, fp, tn, fn)
 
+    def score_pair(subset: list[dict[str, Any]]) -> dict[str, Any]:
+        st = score_subset(subset, strict=True)
+        rl = score_subset(subset, strict=False)
+        st["any_alert_fpr"] = rl["fpr"]
+        st["effective_j"] = round(st["tpr"] - rl["fpr"], 4)
+        return {"strict": st, "relaxed": rl}
+
     def breakdown(key: str, subset: list[dict[str, Any]] | None = None) -> dict[str, Any]:
         src = cases if subset is None else subset
         groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
         for c in src:
             groups[c[key]].append(c)
-        return {
-            g: {
-                "strict": score_subset(items, strict=True),
-                "relaxed": score_subset(items, strict=False),
-            }
-            for g, items in sorted(groups.items())
-        }
+        return {g: score_pair(items) for g, items in sorted(groups.items())}
 
     indep_cases = [c for c in cases if c["track"] in INDEPENDENT_TRACKS]
     report: dict[str, Any] = {
@@ -754,14 +755,8 @@ def evaluate_sarif(
         "tool": tool_name,
         "total_cases": len(cases),
         "independent_cases": len(indep_cases),
-        "overall": {
-            "strict": score_subset(cases, strict=True),
-            "relaxed": score_subset(cases, strict=False),
-        },
-        "independent_overall": {
-            "strict": score_subset(indep_cases, strict=True),
-            "relaxed": score_subset(indep_cases, strict=False),
-        },
+        "overall": score_pair(cases),
+        "independent_overall": score_pair(indep_cases),
         "by_track": breakdown("track"),
         "by_language": breakdown("language"),
         "independent_by_language": breakdown("language", indep_cases),

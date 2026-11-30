@@ -35,6 +35,13 @@ INDEPENDENT_TRACKS: set[str] = {
     "benchproctor",
     "juliet_csharp",
     "castle_c250",
+    "kics_hcl",
+    "kics_json",
+    "juliet_php_only",
+    "rustsec_toml",
+    "compiled_asm",
+    "dompurify_html",
+    "libinjection_sql",
     "ironoak_polyglot",
     "ironoak_challenge",
 }
@@ -47,22 +54,40 @@ CWE_FAMILIES: dict[str, set[str]] = {
     "pathtraver": {"22", "23", "36", "73", "98", "99"},
     "ssrf": {"918"},
     "deser": {"502"},
-    "crypto": {"295", "311", "319", "326", "327", "328", "329", "330", "338", "347", "759", "760", "916"},
+    "crypto": {
+        "295", "298", "299", "311", "312", "316", "319", "325", "326", "327",
+        "328", "329", "330", "338", "345", "347", "350", "358", "385", "757",
+        "759", "760", "916", "924",
+    },
     "hash": {"327", "328", "759", "760", "916"},
     "weakrand": {"330", "338"},
     "xxe": {"611", "776"},
     "ldapi": {"90"},
-    "xpathi": {"643"},
+    "xpathi": {"91", "643"},
     "codei": {"94", "95", "96", "470", "917"},
     "redirect": {"601"},
     "trustbound": {"501"},
     "securecookie": {"614", "1004", "1275"},
-    "misconfig": {"16", "250", "269", "284", "353", "668", "693", "732", "862", "863", "942", "1022"},
+    "auth": {"287", "288", "306", "307", "521", "613", "620", "639", "1390"},
+    "logging": {"532", "778", "779"},
+    "infoleak": {"200", "201", "209", "497", "526", "530", "668", "922"},
+    "vuln_dep": {"829", "1104", "1329", "1357", "1395"},
+    "misconfig": {
+        "16", "20", "155", "250", "266", "269", "276", "280", "281", "282",
+        "284", "285", "286", "353", "440", "451", "477", "552", "573", "602",
+        "610", "653", "664", "665", "668", "693", "694", "695", "697", "706",
+        "710", "732", "800", "807", "862", "863", "912", "913", "923", "942",
+        "1021", "1022", "1099", "1188", "1269",
+    },
     "redos": {"1333", "400"},
     "proto": {"1321", "915"},
-    "secrets": {"259", "321", "522", "798"},
-    "memory": {"119", "120", "121", "122", "125", "126", "134", "190", "401", "415", "416", "457", "476", "761", "787", "822", "843"},
-    "reliability": {"253", "362", "369", "617", "628", "674", "770", "835"},
+    "secrets": {"256", "259", "321", "522", "798"},
+    "memory": {"119", "120", "121", "122", "125", "126", "134", "190", "401", "415", "416", "457", "476", "761", "787", "788", "822", "843"},
+    "reliability": {
+        "253", "362", "369", "390", "400", "404", "406", "410", "459", "460",
+        "617", "628", "674", "682", "703", "754", "758", "770", "799", "835",
+        "1041",
+    },
     "header": {"113", "444"},
     "loginjection": {"117"},
     "ssti": {"94", "1336"},
@@ -435,6 +460,29 @@ def load_juliet_csharp() -> list[dict[str, Any]]:
     return out
 
 
+def load_prepared_suite(suite_name: str) -> list[dict[str, Any]]:
+    manifest_p = ROOT / "corpora" / "external" / "prepared" / suite_name / "manifest.json"
+    if not manifest_p.exists():
+        return []
+    data = json.loads(manifest_p.read_text(encoding="utf-8"))
+    out = []
+    for c in data["cases"]:
+        cwe_num = normalize_cwe_num(c["cwe"])
+        out.append({
+            "id": c["id"],
+            "track": suite_name,
+            "tier": c.get("tier", suite_name),
+            "language": c["language"],
+            "expected_vulnerable": bool(c["expected_vulnerable"]),
+            "cwe": cwe_num,
+            "cwe_family": infer_family(c.get("cwe_family", ""), cwe_num),
+            "match_paths": [c["target_file"]],
+            "primary_path": c["target_file"],
+            "description": c["description"],
+        })
+    return out
+
+
 def load_all_cases(tracks: set[str] | None = None) -> list[dict[str, Any]]:
     loaders = {
         "ironoak_challenge": load_ironoak_challenge,
@@ -442,6 +490,13 @@ def load_all_cases(tracks: set[str] | None = None) -> list[dict[str, Any]]:
         "castle_c250": load_castle_c250,
         "benchproctor": load_benchproctor,
         "juliet_csharp": load_juliet_csharp,
+        "kics_hcl": lambda: load_prepared_suite("kics_hcl"),
+        "kics_json": lambda: load_prepared_suite("kics_json"),
+        "juliet_php_only": lambda: load_prepared_suite("juliet_php_only"),
+        "rustsec_toml": lambda: load_prepared_suite("rustsec_toml"),
+        "compiled_asm": lambda: load_prepared_suite("compiled_asm"),
+        "dompurify_html": lambda: load_prepared_suite("dompurify_html"),
+        "libinjection_sql": lambda: load_prepared_suite("libinjection_sql"),
         "batou_cve": load_batou_cve,
         "batou_bench": load_batou_bench,
         "owasp_python": load_owasp_python,

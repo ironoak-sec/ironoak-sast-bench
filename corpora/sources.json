@@ -86,6 +86,43 @@
       "license": "Public-Domain",
       "path": "corpora/external/juliet-php",
       "description": "NIST SARD / Stivalet PHP Vulnerability Test Suite (Public Domain)."
+    },
+    {
+      "id": "kics",
+      "kind": "external_fetch",
+      "repository": "https://github.com/Checkmarx/kics.git",
+      "commit": "39fc33be3b0873539b5ffedb45c12e74da96b7f4",
+      "license": "Apache-2.0",
+      "path": "corpora/external/kics",
+      "sparse_paths": ["assets/queries"],
+      "description": "Checkmarx KICS IaC security query test suite: real positive/negative Terraform/HCL (AWS/GCP/Azure/K8s/Alicloud/GitHub) and JSON (CloudFormation/ARM/OpenAPI/K8s) pairs with CWE metadata."
+    },
+    {
+      "id": "rustsec-advisory-db",
+      "kind": "external_fetch",
+      "repository": "https://github.com/rustsec/advisory-db.git",
+      "commit": "05e4504a7e156a2c313ce29dd5b4c15cd76ce1dc",
+      "license": "CC0-1.0",
+      "path": "corpora/external/rustsec-advisory-db",
+      "description": "Official RustSec Security Advisory Database (1,570 real CVE/RUSTSEC advisories generating paired vulnerable vs patched Cargo.toml manifests)."
+    },
+    {
+      "id": "dompurify",
+      "kind": "external_fetch",
+      "repository": "https://github.com/cure53/DOMPurify.git",
+      "commit": "f8bd12e111f5e6a87b32531c3a9db8aa27803c82",
+      "license": "Apache-2.0",
+      "path": "corpora/external/dompurify",
+      "description": "Cure53 DOMPurify real-world browser XSS test vectors paired with sanitized safe HTML controls."
+    },
+    {
+      "id": "libinjection",
+      "kind": "external_fetch",
+      "repository": "https://github.com/client9/libinjection.git",
+      "commit": "e86ff4019a4343579cc307d96d79272d5efcd1be",
+      "license": "BSD-3-Clause",
+      "path": "corpora/external/libinjection",
+      "description": "client9/libinjection real-world SQLi and XSS attack payloads plus false-positive safe control corpus."
     }
   ]
 }

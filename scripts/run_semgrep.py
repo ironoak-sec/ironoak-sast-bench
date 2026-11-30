@@ -18,7 +18,16 @@ def run_config(name: str, configs: list[str], targets: list[Path], out_json: Pat
     cmd = ["semgrep", "scan"]
     for cfg in configs:
         cmd.extend(["--config", cfg])
-    cmd.extend(["--sarif", "--output", str(sarif_path), "--metrics=off", "--no-git-ignore", "--quiet"])
+    cmd.extend([
+        "--sarif",
+        "--output",
+        str(sarif_path),
+        "--metrics=off",
+        "--no-git-ignore",
+        "--exclude",
+        "manifest.json",
+        "--quiet",
+    ])
     cmd.extend(str(t) for t in targets if t.exists())
 
     ver = subprocess.check_output(["semgrep", "--version"], text=True).strip().splitlines()[0]
@@ -84,6 +93,9 @@ def main() -> None:
         juliet_cs = ROOT / "corpora" / "external" / "juliet-csharp-split"
         if juliet_cs.exists():
             targets.append(juliet_cs)
+        prepared_dir = ROOT / "corpora" / "external" / "prepared"
+        if prepared_dir.exists():
+            targets.append(prepared_dir)
 
     run_config("semgrep_default", ["p/default"], targets, ROOT / "results" / "semgrep_default.json")
     run_config(

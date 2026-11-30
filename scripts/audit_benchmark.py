@@ -154,10 +154,14 @@ def audit() -> int:
         if sg.exists():
             by_f = evaluate.parse_sarif(sg)
             has_juliet = any("juliet-csharp-split/" in k for k in by_f)
-            if not has_juliet:
-                failures.append("Semgrep produced 0 findings in juliet-csharp-split (check --no-git-ignore!)")
+            has_kics_hcl = any("prepared/kics_hcl/" in k for k in by_f)
+            has_kics_json = any("prepared/kics_json/" in k for k in by_f)
+            if not (has_juliet and has_kics_hcl and has_kics_json):
+                failures.append(
+                    f"Semgrep missed gitignored external suites (juliet={has_juliet}, kics_hcl={has_kics_hcl}, kics_json={has_kics_json})"
+                )
             else:
-                print("[PASS] 5d. Semgrep scanned gitignored external suites (--no-git-ignore verified)")
+                print("[PASS] 5d. Semgrep scanned gitignored external suites (juliet_csharp, kics_hcl, kics_json verified)")
 
     if failures:
         print("\n=== ANTI-CHEAT AUDIT FAILED ===")

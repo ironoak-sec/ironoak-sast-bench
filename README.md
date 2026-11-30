@@ -2,6 +2,8 @@
 
 > **A reproducible, SARIF 2.1.0–native polyglot SAST benchmark spanning ALL 18 Ironoak languages — 30,962 zero-clone TP/FP cases (29,872 strictly independent) evaluated head-to-head across 14 open-source SAST engines as the foundation for [Ironoak SAST](https://github.com/ironoak-sec).**
 
+![Per-Language SAST Engine Ranking](charts/per_language_ranking.svg)
+
 Every Ironoak language carries **458 to 4,200 real upstream security cases** (zero template clones), scored with Strict CWE-Aware Youden's Index (`J = TPR - FPR`) on strictly independent tracks (excluding Batou's own suites from per-language and aggregate comparisons).
 
 ![Corpus Coverage Overview](charts/corpus_overview.svg)

@@ -151,6 +151,143 @@ def per_language_entries(tools: dict[str, dict[str, Any]], lang: str) -> list[di
     return entries
 
 
+def chart_per_language_ranking(tools: dict[str, dict[str, Any]]) -> None:
+    """Hero banner chart: #1 Winner & #2 Runner-Up SAST Engine per Language across all 18 languages."""
+    sg_def = tools["semgrep_default"]
+    all_langs = sorted(sg_def["independent_by_language"].keys())
+
+    rows_data = []
+    for lang in all_langs:
+        ents = per_language_entries(tools, lang)
+        n_ind = sg_def["independent_by_language"][lang]["strict"]["cases"]
+        # Pick distinct-family runner-up when possible? No, show true #1 and true #2 from distinct engines
+        top1 = ents[0] if ents else None
+        # For #2 runner-up, pick the highest-scoring DIFFERENT engine family (e.g. don't show Batou def right behind Batou regex when CodeQL/Bandit/etc. exists — wait: for true transparency, show the true #2 distinct engine family!)
+        def family(lbl: str) -> str:
+            if lbl.startswith("Batou"):
+                return "Batou"
+            if lbl.startswith("Semgrep"):
+                return "Semgrep"
+            return lbl
+
+        top2 = None
+        if top1:
+            f1 = family(top1["label"])
+            for e in ents[1:]:
+                if family(e["label"]) != f1 and e["m"]["youden"] > 0.0:
+                    top2 = e
+                    break
+        best_j = top1["m"]["youden"] if top1 else 0.0
+        rows_data.append((lang, n_ind, best_j, top1, top2))
+
+    rows_data.sort(key=lambda x: (round(x[2], 4), x[1]), reverse=True)
+
+    w = 1140
+    top = 116
+    row_h = 28
+    bottom = 52
+    h = top + len(rows_data) * row_h + bottom
+
+    left_bar = 196
+    bar_w = 472
+    col1_x = left_bar + bar_w + 28
+    right_col_x = col1_x + 184  # runner-up column start
+
+    ind_total = sg_def["independent_cases"]
+    parts = svg_header(
+        w,
+        h,
+        "Per-Language SAST Engine Ranking — #1 Winner & Runner-Up (18 Languages · 14 Engines)",
+        f"Strictly independent Strict-CWE Youden's J (TPR - FPR) across {ind_total:,} cases · Bar = #1 engine, diamond = #2 distinct engine",
+    )
+
+    # Top winner-engine legend
+    ly = 79
+    legend_items = [
+        ("Batou (regex)", PALETTE["emerald"]),
+        ("Cppcheck 2.22", PALETTE["sky"]),
+        ("Checkov 3.4", PALETTE["indigo"]),
+        ("OpenGrep 2.1", PALETTE["cyan"]),
+        ("ShellCheck", PALETTE["amber"]),
+        ("No engine > 0%", PALETTE["rose"]),
+    ]
+    lx = 28.0
+    for lbl, col in legend_items:
+        parts.append(f'<rect x="{lx:.1f}" y="{ly - 9}" width="11" height="11" rx="2.5" fill="{col}"/>')
+        parts.append(f'<text x="{lx + 16:.1f}" y="{ly}" font-family="{FONT}" font-size="11" font-weight="600" fill="{PALETTE["text"]}">{escape(lbl)}</text>')
+        lx += 16 + len(lbl) * 6.7 + 18
+
+    # Column headers
+    parts.append(f'<text x="28" y="{top - 12}" font-family="{FONT}" font-size="10" font-weight="700" fill="{PALETTE["subtle"]}">Rank &amp; Language</text>')
+    parts.append(f'<text x="{col1_x}" y="{top - 12}" font-family="{FONT}" font-size="10" font-weight="700" fill="{PALETTE["subtle"]}">#1 Engine (Youden J)</text>')
+    parts.append(f'<text x="{right_col_x}" y="{top - 12}" font-family="{FONT}" font-size="10" font-weight="700" fill="{PALETTE["subtle"]}">#2 Runner-Up (Distinct Engine)</text>')
+
+    # Plot background & 0..100% grid
+    parts.append(f'<rect x="{left_bar}" y="{top - 4}" width="{bar_w}" height="{len(rows_data) * row_h + 4}" rx="6" fill="{PALETTE["panel"]}"/>')
+    for pct in (0, 20, 40, 60, 80, 100):
+        gx = left_bar + (pct / 100.0) * bar_w
+        parts.append(f'<line x1="{gx:.1f}" y1="{top - 4}" x2="{gx:.1f}" y2="{top + len(rows_data) * row_h}" stroke="{PALETTE["grid"]}"/>')
+        parts.append(f'<text x="{gx:.1f}" y="{top - 11}" text-anchor="middle" font-family="{MONO}" font-size="9.8" fill="{PALETTE["subtle"]}">{pct}%</text>')
+
+    def winner_color(lbl: str, jv: float) -> str:
+        if jv <= 0.0005:
+            return PALETTE["rose"]
+        if lbl.startswith("Batou"):
+            return PALETTE["emerald"]
+        if lbl.startswith("Cppcheck"):
+            return PALETTE["sky"]
+        if lbl.startswith("Checkov"):
+            return PALETTE["indigo"]
+        if lbl.startswith("OpenGrep"):
+            return PALETTE["cyan"]
+        if lbl.startswith("ShellCheck"):
+            return PALETTE["amber"]
+        return PALETTE["teal"]
+
+    for idx, (lang, n_ind, best_j, top1, top2) in enumerate(rows_data):
+        y = top + idx * row_h
+        if idx % 2 == 1:
+            parts.append(f'<rect x="24" y="{y}" width="{w - 48}" height="{row_h}" rx="4" fill="#f8fafc" opacity="0.75"/>')
+
+        # Rank + Language + n
+        parts.append(f'<text x="46" y="{y + 18}" text-anchor="end" font-family="{MONO}" font-size="10" font-weight="700" fill="{PALETTE["subtle"]}">#{idx + 1}</text>')
+        parts.append(f'<text x="58" y="{y + 18}" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{PALETTE["text"]}">{escape(lang)}</text>')
+        parts.append(f'<text x="{left_bar - 10}" y="{y + 18}" text-anchor="end" font-family="{MONO}" font-size="9.5" fill="{PALETTE["subtle"]}">n={n_ind:,}</text>')
+
+        # Winner bar
+        w_lbl = top1["label"] if top1 else "None"
+        w_col = winner_color(w_lbl, best_j)
+        if best_j > 0.0005:
+            bw = max(best_j * bar_w, 4.0)
+            parts.append(f'<rect x="{left_bar}" y="{y + 6}" width="{bw:.1f}" height="16" rx="3" fill="{w_col}" opacity="0.90"/>')
+            # Runner-up diamond marker on the same 0-100% scale
+            if top2 is not None and top2["m"]["youden"] > 0.0005:
+                r2x = left_bar + top2["m"]["youden"] * bar_w
+                ryc = y + 14.0
+                parts.append(
+                    f'<polygon points="{r2x:.1f},{ryc - 4.5:.1f} {r2x + 4.5:.1f},{ryc:.1f} {r2x:.1f},{ryc + 4.5:.1f} {r2x - 4.5:.1f},{ryc:.1f}" '
+                    f'fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>'
+                )
+            # #1 label pill right of plot
+            parts.append(f'<text x="{col1_x}" y="{y + 18}" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{w_col}">{best_j*100:+5.1f}%</text>')
+            parts.append(f'<text x="{col1_x + 54}" y="{y + 18}" font-family="{FONT}" font-size="10.5" font-weight="600" fill="{PALETTE["text"]}">{escape(w_lbl)}</text>')
+        else:
+            parts.append(f'<rect x="{left_bar}" y="{y + 6}" width="4" height="16" rx="2" fill="{PALETTE["rose"]}" opacity="0.85"/>')
+            parts.append(f'<rect x="{col1_x}" y="{y + 5}" width="118" height="18" rx="4" fill="#fee2e2"/>')
+            parts.append(f'<text x="{col1_x + 59}" y="{y + 17.5}" text-anchor="middle" font-family="{MONO}" font-size="9.6" font-weight="700" fill="#991b1b">No engine &gt; 0%</text>')
+
+        # #2 Runner-up column
+        if top2 is not None:
+            r2j = top2["m"]["youden"] * 100.0
+            parts.append(f'<text x="{right_col_x}" y="{y + 18}" font-family="{FONT}" font-size="10.3" font-weight="600" fill="{PALETTE["muted"]}">{escape(top2["label"])}</text>')
+            parts.append(f'<text x="{w - 30}" y="{y + 18}" text-anchor="end" font-family="{MONO}" font-size="10.2" font-weight="700" fill="{PALETTE["muted"]}">{r2j:+5.1f}%</text>')
+        else:
+            parts.append(f'<text x="{right_col_x}" y="{y + 18}" font-family="{MONO}" font-size="10" fill="#94a3b8">—</text>')
+
+    footnote = "14 engines evaluated on strictly independent cases (excl. Batou tracks) · Remaining 36%–100% bar headroom shows unsolved SAST gap per language"
+    (CHARTS_DIR / "per_language_ranking.svg").write_text(svg_footer(parts, w, h, footnote))
+
+
 def chart_per_language_quadrants(tools: dict[str, dict[str, Any]]) -> None:
     """3x6 Small-Multiples Per-Language TPR vs. FPR Accuracy Quadrants across all 18 Ironoak languages."""
     sg_def = tools["semgrep_default"]
@@ -583,12 +720,13 @@ def main() -> None:
         "shellcheck_bash",
     ]
     tools = {k: json.loads((ROOT / "results" / f"{k}.json").read_text()) for k in keys if (ROOT / "results" / f"{k}.json").exists()}
+    chart_per_language_ranking(tools)
     chart_per_language_quadrants(tools)
     chart_track_comparison(tools)
     chart_language_heatmap(tools)
     chart_corpus_overview(tools["semgrep_default"])
     tot = tools["semgrep_default"]["total_cases"]
-    print(f"Generated 4 multi-tool 14-engine {tot:,}-case 18-language SVG charts in", CHARTS_DIR)
+    print(f"Generated 5 multi-tool 14-engine {tot:,}-case 18-language SVG charts in", CHARTS_DIR)
 
 
 if __name__ == "__main__":

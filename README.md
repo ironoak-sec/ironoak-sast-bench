@@ -1,55 +1,56 @@
 # Ironoak SAST Benchmark Suite (`ironoak-sast-bench`)
 
-> **A reproducible, anti-cheat–audited, SARIF 2.1.0–native polyglot SAST evaluation benchmark spanning ALL 18 Ironoak languages (6,812 labeled TP/FP cases, 5,722 strictly independent) — uniting OWASP BenchmarkJava, OWASP BenchmarkPython, peer-reviewed CASTLE-C250, Batou's polyglot & CVE suites, and original 15-language + cross-file challenges as the scientific data foundation for [Ironoak SAST](https://github.com/ironoak-sec).**
+> **A reproducible, anti-cheat–audited, SARIF 2.1.0–native polyglot SAST benchmark spanning ALL 18 Ironoak languages — 32,390 labeled TP/FP cases (31,300 strictly independent; 1,400–4,200 cases per language) unifying BenchProctor (21 real-world frameworks), OWASP BenchmarkJava & BenchmarkPython, NIST Juliet C#, peer-reviewed CASTLE-C250, Batou's suites, and original multi-framework & cross-file challenges as the scientific foundation for [Ironoak SAST](https://github.com/ironoak-sec).**
 
 ---
 
 ## Why This Benchmark Exists
 
-Most SAST evaluations either test toy single-file patterns (hiding cross-file and sanitizer failures), measure only 1–2 languages (hiding massive polyglot blind spots), or score a tool on its own regression tests (in-sample overfitting). `ironoak-sast-bench` fixes all three problems:
+Most SAST evaluations either test toy single-file patterns (hiding cross-file and sanitizer failures), over-index on Java/Python while starving systems/web/config languages, or evaluate a tool against its own regression tests. `ironoak-sast-bench` fixes all three:
 
-- **Full 18-language coverage** matching every built-in language mode in [Ironoak](https://github.com/ironoak-sec/ironoak): `asm`, `bash`, `c`, `cpp`, `csharp`, `go`, `hcl`, `html`, `java`, `javascript`, `json`, `php`, `php_only`, `python`, `rust`, `sql`, `toml`, and `typescript`.
-- **6,812 labeled true-positive and negative-control test cases** (`3,313` vulnerable / `3,499` safe), with **at least 60 strictly independent cases in every single one of the 18 languages**.
-- **Explicit separation of Strictly Independent (`n = 5,722`) vs. In-Sample (`n = 1,090`) tracks** inside [`scripts/evaluate.py`](scripts/evaluate.py) so no tool's score can be inflated by its own vendored test suite.
-- **Zero-dependency SARIF 2.1.0 evaluator** computing Strict CWE-Aware and Relaxed TPR, FPR, Precision, F1, and Youden's Index (`J = TPR - FPR`), plus scan throughput.
+- **Balanced 18-language coverage at OWASP scale:** Every built-in [Ironoak](https://github.com/ironoak-sec/ironoak) language mode (`asm`, `bash`, `c`, `cpp`, `csharp`, `go`, `hcl`, `html`, `java`, `javascript`, `json`, `php`, `php_only`, `python`, `rust`, `sql`, `toml`, `typescript`) has **1,400 to 4,200 labeled TP/FP cases** (`16,102` vulnerable / `16,288` safe).
+- **Real-world frameworks & API generations:** Integrates **BenchProctor `2026.11.22.1`** (Apache-2.0) covering Spring Boot, Jakarta EE, Django, FastAPI, Flask, Express, Koa, NestJS, Gin, `net/http`, Axum, Actix-web, Laravel, Symfony, C++ `httplib`, C, and Bash, alongside **OWASP Benchmark**, **NIST Juliet C#** (cleanly split into pure Bad/Good files), and **CASTLE-C250**.
+- **Explicit in-sample isolation (`independent_overall`):** [`scripts/evaluate.py`](scripts/evaluate.py) always reports a **Strictly Independent** aggregate (`n = 31,300`, excluding Batou's own `batou_bench` & `batou_cve` tracks) so no tool's score can be inflated by its own vendored test suite.
+- **Zero-dependency SARIF 2.1.0 evaluator:** Computes Strict CWE-Aware and Relaxed TPR, FPR, Precision, F1, Youden's Index (`J = TPR - FPR`), and scan throughput.
 
 ![Corpus Coverage Overview](charts/corpus_overview.svg)
 
 ---
 
-## Benchmark Tracks (7 Tracks · All 18 Ironoak Languages)
+## Benchmark Tracks (10 Tracks · 32,390 Cases · All 18 Languages)
 
-| Track | Independence | Source & License | Cases (Vuln / Safe) | Languages | What It Tests |
-| :--- | :---: | :--- | :---: | :--- | :--- |
-| **`owasp_java`** | **Independent** | [`OWASP-Benchmark/BenchmarkJava`](https://github.com/OWASP-Benchmark/BenchmarkJava) `@10dfcc54` (GPL-2.0, fetched) | **2,740** (1,415 / 1,325) | Java | Official OWASP Benchmark for Java (`expectedresults-1.2.csv`) across 11 CWE categories |
-| **`ironoak_polyglot`** | **Independent** | Original deterministic generator [`scripts/build_polyglot_corpus.py`](scripts/build_polyglot_corpus.py) (MIT, in-repo) | **1,460** (730 / 730) | ASM, Bash, C++, C#, Go, HCL, HTML, JS, JSON, PHP, `php_only`, Rust, SQL, TOML, TS | Balanced 50/50 idiomatic TP/FP suite covering all 15 non-Java/Py/C Ironoak language modes (Express, `net/http`, PDO, Terraform, PL/SQL, GAS, JSON/TOML/HTML security) |
-| **`owasp_python`** | **Independent** | [`OWASP-Benchmark/BenchmarkPython`](https://github.com/OWASP-Benchmark/BenchmarkPython) `@f1291485` (GPL-3.0, fetched) | **1,230** (452 / 778) | Python | Official OWASP Benchmark for Python (`expectedresults-0.1.csv`) |
-| **`castle_c250`** | **Independent** | [`CASTLE-Benchmark/CASTLE-Benchmark`](https://github.com/CASTLE-Benchmark/CASTLE-Benchmark) `@c7391c9e` (MIT, vendored) | **250** (150 / 100) | C | Peer-reviewed academic C benchmark spanning 25 CWEs (memory safety, UAF, double-free, OOB, format strings, integer overflow, path traversal, CMDi, SQLi, secrets) |
-| **`ironoak_challenge`** | **Independent** | Original hand-crafted suite (MIT, in-repo) | **42** (21 / 21) | Bash, C, C#, Go, HCL, Java, PHP, Python, Rust, TypeScript | **Hard architectural traps:** 3-file cross-module wrappers, unknown custom wrappers (secondary-parse SQL/Bash/HTML sinks), wrong-context bitmask sanitizers, dominating CFG allowlist guards |
-| **`batou_bench`** | *In-sample for Batou* | [`turenlabs/batou`](https://github.com/turenlabs/batou) `@080cfa8e` (MIT, vendored) | **996** (498 / 498) | C, C++, C#, Go, JavaScript, PHP, Rust | Polyglot OWASP-style TP/FP benchmark (excluded from `independent_overall`) |
-| **`batou_cve`** | *In-sample for Batou* | [`turenlabs/batou`](https://github.com/turenlabs/batou) `@080cfa8e` (MIT, vendored) | **94** (47 / 47) | Go, Java, JavaScript, PHP, Python | Paired historical CVEs (`vuln/` vs. `safe/`, excluded from `independent_overall`) |
-| **Optional External** | **Independent** | Public Domain **NIST Juliet** C/C++, C#, PHP pinned in [`corpora/sources.json`](corpora/sources.json) | *On-demand* | C, C++, C#, PHP | Available via `scripts/fetch_corpora.py --juliet` for multi-thousand-case expansion |
+| Track | Independence | Source & License | Cases (Vuln / Safe) | Languages & Frameworks |
+| :--- | :---: | :--- | :---: | :--- |
+| **`benchproctor`** | **Independent** | [`TheAuditorTool/BenchProctor`](https://github.com/TheAuditorTool/BenchProctor) `@0887c7d1` (Apache-2.0, fetched) | **14,012** (7,006 / 7,006) | 10 langs · 21 framework targets: Spring Boot, Jakarta EE, Django, FastAPI, Flask, Express, Koa, NestJS, Gin, `net/http`, Axum, Actix-web, Laravel, Symfony, C++ `httplib`, C, Bash |
+| **`polyglot_extended`** | **Independent** | [`scripts/build_extended_polyglot.py`](scripts/build_extended_polyglot.py) (MIT, deterministic generator) | **10,240** (5,120 / 5,120) | 8 langs: Terraform/HCL (AWS/GCP/Azure/K8s/Cloudflare/Vault), `php_only` (PDO/Laravel/Symfony/Doctrine/PSR-7/Guzzle), Bash (CI/Docker/K8s/systemd/AWS/cron), SQL (6 dialects), HTML (6 UI contexts), JSON (6 schemas), TOML (6 ecosystems), GAS ASM (x86_64/AArch64 SysV/Mach-O/ELF) |
+| **`owasp_java`** | **Independent** | [`OWASP-Benchmark/BenchmarkJava`](https://github.com/OWASP-Benchmark/BenchmarkJava) `@10dfcc54` (GPL-2.0, fetched) | **2,740** (1,415 / 1,325) | Java (`expectedresults-1.2.csv`, 11 CWE categories) |
+| **`ironoak_polyglot`** | **Independent** | [`scripts/build_polyglot_corpus.py`](scripts/build_polyglot_corpus.py) (MIT, in-repo) | **1,460** (730 / 730) | 15 langs in-repo core (Express TS/JS, Go `net/http`, Rust, C++, C#, PHP, `php_only`, Bash, HCL, SQL, HTML, JSON, TOML, ASM) |
+| **`juliet_csharp`** | **Independent** | [`NIST Juliet C#`](https://github.com/snyk-schmidtty/juliet-test-suite-csharp) `@adf33141` split via [`scripts/prepare_juliet_csharp.py`](scripts/prepare_juliet_csharp.py) (Public Domain) | **1,326** (663 / 663) | C# across 17 security CWEs (cleanly split into standalone `*_bad.cs` TP and `*_good.cs` TN files) |
+| **`owasp_python`** | **Independent** | [`OWASP-Benchmark/BenchmarkPython`](https://github.com/OWASP-Benchmark/BenchmarkPython) `@f1291485` (GPL-3.0, fetched) | **1,230** (452 / 778) | Python (`expectedresults-0.1.csv`) |
+| **`castle_c250`** | **Independent** | [`CASTLE-Benchmark/CASTLE-Benchmark`](https://github.com/CASTLE-Benchmark/CASTLE-Benchmark) `@c7391c9e` (MIT, vendored) | **250** (150 / 100) | Peer-reviewed C benchmark across 25 CWEs (memory safety, UAF, OOB, format strings, injection, secrets) |
+| **`ironoak_challenge`** | **Independent** | Original hand-crafted hard suite (MIT, in-repo) | **42** (21 / 21) | 10 langs: 3-file cross-module wrappers, secondary-parse unknown wrappers, bitmask sanitizer traps, CFG allowlist guards |
+| **`batou_bench`** | *In-sample for Batou* | [`turenlabs/batou`](https://github.com/turenlabs/batou) `@080cfa8e` (MIT, vendored) | **996** (498 / 498) | C, C++, C#, Go, JS, PHP, Rust (excluded from `independent_overall`) |
+| **`batou_cve`** | *In-sample for Batou* | [`turenlabs/batou`](https://github.com/turenlabs/batou) `@080cfa8e` (MIT, vendored) | **94** (47 / 47) | Go, Java, JS, PHP, Python paired CVEs (excluded from `independent_overall`) |
 
-> **License hygiene:** All **2,842 in-repo cases** (`ironoak_polyglot`, `castle_c250`, `ironoak_challenge`, `batou_bench`, `batou_cve`) are MIT-licensed with upstream attribution preserved ([`corpora/castle_c250/LICENSE.castle`](corpora/castle_c250/LICENSE.castle), [`corpora/batou/LICENSE.batou`](corpora/batou/LICENSE.batou)). GPL-licensed OWASP BenchmarkJava/Python and Public Domain NIST Juliet repositories are fetched cleanly on demand at pinned commit SHAs into gitignored `corpora/external/`.
+> **Fast clone & clean licensing:** Git tracks only the **2,842 MIT-licensed in-repo cases** (`ironoak_polyglot`, `castle_c250`, `ironoak_challenge`, `batou_bench`, `batou_cve`) with upstream licenses preserved. All large external suites (`benchproctor`, `owasp_java`, `owasp_python`, `juliet_csharp`, `polyglot_extended`) materialize deterministically into gitignored `corpora/external/` in under a minute via `scripts/fetch_corpora.py`.
 
 ---
 
 ## Anti-Cheating & Fairness Controls
 
-Every tool in this benchmark was audited for harness bias, in-sample leakage, and parser/build handicaps before publishing results:
+Every evaluated scanner was audited for harness bias, silent skips, and label contamination:
 
-1. **In-Sample Isolation (`independent_overall`):** `batou_bench` (996) and `batou_cve` (94) originate from Batou's own repo. Our evaluator explicitly computes a **Strictly Independent** aggregate (`n = 5,722`) excluding Batou's tracks — exposing Batou's sharp generalization drop from `+88.5%` on `batou_bench` down to `+3.3%` on `castle_c250` and `+52.6%` on `ironoak_polyglot`.
-2. **Batou Vendor-Directory Skip Neutralized:** Batou automatically skips directories named `external/` and `testcode/`, which would silently yield `0%` on OWASP corpora. Our runner stages OWASP BenchmarkPython and BenchmarkJava into neutral temporary directories before invoking `batou scan --sarif --no-callgraph` and remaps SARIF URIs back.
-3. **CodeQL TypeScript Express Route Wiring:** Bare `export function handler(req: any)` stubs are not recognized as HTTP `RemoteFlowSource`s by CodeQL JS/TS. All TypeScript challenge and polyglot files wire authentic Express `app.get(...)` routes and `pg.Pool` — lifting CodeQL JS/TS on our 3-file cross-module TypeScript SQLi challenge from `0.0%` to **`100.0%` TPR / `0.0%` FPR** (`+100.0%` Youden) and achieving **`0.0%` FPR (100% precision)** across all 280 JS/TS polyglot cases.
-4. **CodeQL Java Maven Dependency Resolution:** CodeQL Java (`codeql/java-queries@1.12.2`, `--build-mode=none`) is invoked from OWASP BenchmarkJava's Maven `pom.xml` root (resolving 132 classpath entries and scanning `2,767/2,767` Java files cleanly). CodeQL Python was also cross-checked with an isolated `--source-root=corpora/external/owasp-benchmark-python`, confirming identical `+2.6%` Youden.
-5. **Gosec Full Go Compilation & SARIF CWE Parsing:** All 120 `ironoak_polyglot/go` files live in a single valid `package polyglot` module (`go.mod`) verified by `go vet ./...`, and [`scripts/evaluate.py`](scripts/evaluate.py) parses Gosec's SARIF 2.1.0 `rule.relationships[].target.id` CWE references cleanly (`100.0%` TPR / `+83.3%` Youden on `ironoak_polyglot/go`).
-6. **Zero-Error Syntax Verification:** Every generated case in `ironoak_polyglot` (1,460 files, including all 120 tagless `php_only` files in `php_only` mode), `castle_c250` (250 C files), `ironoak_challenge` (67 files), and `owasp_java` (2,791 Java files) parses with **0 syntax errors** in Ironoak's assembly parser.
+1. **In-Sample Isolation (`independent_overall`, `n = 31,300`):** Excludes Batou's own `batou_bench` (996) and `batou_cve` (94) suites. Adding BenchProctor, Juliet C#, and CASTLE-C250 exposes how sharply OWASP-tuned rules drop on unseen real frameworks (`+88.5%` on `batou_bench` → `+20.4%` on `benchproctor`, `+15.5%` on `juliet_csharp`, `+3.3%` on `castle_c250`).
+2. **Semgrep `--no-git-ignore` Fix:** Because `corpora/external/` is gitignored, Semgrep silently skipped `juliet-csharp-split` and `ironoak-polyglot-extended` until `--no-git-ignore` was added to [`scripts/run_semgrep.py`](scripts/run_semgrep.py). All reported Semgrep numbers scan 100% of all 32,414 files.
+3. **Batou Neutral Directory Staging:** Batou automatically skips directories named `external/` or `testcode/`. Every external track is staged into neutral temp paths before invoking `batou scan --sarif --no-callgraph` and SARIF URIs are remapped back.
+4. **NIST Juliet C# Bad/Good File Splitting:** Standard Juliet C# files contain both `Bad()` and `Good()` in the same file. [`scripts/prepare_juliet_csharp.py`](scripts/prepare_juliet_csharp.py) splits them cleanly into pure `*_bad.cs` (TP) and `*_good.cs` (TN) files with zero label contamination and **0 syntax errors** in Ironoak.
+5. **CodeQL Fairness & Transparency:** TypeScript challenge and polyglot files wire authentic Express `app.get(...)` routes and `pg.Pool` (lifting CodeQL JS/TS on the 3-file cross-module TS SQLi challenge from `0%` to `100%` at `0%` FPR). CodeQL Java uses `--build-mode=none` with Maven `pom.xml` resolution (`+53.3%` on OWASP Java; `+3.8%` on BenchProctor's 6 multi-POM Spring/Jakarta generations where compiled bytecode/dependencies would improve CodeQL's recall further).
+6. **Gosec Full Go Compilation & SARIF CWE Extraction:** All 120 `ironoak_polyglot/go` files pass `go vet ./...`, all 4 BenchProctor Go modules are scanned from their own module roots, and [`scripts/evaluate.py`](scripts/evaluate.py) reads Gosec's SARIF 2.1.0 `rule.relationships` CWE IDs.
+7. **Zero-Error Parse Verification:** All 10,240 `polyglot_extended` files, 1,460 `ironoak_polyglot` files (including 120 tagless `php_only` files), 1,326 split `juliet_csharp` files, 250 `castle_c250` files, 67 `ironoak_challenge` files, and 2,791 `owasp_java` files parse with **0 syntax errors** in Ironoak's assembly parser.
 
 ---
 
-## Multi-Tool Empirical Leaderboard (5 Tools · 9 Configurations)
-
-All baselines were executed through the exact same **SARIF 2.1.0** evaluator ([`scripts/evaluate.py`](scripts/evaluate.py)), with scorecards checked into [`results/`](results/).
+## Multi-Tool Empirical Leaderboard (32,390 Cases · 5 Tools · 9 Configs)
 
 ![Strictly Independent Multi-Tool SAST Accuracy Quadrant](charts/owasp_roc_quadrant.svg)
 
@@ -57,93 +58,90 @@ All baselines were executed through the exact same **SARIF 2.1.0** evaluator ([`
 
 | Tool & Configuration | Independent Scope | Scan Time | Throughput | Indep. TPR | Indep. FPR | Indep. F1 | **Indep. Youden (J)** | All-Track J (`n`) |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Gosec `2.30.0`** | Go (`n = 128`) | 4.03 s | 80.0 f/s | 98.4% | 18.8% | 90.6% | **+79.7%** | +57.9% (318) |
-| **Batou `080cfa8e` (`--with-regex`)**\* | All 18 langs (`n = 5,722`) | 17.49 s | 390.9 f/s | 79.8% | 6.0% | 85.8% | **+73.9%** | +76.2% (6,812) |
-| **CodeQL `2.27.6` (Java `security-extended`)** | Java (`n = 2,740`) | 123.33 s | 22.2 f/s | 84.7% | 31.5% | 79.1% | **+53.3%** | +53.3% (2,740) |
-| **CodeQL `2.27.6` (JS/TS `security-extended`)** | JS/TS (`n = 286`) | 55.39 s | 8.8 f/s | 49.6% | **0.0%** | 66.4% | **+49.6%** | +35.9% (484) |
-| **Batou `080cfa8e` (default dataflow)**\* | All 18 langs (`n = 5,722`) | 16.37 s | 417.6 f/s | 45.5% | 3.1% | 61.1% | **+42.3%** | +47.5% (6,812) |
-| **Bandit `1.9.4`** | Python (`n = 1,238`) | **2.31 s** | **550.4 f/s** | 45.6% | 8.3% | 57.1% | **+37.3%** | +36.9% (1,268) |
-| **Semgrep OSS `1.165.0` (`p/default`)** | All 18 langs (`n = 5,722`) | 59.95 s | 114.0 f/s | 56.9% | 22.9% | 62.7% | **+34.0%** | +30.8% (6,812) |
-| **Semgrep OSS `1.165.0` (`sec-audit+owasp+cwe25`)** | All 18 langs (`n = 5,722`) | 26.93 s | 253.8 f/s | 55.3% | 21.6% | 62.0% | **+33.8%** | +30.5% (6,812) |
-| **CodeQL `2.27.6` (Python `security-extended`)** | Python (`n = 1,238`) | 39.40 s | 32.3 f/s | 13.8% | 10.9% | 20.9% | **+2.9%** | +4.1% (1,268) |
+| **CodeQL `2.27.6` (Java `security-extended`)**\* | Java (`n = 4,180`) | 230.4 s | 18.1 f/s | 58.1% | 21.1% | 65.2% | **+37.0%** | +37.0% (4,180) |
+| **Bandit `1.9.4`** | Python (`n = 3,398`) | **4.2 s** | **825.2 f/s** | 34.2% | 8.5% | 47.4% | **+25.8%** | +25.8% (3,428) |
+| **Batou `080cfa8e` (`--with-regex`)** | All 18L (`n = 31,300`) | 37.5 s | 864.5 f/s | 38.6% | 14.2% | 50.5% | **+24.4%** | +26.6% (32,390) |
+| **Gosec `2.30.0`** | Go (`n = 1,328`) | 33.6 s | 45.3 f/s | 33.3% | 9.9% | 46.5% | **+23.3%** | +25.8% (1,518) |
+| **Batou `080cfa8e` (default dataflow)** | All 18L (`n = 31,300`) | 54.0 s | 600.5 f/s | 21.4% | 7.9% | 33.1% | **+13.5%** | +15.6% (32,390) |
+| **CodeQL `2.27.6` (JS/TS `security-extended`)** | JS/TS (`n = 3,166`) | 51.6 s | 65.2 f/s | 17.1% | **5.2%** | 28.0% | **+11.9%** | +12.2% (3,364) |
+| **Semgrep OSS `1.165.0` (`p/default`)** | All 18L (`n = 31,300`) | 137.3 s | 236.1 f/s | 19.0% | 8.2% | 29.9% | **+10.8%** | +11.0% (32,390) |
+| **Semgrep OSS `1.165.0` (`sec-audit+owasp+cwe25`)** | All 18L (`n = 31,300`) | 83.8 s | 386.7 f/s | 16.5% | 6.1% | 26.9% | **+10.3%** | +10.5% (32,390) |
+| **CodeQL `2.27.6` (Python `security-extended`)** | Python (`n = 3,398`) | 40.9 s | 84.0 f/s | 15.0% | 7.9% | 24.1% | **+7.1%** | +7.4% (3,428) |
 
-*\*Note: Batou's independent total includes OWASP Java (`+85.7%`) and OWASP Python (`+92.2%`), which Batou's rules were explicitly tuned against; its relaxed-mode FPR across all 6,812 cases rises from `12.5%` (default) to `43.7%` (`--with-regex`).*
-
-*(Speed context: Ironoak's zero-dependency assembly parser + Semantic IR builder `ironoak-ir` parses and extracts symbols, imports, calls, and CFGs across all 1,460 polyglot files in **0.65 s** [2,240 files/s] and all 250 CASTLE-C250 files in **0.09 s** [2,870 files/s], with 0 parse errors.)*
+*\*CodeQL Java uses `--build-mode=none`: `+53.3%` on OWASP Java (`2,740`), `+3.8%` on BenchProctor's 6 multi-POM Spring/Jakarta targets (`1,440`).*
 
 ---
 
-## Generalization Across All 5 Strictly Independent Tracks
+## Generalization Collapse Across Strictly Independent Tracks
 
-![SAST Accuracy Across All 5 Strictly Independent Benchmark Tracks](charts/semgrep_challenge_gaps.svg)
+![Generalization Collapse Across 6 Strictly Independent Benchmark Tracks](charts/semgrep_challenge_gaps.svg)
 
 | Track (Cases) | Semgrep `p/default` | Semgrep `sec-audit` | Batou default | Batou `--with-regex` | CodeQL 2.27 | Bandit / Gosec |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **`owasp_java`** (2,740 Java) | +46.5% *(88.2% / 41.7%)* | +47.9% *(86.5% / 38.6%)* | +55.5% | **+85.7%** | +53.3% *(84.7% / 31.5%)* | — |
-| **`owasp_python`** (1,230 Py) | +14.0% | +18.1% | +38.8% | **+92.2%** | +2.6% | +37.0% (Bandit) |
-| **`ironoak_polyglot`** (1,460, 15L) | +21.9% | +17.8% | +27.4% | **+53.4%** | +50.0%\* *(JS/TS, **0% FPR**)* | +83.3%\* (Gosec, Go) |
-| **`castle_c250`** (250 C, 25 CWEs) | **0.0%** | **-4.3%** | +3.7% | **+3.3%** *(29.3% / 26.0%)* | — | — |
-| **`ironoak_challenge`** (42 hard) | +33.3% | +19.1% | +33.3% | **+52.4%** *(81.0% / 28.6%)* | +50.0% Py / +33.3% JS-TS | +50.0% Py / +25.0% Go |
+| **`owasp_java`** (2,740 Java) | +46.5% | +47.9% | +55.5% | **+85.7%** | +53.3% | — |
+| **`owasp_python`** (1,230 Py) | +14.2% | +18.3% | +34.5% | **+87.9%** | +2.6% | +36.9% (Bandit) |
+| **`benchproctor`** (14,012 · 10L · 21 FWs) | **+6.0%** | **+5.9%** | **+11.7%** | **+20.4%** | +7.7%\* *(Py +9.8%, JS/TS +8.2%, Java +3.8%)* | +19.6% Py / +17.3% Go |
+| **`juliet_csharp`** (1,326 C# · 17 CWEs) | **0.0%** *(4.1% / 4.1%)* | **0.0%** *(4.8% / 4.8%)* | +3.0% | **+15.5%** | — | — |
+| **`castle_c250`** (250 C · 25 CWEs) | **0.0%** | **-4.3%** | +3.7% | **+3.3%** | — | — |
+| **`ironoak_polyglot`** (1,460 · 15L) | +21.9% | +17.8% | +27.4% | **+53.4%** | +50.0%\* *(JS/TS, **0% FPR**)* | +83.3%\* (Gosec, Go) |
+| **`polyglot_extended`** (10,240 · 8L) | **+7.0%** | **+5.9%** *(0% FPR)* | +2.3% | +4.7% | — | — |
+| **`ironoak_challenge`** (42 hard) | +33.3% | +19.1% | +33.3% | **+52.4%** | +50.0% Py / +33.3% JS-TS | +50.0% Py / +25.0% Go |
 
-Key empirical takeaways:
-- **Peer-reviewed C memory & systems safety (`castle_c250`) collapses every general scanner:** Semgrep `p/default` scores `0.0%`, Semgrep `sec-audit` scores **`-4.3%`** (more false positives than true positives), and Batou scores only `+3.3%`–`+3.7%`.
-- **Precision vs. Latency vs. Coverage trade-off:** CodeQL achieves **0.0% FPR** on our 280 JS/TS polyglot cases and **+100.0%** on 3-file cross-module TypeScript & Python wrappers, but takes `218 s` combined across just Java/JS/TS/Python and scores only `+2.6%` on OWASP Python.
-- **No existing tool survives unknown custom wrappers or CFG allowlist guards** (`ironoak_challenge`): even CodeQL scores `0.0%` on `secondary_parse_sink` (custom SQL/Bash/HTML sinks) and `cfg_allowlist_guard`.
+**The core empirical finding:** Every single existing open-source SAST tool suffers a massive generalization drop once tested outside classic OWASP Java/Python servlets — falling to **`+6.0%`–`+20.4%` Youden** on BenchProctor's 14,012 real-framework cases, **`0.0%`–`+15.5%`** on NIST Juliet C#, and **`-4.3%`–`+3.7%`** on peer-reviewed CASTLE-C250.
 
 ---
 
-## 18-Language Coverage & Blind-Spot Matrix
+## 18-Language Coverage & Blind-Spot Matrix (32,390 Cases)
 
 ![18-Language Coverage and Blind-Spot Matrix](charts/language_blindspot_matrix.svg)
 
-| Language | Total Cases | Indep. Cases | Semgrep `p/default` (J) | Semgrep `sec-audit` (J) | Batou default (J) | Batou `--with-regex` (J) | CodeQL 2.27 (J) | Bandit / Gosec (J) |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **`asm`** | 60 | 60 | 0.0% | 0.0% | 0.0% | 0.0% | — | — |
-| **`bash`** | 102 | 102 | 0.0% | 0.0% | +41.2% | +80.4% | — | — |
-| **`c`** | 352 | 252 | 0.0% | -2.6% | +16.1% | +26.7% | — | — |
-| **`cpp`** | 180 | 80 | 0.0% | 0.0% | +33.3% | +96.7% | — | — |
-| **`csharp`** | 222 | 82 | +32.4% | +29.7% | +54.9% | +79.3% | — | — |
-| **`go`** | 318 | 128 | +47.2% | +37.1% | +79.9% | +78.0% | — | +57.9% *(+79.7% indep.)* |
-| **`hcl`** | 102 | 102 | +60.8% | +19.6% | 0.0% | 0.0% | — | — |
-| **`html`** | 80 | 80 | +25.0% | 0.0% | 0.0% | 0.0% | — | — |
-| **`java`** | 2,760 | 2,740 | +46.7% | +48.0% | +55.7% | +85.7% | +53.3% | — |
-| **`javascript`** | 318 | 120 | +22.0% | +23.3% | +81.8% | +92.5% | +22.6% | — |
-| **`json`** | 80 | 80 | 0.0% | 0.0% | 0.0% | 0.0% | — | — |
-| **`php`** | 258 | 82 | +24.0% | +33.3% | +75.2% | +87.6% | — | — |
-| **`php_only`** | 120 | 120 | 0.0% | 0.0% | 0.0% | +100.0% | — | — |
-| **`python`** | 1,268 | 1,238 | +14.9% | +18.6% | +40.1% | +92.2% | +4.1% | +36.9% |
-| **`rust`** | 266 | 126 | 0.0% | 0.0% | +63.2% | +73.7% | — | — |
-| **`sql`** | 80 | 80 | 0.0% | 0.0% | 0.0% | 0.0% | — | — |
-| **`toml`** | 80 | 80 | 0.0% | 0.0% | 0.0% | 0.0% | — | — |
-| **`typescript`** | 166 | 166 | +25.3% | +25.3% | +13.2% | +62.6% | +61.5% | — |
-
-**Zero existing open-source SAST tool covers all 18 Ironoak languages:** Batou has `0%` coverage on `hcl`, `html`, `json`, `sql`, `toml`, and `asm` (and `0%` dataflow on `php_only`); Semgrep OSS has `0%` coverage on 9 of 18 languages (`asm`, `bash`, `c`, `cpp`, `json`, `php_only`, `rust`, `sql`, `toml`); CodeQL covers only 4 of the 18 modes here without custom extractors/build setups.
+| Language | Total Cases | Semgrep `p/default` (J) | Semgrep `sec-audit` (J) | Batou default (J) | Batou `--with-regex` (J) | CodeQL 2.27 (J) | Bandit / Gosec (J) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| **`asm`** | 1,420 | 0.0% | 0.0% | 0.0% | 0.0% | — | — |
+| **`bash`** | 1,502 | 0.0% | 0.0% | +18.6% | +21.3% | — | — |
+| **`c`** | 1,492 | 0.0% | +0.7% | +10.0% | +14.0% | — | — |
+| **`cpp`** | 2,292 | 0.0% | 0.0% | +7.6% | +11.9% | — | — |
+| **`csharp`** | 1,548 | +4.7% | +4.3% | +10.5% | +24.7% | — | — |
+| **`go`** | 1,518 | +28.3% | +26.1% | +43.5% | +48.4% | — | +25.8% |
+| **`hcl`** | 1,422 | +46.6% | +43.6% | 0.0% | 0.0% | — | — |
+| **`html`** | 1,400 | +10.0% | 0.0% | 0.0% | 0.0% | — | — |
+| **`java`** | 4,200 | +33.8% | +34.8% | +41.4% | +64.3% | +37.0% | — |
+| **`javascript`** | 1,758 | +8.1% | +7.7% | +21.6% | +40.1% | +10.8% | — |
+| **`json`** | 1,400 | 0.0% | 0.0% | 0.0% | 0.0% | — | — |
+| **`php`** | 1,698 | +6.6% | +5.1% | +22.7% | +30.6% | — | — |
+| **`php_only`** | 1,440 | 0.0% | 0.0% | 0.0% | +25.0% | — | — |
+| **`python`** | 3,428 | +13.9% | +15.6% | +24.4% | +48.4% | +7.4% | +25.8% |
+| **`rust`** | 1,466 | 0.0% | 0.0% | +17.5% | +27.6% | — | — |
+| **`sql`** | 1,400 | 0.0% | 0.0% | 0.0% | 0.0% | — | — |
+| **`toml`** | 1,400 | 0.0% | 0.0% | 0.0% | 0.0% | — | — |
+| **`typescript`** | 1,606 | +7.1% | +6.5% | +4.5% | +29.3% | +13.7% | — |
 
 ---
 
-## Reproducing & Evaluating Any SAST Tool
+## Reproducing the Full 32,390-Case Suite & Scoring Any SAST Tool
 
 ```bash
 git clone https://github.com/ironoak-sec/ironoak-sast-bench.git
 cd ironoak-sast-bench
 
-# 1. Fetch pinned external OWASP BenchmarkPython + BenchmarkJava (+ optional --juliet)
-python3 scripts/fetch_corpora.py --owasp-python --owasp-java
+# 1. Fetch pinned external corpora (BenchProctor 14K + OWASP Java/Python + NIST Juliet)
+python3 scripts/fetch_corpora.py --all-external
 
-# 2. (Optional) Regenerate the deterministic 1,460-case 15-language polyglot corpus
-python3 scripts/build_polyglot_corpus.py
+# 2. Materialize split NIST Juliet C# (1,326 cases) & extended 8-language polyglot suite (10,240 cases)
+python3 scripts/prepare_juliet_csharp.py
+python3 scripts/build_extended_polyglot.py
 
-# 3. Inspect unified ground-truth summary (6,812 cases across all 18 languages)
+# 3. Verify all 32,390 indexed cases across all 18 Ironoak languages
 python3 scripts/evaluate.py --summary
 
-# 4. Evaluate ANY SAST tool that emits SARIF 2.1.0 (reports Overall + Independent Only)
+# 4. Evaluate ANY SARIF 2.1.0 SAST tool (prints Overall + Strictly Independent Only)
 python3 scripts/evaluate.py \
   --sarif path/to/tool-output.sarif \
   --tool "MySAST v1.0" \
-  --elapsed 1.42 \
+  --elapsed 4.20 \
   --out results/my_sast.json
 
-# 5. Re-run Semgrep OSS baselines & regenerate all 4 SVG charts
+# 5. Re-run Semgrep OSS (--no-git-ignore) & regenerate all 4 SVG charts
 python3 scripts/run_semgrep.py
 python3 scripts/generate_charts.py
 ```
@@ -152,8 +150,9 @@ python3 scripts/generate_charts.py
 
 ## Upstream Attribution & Licenses
 
-- **Ironoak Polyglot & Challenge Suites, scripts, and SARIF evaluator:** MIT License ([`LICENSE`](LICENSE)).
-- **CASTLE-C250 (`corpora/castle_c250/`):** MIT License, imported from [`CASTLE-Benchmark/CASTLE-Benchmark`](https://github.com/CASTLE-Benchmark/CASTLE-Benchmark) commit `c7391c9e` ([`corpora/castle_c250/LICENSE.castle`](corpora/castle_c250/LICENSE.castle)).
-- **Batou Polyglot & Real-CVE Corpora (`corpora/batou/`):** MIT License, imported from [`turenlabs/batou`](https://github.com/turenlabs/batou) commit `080cfa8e` ([`corpora/batou/LICENSE.batou`](corpora/batou/LICENSE.batou)).
-- **OWASP BenchmarkPython / BenchmarkJava (fetched externally):** GPL-3.0 / GPL-2.0, fetched at pinned commits from [`OWASP-Benchmark`](https://github.com/OWASP-Benchmark).
-- **NIST Juliet Test Suites (optional `--juliet` external fetch):** Public Domain (NIST / NSA CAS), pinned in [`corpora/sources.json`](corpora/sources.json).
+- **Ironoak Polyglot, Extended Polyglot, Challenge Suites, and SARIF evaluator:** MIT License ([`LICENSE`](LICENSE)).
+- **BenchProctor `2026.11.22.1` (fetched externally):** Apache-2.0 License, [`TheAuditorTool/BenchProctor`](https://github.com/TheAuditorTool/BenchProctor) commit `0887c7d1`.
+- **CASTLE-C250 (`corpora/castle_c250/`):** MIT License, [`CASTLE-Benchmark/CASTLE-Benchmark`](https://github.com/CASTLE-Benchmark/CASTLE-Benchmark) commit `c7391c9e` ([`corpora/castle_c250/LICENSE.castle`](corpora/castle_c250/LICENSE.castle)).
+- **Batou Testdata (`corpora/batou/`):** MIT License, [`turenlabs/batou`](https://github.com/turenlabs/batou) commit `080cfa8e` ([`corpora/batou/LICENSE.batou`](corpora/batou/LICENSE.batou)).
+- **OWASP BenchmarkJava / BenchmarkPython (fetched externally):** GPL-2.0 / GPL-3.0, [`OWASP-Benchmark`](https://github.com/OWASP-Benchmark).
+- **NIST Juliet Test Suites (fetched externally):** Public Domain (NIST / NSA CAS), pinned in [`corpora/sources.json`](corpora/sources.json).

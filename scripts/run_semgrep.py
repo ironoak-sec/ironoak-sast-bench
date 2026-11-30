@@ -18,7 +18,7 @@ def run_config(name: str, configs: list[str], targets: list[Path], out_json: Pat
     cmd = ["semgrep", "scan"]
     for cfg in configs:
         cmd.extend(["--config", cfg])
-    cmd.extend(["--sarif", "--output", str(sarif_path), "--metrics=off", "--quiet"])
+    cmd.extend(["--sarif", "--output", str(sarif_path), "--metrics=off", "--no-git-ignore", "--quiet"])
     cmd.extend(str(t) for t in targets if t.exists())
 
     ver = subprocess.check_output(["semgrep", "--version"], text=True).strip().splitlines()[0]
@@ -75,6 +75,18 @@ def main() -> None:
         )
         if owasp_java.exists():
             targets.append(owasp_java)
+        bp_standalone = ROOT / "corpora" / "external" / "benchproctor" / "Benchmarks" / "standalone"
+        if bp_standalone.exists():
+            for lang in ["bash", "c", "cpp", "go", "java", "javascript", "php", "python", "rust", "typescript"]:
+                ld = bp_standalone / lang
+                if ld.exists():
+                    targets.append(ld)
+        juliet_cs = ROOT / "corpora" / "external" / "juliet-csharp-split"
+        if juliet_cs.exists():
+            targets.append(juliet_cs)
+        poly_ext = ROOT / "corpora" / "external" / "ironoak-polyglot-extended"
+        if poly_ext.exists():
+            targets.append(poly_ext)
 
     run_config("semgrep_default", ["p/default"], targets, ROOT / "results" / "semgrep_default.json")
     run_config(

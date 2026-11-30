@@ -34,6 +34,15 @@
       "description": "Batou polyglot OWASP-style benchmark suite (C, C++, C#, Go, JS, PHP, Rust) and real-world paired CVE benchmarks (Go, Java, JS, PHP, Python)."
     },
     {
+      "id": "benchproctor",
+      "kind": "external_fetch",
+      "repository": "https://github.com/TheAuditorTool/BenchProctor.git",
+      "commit": "0887c7d1e8807e849c24dd6af8fd7210b6c16a2f",
+      "license": "Apache-2.0",
+      "path": "corpora/external/benchproctor",
+      "description": "BenchProctor 2026.11.22.1 curated multi-framework SAST benchmark (14,012 standalone cases across 10 Ironoak languages and 21 framework targets: Spring, Jakarta, Django, FastAPI, Flask, Express, Koa, NestJS, Gin, net/http, Axum, Actix-web, Laravel, Symfony, C++ httplib, C, Bash)."
+    },
+    {
       "id": "owasp-benchmark-python",
       "kind": "external_fetch",
       "repository": "https://github.com/OWASP-Benchmark/BenchmarkPython.git",

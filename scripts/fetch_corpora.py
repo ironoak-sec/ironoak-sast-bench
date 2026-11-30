@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Deterministic fetcher for pinned SAST benchmark corpora (OWASP, CASTLE, Batou, NIST Juliet)."""
 
+from __future__ import annotations
+
 import argparse
 import json
 import shutil
@@ -81,22 +83,26 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Fetch pinned SAST benchmark corpora.")
     ap.add_argument("--castle", action="store_true", help="Refresh vendored MIT CASTLE-C250")
     ap.add_argument("--batou", action="store_true", help="Refresh vendored MIT Batou testdata")
+    ap.add_argument("--benchproctor", action="store_true", help="Fetch BenchProctor 2026.11.22.1 (14,012 cases across 10 langs)")
     ap.add_argument("--owasp-python", action="store_true", help="Fetch OWASP BenchmarkPython (1,230 cases)")
     ap.add_argument("--owasp-java", action="store_true", help="Fetch OWASP BenchmarkJava (2,740 cases)")
     ap.add_argument("--juliet", action="store_true", help="Fetch NIST Juliet C/C++, C#, and PHP suites")
-    ap.add_argument("--all-external", action="store_true", help="Fetch all external OWASP + Juliet corpora")
+    ap.add_argument("--all-external", action="store_true", help="Fetch all external OWASP + BenchProctor + Juliet corpora")
     args = ap.parse_args()
 
     sources = {s["id"]: s for s in json.loads(SOURCES_FILE.read_text())["sources"]}
 
-    if not any([args.castle, args.batou, args.owasp_python, args.owasp_java, args.juliet, args.all_external]):
+    if not any([args.castle, args.batou, args.benchproctor, args.owasp_python, args.owasp_java, args.juliet, args.all_external]):
         args.owasp_python = True
         args.owasp_java = True
+        args.benchproctor = True
 
     if args.castle:
         import_castle(sources["castle-c250"])
     if args.batou:
         import_batou(sources["batou-testdata"])
+    if args.benchproctor or args.all_external:
+        fetch_external(sources["benchproctor"])
     if args.owasp_python or args.all_external:
         fetch_external(sources["owasp-benchmark-python"])
     if args.owasp_java or args.all_external:

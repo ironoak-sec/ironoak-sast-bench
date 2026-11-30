@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 590" width="1120" height="590" role="img" aria-label="Strictly Independent Multi-Tool SAST Accuracy Quadrant (TPR vs. FPR)">
-<rect x="0.5" y="0.5" width="1119" height="589" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1130 594" width="1130" height="594" role="img" aria-label="Strictly Independent Multi-Tool SAST Accuracy Quadrant (TPR vs. FPR)">
+<rect x="0.5" y="0.5" width="1129" height="593" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
 <text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0f172a">Strictly Independent Multi-Tool SAST Accuracy Quadrant (TPR vs. FPR)</text>
-<text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Excludes Batou&#x27;s own testdata to prevent in-sample bias · 5,722 strictly independent cases across 18 Ironoak languages</text>
+<text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">31,300 strictly independent cases (excl. Batou tracks) across 18 Ironoak languages &amp; 21+ frameworks · Strict CWE SARIF 2.1.0</text>
 <circle cx="34" cy="74" r="5.5" fill="#0f766e"/>
 <text x="45" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Batou (default)</text>
 <polygon points="172.0,68 178.0,74 172.0,80 166.0,74" fill="#059669"/>
@@ -10,10 +10,10 @@
 <text x="355.0" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Semgrep OSS</text>
 <polygon points="454.8,68 460.8,74 454.8,80 448.8,74" fill="#7c3aed"/>
 <text x="465.8" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<rect x="560.6" y="69" width="10" height="10" rx="2" fill="#e11d48"/>
-<text x="576.6" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Gosec (Go)</text>
-<rect x="664.6" y="69" width="10" height="10" rx="2" fill="#0284c7"/>
-<text x="680.6" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Bandit (Py)</text>
+<rect x="560.6" y="69" width="10" height="10" rx="2" fill="#0284c7"/>
+<text x="576.6" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Bandit (Py)</text>
+<rect x="671.4" y="69" width="10" height="10" rx="2" fill="#e11d48"/>
+<text x="687.4" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Gosec (Go)</text>
 <rect x="82" y="108" width="430" height="396" rx="6" fill="#f8fafc"/>
 <rect x="82" y="108" width="64.5" height="79.2" rx="4" fill="#ccfbf1" opacity="0.55" stroke="#0f766e" stroke-dasharray="4 3" stroke-width="1.4"/>
 <text x="114.2" y="179.2" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" fill="#115e59">IDEAL</text>
@@ -45,91 +45,94 @@
 <text x="22" y="306.0" transform="rotate(-90 22 306.0)" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#475569">True Positive Rate (TPR / Recall)</text>
 <line x1="82" y1="504" x2="512" y2="108" stroke="#94a3b8" stroke-dasharray="6 4" stroke-width="1.5"/>
 <text x="416" y="222" transform="rotate(-42 416 222)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#64748b">Guessing (J = 0%)</text>
-<rect x="157.1" y="108.7" width="11" height="11" rx="2" fill="#e11d48" stroke="#ffffff" stroke-width="1.4"/>
-<text x="172.6" y="118.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Gosec (Go, n=128)</text>
-<polygon points="217.3,162.0 223.8,168.5 217.3,175.0 210.8,168.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
-<text x="227.3" y="172.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">CodeQL (Java, n=2,740)</text>
-<polygon points="107.6,181.3 114.1,187.8 107.6,194.3 101.1,187.8" fill="#059669" stroke="#ffffff" stroke-width="1.4"/>
-<text x="118.6" y="192.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Batou --with-regex (18L)</text>
-<circle cx="180.6" cy="278.8" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
-<text x="190.6" y="282.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Semgrep p/default (18L)</text>
-<polygon points="82.0,300.9 88.5,307.4 82.0,313.9 75.5,307.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
-<text x="93.0" y="301.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">CodeQL (JS/TS, n=286)</text>
-<circle cx="95.5" cy="323.9" r="6" fill="#0f766e" stroke="#ffffff" stroke-width="1.5"/>
-<text x="106.5" y="337.9" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Batou default (18L)</text>
-<rect x="112.2" y="317.9" width="11" height="11" rx="2" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
-<text x="128.7" y="327.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Bandit (Py, n=1,238)</text>
-<polygon points="128.7,442.8 135.2,449.3 128.7,455.8 122.2,449.3" fill="#7c3aed" stroke="#ffffff" stroke-width="1.4"/>
-<text x="139.7" y="453.3" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">CodeQL (Py, n=1,238)</text>
-<rect x="540" y="108" width="552" height="396" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+<polygon points="172.6,268.0 178.6,274.0 172.6,280.0 166.6,274.0" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<text x="182.6" y="278.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">CodeQL (Java, 4.2K)</text>
+<polygon points="143.0,345.0 149.0,351.0 143.0,357.0 137.0,351.0" fill="#059669" stroke="#ffffff" stroke-width="1.3"/>
+<text x="153.0" y="347.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Batou --with-regex (18L)</text>
+<rect x="113.5" y="363.4" width="10" height="10" rx="2" fill="#0284c7" stroke="#ffffff" stroke-width="1.3"/>
+<text x="150.5" y="371.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Bandit (Py, 3.4K)</text>
+<rect x="119.7" y="367.2" width="10" height="10" rx="2" fill="#e11d48" stroke="#ffffff" stroke-width="1.3"/>
+<line x1="129.7" y1="372.2" x2="147.7" y2="385.2" stroke="#e11d48" stroke-width="0.9" opacity="0.6"/>
+<text x="150.7" y="388.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Gosec (Go, 1.3K)</text>
+<circle cx="115.8" cy="419.2" r="5.5" fill="#0f766e" stroke="#ffffff" stroke-width="1.4"/>
+<text x="129.8" y="409.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Batou default (18L)</text>
+<circle cx="117.2" cy="428.6" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.4"/>
+<text x="131.2" y="431.6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Semgrep p/default (18L)</text>
+<polygon points="104.3,430.2 110.3,436.2 104.3,442.2 98.3,436.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<line x1="109.3" y1="436.2" x2="135.3" y2="447.2" stroke="#7c3aed" stroke-width="0.9" opacity="0.6"/>
+<text x="138.3" y="450.2" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">CodeQL (JS/TS, 3.2K)</text>
+<polygon points="115.9,438.4 121.9,444.4 115.9,450.4 109.9,444.4" fill="#7c3aed" stroke="#ffffff" stroke-width="1.3"/>
+<line x1="120.9" y1="444.4" x2="136.9" y2="465.4" stroke="#7c3aed" stroke-width="0.9" opacity="0.6"/>
+<text x="139.9" y="468.4" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#0f172a">CodeQL (Py, 3.4K)</text>
+<rect x="540" y="108" width="562" height="396" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
 <text x="556" y="134" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0f172a">Strictly Independent Leaderboard (Strict CWE)</text>
-<line x1="556" y1="144" x2="1076" y2="144" stroke="#e2e8f0"/>
+<line x1="556" y1="144" x2="1086" y2="144" stroke="#e2e8f0"/>
 <text x="556" y="162" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#64748b">Tool (Independent Scope)</text>
-<text x="858" y="162" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#64748b">Time</text>
-<text x="922" y="162" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#64748b">TPR</text>
-<text x="984" y="162" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#64748b">FPR</text>
-<text x="1074" y="162" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#64748b">Indep. J</text>
-<circle cx="562" cy="184" r="4" fill="#e11d48"/>
-<text x="572" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Gosec 2.30 (Go, n=128)</text>
-<text x="858" y="188" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">4.03s</text>
-<text x="922" y="188" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#0f172a"> 98.4%</text>
-<text x="984" y="188" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569"> 18.8%</text>
-<text x="1074" y="188" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#e11d48"> +79.7%</text>
-<rect x="548" y="203" width="536" height="25" rx="4" fill="#f1f5f9" opacity="0.7"/>
-<circle cx="562" cy="215" r="4" fill="#059669"/>
-<text x="572" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Batou --with-regex (18L, n=5,722)</text>
-<text x="858" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">17.49s</text>
-<text x="922" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#0f172a"> 79.8%</text>
-<text x="984" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">  6.0%</text>
-<text x="1074" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#059669"> +73.9%</text>
-<circle cx="562" cy="246" r="4" fill="#7c3aed"/>
-<text x="572" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">CodeQL 2.27 (Java, n=2,740)</text>
-<text x="858" y="250" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">123.33s</text>
-<text x="922" y="250" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#0f172a"> 84.7%</text>
-<text x="984" y="250" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569"> 31.5%</text>
-<text x="1074" y="250" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#7c3aed"> +53.3%</text>
-<rect x="548" y="265" width="536" height="25" rx="4" fill="#f1f5f9" opacity="0.7"/>
-<circle cx="562" cy="277" r="4" fill="#7c3aed"/>
-<text x="572" y="281" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">CodeQL 2.27 (JS/TS, n=286)</text>
-<text x="858" y="281" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">55.39s</text>
-<text x="922" y="281" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#0f172a"> 49.6%</text>
-<text x="984" y="281" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">  0.0%</text>
-<text x="1074" y="281" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#7c3aed"> +49.6%</text>
+<text x="864" y="162" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#64748b">Time</text>
+<text x="928" y="162" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#64748b">TPR</text>
+<text x="990" y="162" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#64748b">FPR</text>
+<text x="1084" y="162" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#64748b">Indep. J</text>
+<circle cx="562" cy="184" r="4" fill="#7c3aed"/>
+<text x="572" y="188" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">CodeQL 2.27 (Java, n=4,180)</text>
+<text x="864" y="188" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">230.4s</text>
+<text x="928" y="188" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#0f172a"> 58.1%</text>
+<text x="990" y="188" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569"> 21.1%</text>
+<text x="1084" y="188" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#7c3aed"> +37.0%</text>
+<rect x="548" y="203" width="546" height="25" rx="4" fill="#f1f5f9" opacity="0.7"/>
+<circle cx="562" cy="215" r="4" fill="#0284c7"/>
+<text x="572" y="219" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">Bandit 1.9 (Python, n=3,398)</text>
+<text x="864" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">4.2s</text>
+<text x="928" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#0f172a"> 34.2%</text>
+<text x="990" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">  8.5%</text>
+<text x="1084" y="219" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0284c7"> +25.8%</text>
+<circle cx="562" cy="246" r="4" fill="#059669"/>
+<text x="572" y="250" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">Batou --with-regex (18L, n=31,300)</text>
+<text x="864" y="250" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">37.5s</text>
+<text x="928" y="250" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#0f172a"> 38.6%</text>
+<text x="990" y="250" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569"> 14.2%</text>
+<text x="1084" y="250" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#059669"> +24.4%</text>
+<rect x="548" y="265" width="546" height="25" rx="4" fill="#f1f5f9" opacity="0.7"/>
+<circle cx="562" cy="277" r="4" fill="#e11d48"/>
+<text x="572" y="281" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">Gosec 2.30 (Go, n=1,328)</text>
+<text x="864" y="281" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">33.6s</text>
+<text x="928" y="281" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#0f172a"> 33.3%</text>
+<text x="990" y="281" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">  9.9%</text>
+<text x="1084" y="281" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#e11d48"> +23.3%</text>
 <circle cx="562" cy="308" r="4" fill="#0f766e"/>
-<text x="572" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Batou default (18L, n=5,722)</text>
-<text x="858" y="312" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">16.37s</text>
-<text x="922" y="312" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#0f172a"> 45.5%</text>
-<text x="984" y="312" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">  3.1%</text>
-<text x="1074" y="312" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f766e"> +42.3%</text>
-<rect x="548" y="327" width="536" height="25" rx="4" fill="#f1f5f9" opacity="0.7"/>
-<circle cx="562" cy="339" r="4" fill="#0284c7"/>
-<text x="572" y="343" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Bandit 1.9 (Python, n=1,238)</text>
-<text x="858" y="343" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">2.31s</text>
-<text x="922" y="343" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#0f172a"> 45.6%</text>
-<text x="984" y="343" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">  8.3%</text>
-<text x="1074" y="343" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0284c7"> +37.3%</text>
+<text x="572" y="312" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">Batou default (18L, n=31,300)</text>
+<text x="864" y="312" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">54.0s</text>
+<text x="928" y="312" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#0f172a"> 21.4%</text>
+<text x="990" y="312" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">  7.9%</text>
+<text x="1084" y="312" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f766e"> +13.5%</text>
+<rect x="548" y="327" width="546" height="25" rx="4" fill="#f1f5f9" opacity="0.7"/>
+<circle cx="562" cy="339" r="4" fill="#7c3aed"/>
+<text x="572" y="343" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">CodeQL 2.27 (JS/TS, n=3,166)</text>
+<text x="864" y="343" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">51.6s</text>
+<text x="928" y="343" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#0f172a"> 17.1%</text>
+<text x="990" y="343" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">  5.2%</text>
+<text x="1084" y="343" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#7c3aed"> +11.9%</text>
 <circle cx="562" cy="370" r="4" fill="#d97706"/>
-<text x="572" y="374" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Semgrep p/default (18L, n=5,722)</text>
-<text x="858" y="374" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">59.95s</text>
-<text x="922" y="374" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#0f172a"> 56.9%</text>
-<text x="984" y="374" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569"> 22.9%</text>
-<text x="1074" y="374" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#d97706"> +34.0%</text>
-<rect x="548" y="389" width="536" height="25" rx="4" fill="#f1f5f9" opacity="0.7"/>
+<text x="572" y="374" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">Semgrep p/default (18L, n=31,300)</text>
+<text x="864" y="374" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">137.3s</text>
+<text x="928" y="374" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#0f172a"> 19.0%</text>
+<text x="990" y="374" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">  8.2%</text>
+<text x="1084" y="374" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#d97706"> +10.8%</text>
+<rect x="548" y="389" width="546" height="25" rx="4" fill="#f1f5f9" opacity="0.7"/>
 <circle cx="562" cy="401" r="4" fill="#d97706"/>
-<text x="572" y="405" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Semgrep sec-audit (18L, n=5,722)</text>
-<text x="858" y="405" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">26.93s</text>
-<text x="922" y="405" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#0f172a"> 55.3%</text>
-<text x="984" y="405" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569"> 21.6%</text>
-<text x="1074" y="405" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#d97706"> +33.8%</text>
+<text x="572" y="405" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">Semgrep sec-audit (18L, n=31,300)</text>
+<text x="864" y="405" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">83.8s</text>
+<text x="928" y="405" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#0f172a"> 16.5%</text>
+<text x="990" y="405" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">  6.1%</text>
+<text x="1084" y="405" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#d97706"> +10.3%</text>
 <circle cx="562" cy="432" r="4" fill="#7c3aed"/>
-<text x="572" y="436" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0f172a">CodeQL 2.27 (Python, n=1,238)</text>
-<text x="858" y="436" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569">39.40s</text>
-<text x="922" y="436" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#0f172a"> 13.8%</text>
-<text x="984" y="436" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.4" fill="#475569"> 10.9%</text>
-<text x="1074" y="436" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#7c3aed">  +2.9%</text>
-<line x1="556" y1="468" x2="1076" y2="468" stroke="#e2e8f0"/>
-<text x="556" y="486" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" fill="#64748b">Independent = OWASP Java/Py (3,970) + Polyglot 15L (1,460) + CASTLE (250) + Challenge (42).</text>
-<line x1="28" y1="556" x2="1092" y2="556" stroke="#e2e8f0"/>
-<text x="28" y="575" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" fill="#64748b">Youden J = TPR - FPR · Batou scanned OWASP via neutral dirs; CodeQL Java used Maven pom.xml · SARIF 2.1.0</text>
-<text x="1092" y="575" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#64748b">ironoak-sec/ironoak-sast-bench</text>
+<text x="572" y="436" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#0f172a">CodeQL 2.27 (Python, n=3,398)</text>
+<text x="864" y="436" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">40.9s</text>
+<text x="928" y="436" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#0f172a"> 15.0%</text>
+<text x="990" y="436" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#475569">  7.9%</text>
+<text x="1084" y="436" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#7c3aed">  +7.1%</text>
+<line x1="556" y1="468" x2="1086" y2="468" stroke="#e2e8f0"/>
+<text x="556" y="486" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" fill="#64748b">No full-stack OSS scanner exceeds +24.4% Youden on 31,300 real-framework independent cases.</text>
+<line x1="28" y1="560" x2="1102" y2="560" stroke="#e2e8f0"/>
+<text x="28" y="579" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#64748b">Youden J = TPR - FPR · Semgrep run with --no-git-ignore; Batou run with neutral staging; CodeQL Java build-mode=none</text>
+<text x="1102" y="579" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#64748b">ironoak-sec/ironoak-sast-bench</text>
 </svg>

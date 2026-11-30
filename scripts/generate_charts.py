@@ -47,31 +47,30 @@ def svg_header(w: int, h: int, title: str, subtitle: str) -> list[str]:
 
 def svg_footer(parts: list[str], w: int, h: int, footnote: str) -> str:
     parts.append(f'<line x1="28" y1="{h - 34}" x2="{w - 28}" y2="{h - 34}" stroke="{PALETTE["border"]}"/>')
-    parts.append(f'<text x="28" y="{h - 15}" font-family="{FONT}" font-size="10.5" fill="{PALETTE["subtle"]}">{escape(footnote)}</text>')
-    parts.append(f'<text x="{w - 28}" y="{h - 15}" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{PALETTE["subtle"]}">ironoak-sec/ironoak-sast-bench</text>')
+    parts.append(f'<text x="28" y="{h - 15}" font-family="{FONT}" font-size="10.3" fill="{PALETTE["subtle"]}">{escape(footnote)}</text>')
+    parts.append(f'<text x="{w - 28}" y="{h - 15}" text-anchor="end" font-family="{MONO}" font-size="10.3" fill="{PALETTE["subtle"]}">ironoak-sec/ironoak-sast-bench</text>')
     parts.append("</svg>\n")
     return "\n".join(parts)
 
 
 def chart_owasp_roc_quadrant(tools: dict[str, dict[str, Any]]) -> None:
-    """Strictly Independent Multi-Tool SAST Accuracy Quadrant (TPR vs FPR) + Leaderboard."""
-    w, h = 1120, 590
+    """Strictly Independent Multi-Tool SAST Accuracy Quadrant (31,300 independent cases)."""
+    w, h = 1130, 594
     parts = svg_header(
         w,
         h,
         "Strictly Independent Multi-Tool SAST Accuracy Quadrant (TPR vs. FPR)",
-        "Excludes Batou's own testdata to prevent in-sample bias · 5,722 strictly independent cases across 18 Ironoak languages",
+        "31,300 strictly independent cases (excl. Batou tracks) across 18 Ironoak languages & 21+ frameworks · Strict CWE SARIF 2.1.0",
     )
 
-    # Legend row
     ly = 78
     legend_items = [
         ("Batou (default)", PALETTE["teal"], "circle"),
         ("Batou (--with-regex)", PALETTE["emerald"], "diamond"),
         ("Semgrep OSS", PALETTE["amber"], "circle"),
         ("CodeQL 2.27", PALETTE["violet"], "diamond"),
-        ("Gosec (Go)", PALETTE["rose"], "square"),
         ("Bandit (Py)", PALETTE["sky"], "square"),
+        ("Gosec (Go)", PALETTE["rose"], "square"),
     ]
     lx = 28
     for lbl, col, shape in legend_items:
@@ -106,54 +105,65 @@ def chart_owasp_roc_quadrant(tools: dict[str, dict[str, Any]]) -> None:
     parts.append(f'<line x1="{px}" y1="{py + ph}" x2="{px + pw}" y2="{py}" stroke="#94a3b8" stroke-dasharray="6 4" stroke-width="1.5"/>')
     parts.append(f'<text x="{px + pw - 96}" y="{py + 114}" transform="rotate(-42 {px + pw - 96} {py + 114})" font-family="{MONO}" font-size="10" fill="{PALETTE["subtle"]}">Guessing (J = 0%)</text>')
 
-    # Plot strictly independent points with hand-tuned non-overlapping label offsets
+    # Non-overlapping coordinates tailored to the 31,300-case cluster
+    # CodeQL Java: (21.1, 58.1)
+    # Batou --with-regex: (14.2, 38.6)
+    # Bandit Py: (8.5, 34.2)
+    # Gosec Go: (9.9, 33.3)
+    # Batou default: (7.9, 21.4)
+    # Semgrep p/default: (8.2, 19.0)
+    # CodeQL JS/TS: (5.2, 17.1)
+    # CodeQL Py: (7.9, 15.0)
     plot_specs = [
-        ("gosec_go", "Gosec (Go, n=128)", PALETTE["rose"], "square", 10, 4),
-        ("codeql_java", "CodeQL (Java, n=2,740)", PALETTE["violet"], "diamond", 10, 4),
-        ("batou_with_regex", "Batou --with-regex (18L)", PALETTE["emerald"], "diamond", 11, 5),
-        ("semgrep_default", "Semgrep p/default (18L)", PALETTE["amber"], "circle", 10, 4),
-        ("codeql_js_ts", "CodeQL (JS/TS, n=286)", PALETTE["violet"], "diamond", 11, -6),
-        ("batou_default", "Batou default (18L)", PALETTE["teal"], "circle", 11, 14),
-        ("bandit_python", "Bandit (Py, n=1,238)", PALETTE["sky"], "square", 11, 4),
-        ("codeql_python", "CodeQL (Py, n=1,238)", PALETTE["violet"], "diamond", 11, 4),
+        ("codeql_java", "CodeQL (Java, 4.2K)", PALETTE["violet"], "diamond", 10, 4),
+        ("batou_with_regex", "Batou --with-regex (18L)", PALETTE["emerald"], "diamond", 10, -4),
+        ("bandit_python", "Bandit (Py, 3.4K)", PALETTE["sky"], "square", 32, 3),
+        ("gosec_go", "Gosec (Go, 1.3K)", PALETTE["rose"], "square", 26, 16),
+        ("batou_default", "Batou default (18L)", PALETTE["teal"], "circle", 14, -10),
+        ("semgrep_default", "Semgrep p/default (18L)", PALETTE["amber"], "circle", 14, 3),
+        ("codeql_js_ts", "CodeQL (JS/TS, 3.2K)", PALETTE["violet"], "diamond", 34, 14),
+        ("codeql_python", "CodeQL (Py, 3.4K)", PALETTE["violet"], "diamond", 24, 24),
     ]
     for key, label, col, shape, dx, dy in plot_specs:
         m = tools[key]["independent_overall"]["strict"]
         x = px + m["fpr"] * pw
         y = py + ph - m["tpr"] * ph
         if shape == "circle":
-            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{col}" stroke="#ffffff" stroke-width="1.5"/>')
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.5" fill="{col}" stroke="#ffffff" stroke-width="1.4"/>')
         elif shape == "diamond":
-            parts.append(f'<polygon points="{x:.1f},{y - 6.5:.1f} {x + 6.5:.1f},{y:.1f} {x:.1f},{y + 6.5:.1f} {x - 6.5:.1f},{y:.1f}" fill="{col}" stroke="#ffffff" stroke-width="1.4"/>')
+            parts.append(f'<polygon points="{x:.1f},{y - 6:.1f} {x + 6:.1f},{y:.1f} {x:.1f},{y + 6:.1f} {x - 6:.1f},{y:.1f}" fill="{col}" stroke="#ffffff" stroke-width="1.3"/>')
         else:
-            parts.append(f'<rect x="{x - 5.5:.1f}" y="{y - 5.5:.1f}" width="11" height="11" rx="2" fill="{col}" stroke="#ffffff" stroke-width="1.4"/>')
-        parts.append(f'<text x="{x + dx:.1f}" y="{y + dy:.1f}" font-family="{FONT}" font-size="10.2" font-weight="700" fill="{PALETTE["text"]}">{escape(label)}</text>')
+            parts.append(f'<rect x="{x - 5:.1f}" y="{y - 5:.1f}" width="10" height="10" rx="2" fill="{col}" stroke="#ffffff" stroke-width="1.3"/>')
+        # Subtle leader line for tightly clustered lower-left points
+        if abs(dy) >= 14:
+            parts.append(f'<line x1="{x + 5:.1f}" y1="{y:.1f}" x2="{x + dx - 3:.1f}" y2="{y + dy - 3:.1f}" stroke="{col}" stroke-width="0.9" opacity="0.6"/>')
+        parts.append(f'<text x="{x + dx:.1f}" y="{y + dy:.1f}" font-family="{FONT}" font-size="10" font-weight="700" fill="{PALETTE["text"]}">{escape(label)}</text>')
 
     # Right-hand Strictly Independent Leaderboard Card
-    cx, cy, cw, ch = 540, 108, 552, 396
+    cx, cy, cw, ch = 540, 108, 562, 396
     parts.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="8" fill="{PALETTE["panel"]}" stroke="{PALETTE["border"]}"/>')
     parts.append(f'<text x="{cx + 16}" y="{cy + 26}" font-family="{FONT}" font-size="13" font-weight="700" fill="{PALETTE["text"]}">Strictly Independent Leaderboard (Strict CWE)</text>')
     parts.append(f'<line x1="{cx + 16}" y1="{cy + 36}" x2="{cx + cw - 16}" y2="{cy + 36}" stroke="{PALETTE["border"]}"/>')
 
     for htxt, hx, anc in [
         ("Tool (Independent Scope)", cx + 16, "start"),
-        ("Time", cx + 318, "end"),
-        ("TPR", cx + 382, "end"),
-        ("FPR", cx + 444, "end"),
-        ("Indep. J", cx + 534, "end"),
+        ("Time", cx + 324, "end"),
+        ("TPR", cx + 388, "end"),
+        ("FPR", cx + 450, "end"),
+        ("Indep. J", cx + 544, "end"),
     ]:
         parts.append(f'<text x="{hx}" y="{cy + 54}" text-anchor="{anc}" font-family="{FONT}" font-size="10.2" font-weight="700" fill="{PALETTE["subtle"]}">{htxt}</text>')
 
     table_rows = [
-        ("Gosec 2.30 (Go, n=128)", "gosec_go", PALETTE["rose"]),
-        ("Batou --with-regex (18L, n=5,722)", "batou_with_regex", PALETTE["emerald"]),
-        ("CodeQL 2.27 (Java, n=2,740)", "codeql_java", PALETTE["violet"]),
-        ("CodeQL 2.27 (JS/TS, n=286)", "codeql_js_ts", PALETTE["violet"]),
-        ("Batou default (18L, n=5,722)", "batou_default", PALETTE["teal"]),
-        ("Bandit 1.9 (Python, n=1,238)", "bandit_python", PALETTE["sky"]),
-        ("Semgrep p/default (18L, n=5,722)", "semgrep_default", PALETTE["amber"]),
-        ("Semgrep sec-audit (18L, n=5,722)", "semgrep_security_audit", PALETTE["amber"]),
-        ("CodeQL 2.27 (Python, n=1,238)", "codeql_python", PALETTE["violet"]),
+        ("CodeQL 2.27 (Java, n=4,180)", "codeql_java", PALETTE["violet"]),
+        ("Bandit 1.9 (Python, n=3,398)", "bandit_python", PALETTE["sky"]),
+        ("Batou --with-regex (18L, n=31,300)", "batou_with_regex", PALETTE["emerald"]),
+        ("Gosec 2.30 (Go, n=1,328)", "gosec_go", PALETTE["rose"]),
+        ("Batou default (18L, n=31,300)", "batou_default", PALETTE["teal"]),
+        ("CodeQL 2.27 (JS/TS, n=3,166)", "codeql_js_ts", PALETTE["violet"]),
+        ("Semgrep p/default (18L, n=31,300)", "semgrep_default", PALETTE["amber"]),
+        ("Semgrep sec-audit (18L, n=31,300)", "semgrep_security_audit", PALETTE["amber"]),
+        ("CodeQL 2.27 (Python, n=3,398)", "codeql_python", PALETTE["violet"]),
     ]
     for idx, (lbl, key, col) in enumerate(table_rows):
         ry = cy + 78 + idx * 31
@@ -163,27 +173,28 @@ def chart_owasp_roc_quadrant(tools: dict[str, dict[str, Any]]) -> None:
         ind = rep["independent_overall"]["strict"]
         secs = rep["performance"]["elapsed_sec"]
         parts.append(f'<circle cx="{cx + 22}" cy="{ry - 2}" r="4" fill="{col}"/>')
-        parts.append(f'<text x="{cx + 32}" y="{ry + 2}" font-family="{FONT}" font-size="11" font-weight="600" fill="{PALETTE["text"]}">{escape(lbl)}</text>')
-        parts.append(f'<text x="{cx + 318}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="10.4" fill="{PALETTE["muted"]}">{secs:.2f}s</text>')
-        parts.append(f'<text x="{cx + 382}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="10.4" fill="{PALETTE["text"]}">{ind["tpr"]*100:5.1f}%</text>')
-        parts.append(f'<text x="{cx + 444}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="10.4" fill="{PALETTE["muted"]}">{ind["fpr"]*100:5.1f}%</text>')
-        parts.append(f'<text x="{cx + 534}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="10.8" font-weight="700" fill="{col}">{ind["youden"]*100:+6.1f}%</text>')
+        parts.append(f'<text x="{cx + 32}" y="{ry + 2}" font-family="{FONT}" font-size="10.8" font-weight="600" fill="{PALETTE["text"]}">{escape(lbl)}</text>')
+        parts.append(f'<text x="{cx + 324}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="10.3" fill="{PALETTE["muted"]}">{secs:.1f}s</text>')
+        parts.append(f'<text x="{cx + 388}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="10.3" fill="{PALETTE["text"]}">{ind["tpr"]*100:5.1f}%</text>')
+        parts.append(f'<text x="{cx + 450}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="10.3" fill="{PALETTE["muted"]}">{ind["fpr"]*100:5.1f}%</text>')
+        parts.append(f'<text x="{cx + 544}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="10.8" font-weight="700" fill="{col}">{ind["youden"]*100:+6.1f}%</text>')
 
     parts.append(f'<line x1="{cx + 16}" y1="{cy + 360}" x2="{cx + cw - 16}" y2="{cy + 360}" stroke="{PALETTE["border"]}"/>')
-    parts.append(f'<text x="{cx + 16}" y="{cy + 378}" font-family="{FONT}" font-size="9.6" fill="{PALETTE["subtle"]}">Independent = OWASP Java/Py (3,970) + Polyglot 15L (1,460) + CASTLE (250) + Challenge (42).</text>')
+    parts.append(f'<text x="{cx + 16}" y="{cy + 378}" font-family="{FONT}" font-size="9.5" fill="{PALETTE["subtle"]}">No full-stack OSS scanner exceeds +24.4% Youden on 31,300 real-framework independent cases.</text>')
 
-    footnote = "Youden J = TPR - FPR · Batou scanned OWASP via neutral dirs; CodeQL Java used Maven pom.xml · SARIF 2.1.0"
+    footnote = "Youden J = TPR - FPR · Semgrep run with --no-git-ignore; Batou run with neutral staging; CodeQL Java build-mode=none"
     (CHARTS_DIR / "owasp_roc_quadrant.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
 def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
-    """Multi-tool Youden J comparison across the 5 Strictly Independent tracks."""
+    """Multi-tool Youden J comparison across the 6 major Strictly Independent tracks."""
     tracks = [
-        ("owasp_java", "OWASP Java\n2,740 Java cases"),
-        ("owasp_python", "OWASP Python\n1,230 Python cases"),
-        ("ironoak_polyglot", "Ironoak Polyglot\n1,460 (15 langs)"),
+        ("owasp_java", "OWASP Java\n2,740 servlets"),
+        ("owasp_python", "OWASP Python\n1,230 cases"),
+        ("benchproctor", "BenchProctor\n14,012 (21 FWs)"),
+        ("juliet_csharp", "Juliet C#\n1,326 (17 CWEs)"),
         ("castle_c250", "CASTLE-C250\n250 C (25 CWEs)"),
-        ("ironoak_challenge", "Ironoak Challenge\n42 hard multi-file"),
+        ("ironoak_polyglot", "Polyglot Core\n1,460 (15 langs)"),
     ]
     series = [
         ("Semgrep p/default", "semgrep_default", PALETTE["amber"]),
@@ -192,19 +203,25 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
         ("CodeQL 2.27 (per-lang)", "_codeql_merged", PALETTE["violet"]),
     ]
 
-    # Map CodeQL track scores from its per-language runs
+    # CodeQL per-track (strict)
+    cql_bp_py = tools["codeql_python"]["by_track"]["benchproctor"]["strict"]
+    cql_bp_js = tools["codeql_js_ts"]["by_track"]["benchproctor"]["strict"]
+    cql_bp_j = tools["codeql_java"]["by_track"]["benchproctor"]["strict"]
+    tp_bp = cql_bp_py["tp"] + cql_bp_js["tp"] + cql_bp_j["tp"]
+    fn_bp = cql_bp_py["fn"] + cql_bp_js["fn"] + cql_bp_j["fn"]
+    fp_bp = cql_bp_py["fp"] + cql_bp_js["fp"] + cql_bp_j["fp"]
+    tn_bp = cql_bp_py["tn"] + cql_bp_js["tn"] + cql_bp_j["tn"]
+    cql_bp_youden = ((tp_bp / (tp_bp + fn_bp)) - (fp_bp / (fp_bp + tn_bp))) * 100.0
+
     codeql_track_map = {
         "owasp_java": tools["codeql_java"]["by_track"]["owasp_java"]["strict"]["youden"] * 100.0,
         "owasp_python": tools["codeql_python"]["by_track"]["owasp_python"]["strict"]["youden"] * 100.0,
-        "ironoak_polyglot": tools["codeql_js_ts"]["by_track"]["ironoak_polyglot"]["strict"]["youden"] * 100.0,  # JS/TS subset (280)
-        "ironoak_challenge": (
-            (tools["codeql_python"]["by_track"]["ironoak_challenge"]["strict"]["youden"]
-             + tools["codeql_js_ts"]["by_track"]["ironoak_challenge"]["strict"]["youden"]) / 2.0 * 100.0
-        ),
+        "benchproctor": cql_bp_youden,
+        "ironoak_polyglot": tools["codeql_js_ts"]["by_track"]["ironoak_polyglot"]["strict"]["youden"] * 100.0,
     }
 
-    w = 1040
-    h = 476
+    w = 1080
+    h = 480
     left = 68
     right = 32
     top = 116
@@ -215,8 +232,8 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
     parts = svg_header(
         w,
         h,
-        "SAST Accuracy Across All 5 Strictly Independent Benchmark Tracks (Youden's J)",
-        "Strict CWE Youden J = TPR - FPR · Exposes sharp generalization drops on CASTLE-C250 (C) and 15-language Polyglot tracks",
+        "Generalization Collapse Across 6 Strictly Independent Benchmark Tracks (Youden's J)",
+        "Tools tuned on OWASP drop sharply on BenchProctor (14,012 real-framework cases), NIST Juliet C# (1,326), and CASTLE-C250 (250)",
     )
 
     ly = 78
@@ -235,42 +252,38 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
 
     slot = plot_w / len(tracks)
     n_ser = len(series)
-    bw = (slot * 0.72) / n_ser
+    bw = (slot * 0.74) / n_ser
 
     for t_idx, (tkey, tlabel) in enumerate(tracks):
-        gx = left + t_idx * slot + slot * 0.14
+        gx = left + t_idx * slot + slot * 0.13
         for s_idx, (_, skey, col) in enumerate(series):
-            bx = gx + s_idx * (bw + 3.0)
+            bx = gx + s_idx * (bw + 2.5)
             if skey == "_codeql_merged":
                 if tkey not in codeql_track_map:
-                    parts.append(f'<text x="{bx + bw / 2:.1f}" y="{top + plot_h - 8}" text-anchor="middle" font-family="{MONO}" font-size="9" fill="#94a3b8">n/a</text>')
+                    parts.append(f'<text x="{bx + bw / 2:.1f}" y="{top + plot_h - 8}" text-anchor="middle" font-family="{MONO}" font-size="8.8" fill="#94a3b8">n/a</text>')
                     continue
                 j_val = max(0.0, codeql_track_map[tkey])
-                suffix = "*" if tkey in ("ironoak_polyglot", "ironoak_challenge") else ""
+                suffix = "*" if tkey in ("benchproctor", "ironoak_polyglot") else ""
             else:
-                tmap = tools[skey]["by_track"]
-                if tkey not in tmap:
-                    parts.append(f'<text x="{bx + bw / 2:.1f}" y="{top + plot_h - 8}" text-anchor="middle" font-family="{MONO}" font-size="9" fill="#94a3b8">n/a</text>')
-                    continue
-                j_val = max(0.0, tmap[tkey]["strict"]["youden"] * 100.0)
+                j_val = max(0.0, tools[skey]["by_track"][tkey]["strict"]["youden"] * 100.0)
                 suffix = ""
 
             bh = (j_val / 100.0) * plot_h
             by = top + plot_h - bh
             parts.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{max(bh, 2.0):.1f}" rx="2.5" fill="{col}"/>')
-            parts.append(f'<text x="{bx + bw / 2:.1f}" y="{by - 5:.1f}" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="700" fill="{col}">{j_val:.1f}%{suffix}</text>')
+            parts.append(f'<text x="{bx + bw / 2:.1f}" y="{by - 5:.1f}" text-anchor="middle" font-family="{MONO}" font-size="8.8" font-weight="700" fill="{col}">{j_val:.1f}%{suffix}</text>')
 
         cx = left + (t_idx + 0.5) * slot
         l1, l2 = tlabel.split("\n")
-        parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 20}" text-anchor="middle" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{PALETTE["text"]}">{escape(l1)}</text>')
-        parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 36}" text-anchor="middle" font-family="{FONT}" font-size="10.2" fill="{PALETTE["subtle"]}">{escape(l2)}</text>')
+        parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 20}" text-anchor="middle" font-family="{FONT}" font-size="11.3" font-weight="700" fill="{PALETTE["text"]}">{escape(l1)}</text>')
+        parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 36}" text-anchor="middle" font-family="{FONT}" font-size="10" fill="{PALETTE["subtle"]}">{escape(l2)}</text>')
 
-    footnote = "*CodeQL Polyglot (50.0%, 0% FPR) covers JS/TS (n=280); Challenge averages Py & JS/TS. CASTLE-C250 <4% across Semgrep & Batou."
+    footnote = "*CodeQL BenchProctor combines its Java/JS/TS/Py subsets (6,480 cases); Polyglot covers JS/TS (280, 0% FPR)."
     (CHARTS_DIR / "semgrep_challenge_gaps.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
 def chart_language_heatmap(tools: dict[str, dict[str, Any]]) -> None:
-    """18-Language x Tool Blind-Spot & Accuracy Heatmap (Strict CWE Youden J %)."""
+    """18-Language x Tool Blind-Spot & Accuracy Heatmap across 32,390 cases."""
     sg_def = tools["semgrep_default"]
     langs = sorted(sg_def["by_language"].keys())
 
@@ -283,23 +296,22 @@ def chart_language_heatmap(tools: dict[str, dict[str, Any]]) -> None:
         ("Bandit / Gosec\n(Py / Go)", "_special"),
     ]
 
-    w = 1040
+    w = 1060
     top = 114
     row_h = 26
     bottom = 56
     h = top + len(langs) * row_h + bottom
-    left = 186
+    left = 196
     right = 28
     col_w = (w - left - right) / len(cols)
 
     parts = svg_header(
         w,
         h,
-        "18-Language Coverage & Blind-Spot Matrix Across 5 Open-Source SAST Tools",
-        "Strict CWE Youden J (%) per Ironoak language · Gray = unsupported (n/a) · Red = <=0% · Amber/Blue/Teal = higher accuracy",
+        "18-Language Coverage & Blind-Spot Matrix Across 32,390 Cases (5 SAST Tools)",
+        "Strict CWE Youden J (%) per Ironoak language (1,400–4,200 cases/lang) · Gray = unsupported · Red = <=0% · Teal = stronger",
     )
 
-    # Column headers
     for ci, (cname, _) in enumerate(cols):
         cx = left + (ci + 0.5) * col_w
         l1, l2 = cname.split("\n")
@@ -311,11 +323,11 @@ def chart_language_heatmap(tools: dict[str, dict[str, Any]]) -> None:
             return "#f1f5f9", "#94a3b8"
         if val <= 0.0:
             return "#fee2e2", "#991b1b"
-        if val < 25.0:
+        if val < 20.0:
             return "#fef3c7", "#92400e"
-        if val < 50.0:
+        if val < 40.0:
             return "#e0f2fe", "#075985"
-        if val < 75.0:
+        if val < 60.0:
             return "#ccfbf1", "#115e59"
         return "#0f766e", "#ffffff"
 
@@ -323,7 +335,7 @@ def chart_language_heatmap(tools: dict[str, dict[str, Any]]) -> None:
         y = top + ri * row_h
         n_cases = sg_def["by_language"][lang]["strict"]["cases"]
         parts.append(f'<text x="{left - 12}" y="{y + 17}" text-anchor="end" font-family="{MONO}" font-size="11" font-weight="700" fill="{PALETTE["text"]}">{escape(lang)}</text>')
-        parts.append(f'<text x="28" y="{y + 17}" font-family="{MONO}" font-size="10" fill="{PALETTE["subtle"]}">n={n_cases}</text>')
+        parts.append(f'<text x="28" y="{y + 17}" font-family="{MONO}" font-size="10" fill="{PALETTE["subtle"]}">n={n_cases:,}</text>')
 
         for ci, (_, key) in enumerate(cols):
             x = left + ci * col_w + 3
@@ -348,12 +360,12 @@ def chart_language_heatmap(tools: dict[str, dict[str, Any]]) -> None:
             txt = "n/a" if val is None else f"{val:+5.1f}%"
             parts.append(f'<text x="{x + (col_w - 6)/2:.1f}" y="{y + 16.5}" text-anchor="middle" font-family="{MONO}" font-size="10.2" font-weight="700" fill="{fg}">{txt}</text>')
 
-    footnote = "No single OSS tool covers all 18 languages: Batou misses HCL/HTML/JSON/SQL/TOML/ASM; Semgrep misses C/C++/SQL/TOML/php_only"
+    footnote = "Semgrep OSS scores <=0.7% on 9/18 languages; Batou scores 0% on 6/18 languages; CodeQL covers 4/18 languages here"
     (CHARTS_DIR / "language_blindspot_matrix.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
 def chart_corpus_overview(sg_def: dict[str, Any]) -> None:
-    """Stacked bar overview of all 18 Ironoak benchmark languages (6,812 cases)."""
+    """Stacked bar overview of all 18 Ironoak benchmark languages (32,390 cases)."""
     langs = sorted(
         sg_def["by_language"].items(),
         key=lambda kv: kv[1]["strict"]["cases"],
@@ -363,35 +375,35 @@ def chart_corpus_overview(sg_def: dict[str, Any]) -> None:
     tot_v = sg_def["overall"]["strict"]["tp"] + sg_def["overall"]["strict"]["fn"]
     tot_s = sg_def["overall"]["strict"]["tn"] + sg_def["overall"]["strict"]["fp"]
 
-    w = 1040
+    w = 1060
     top = 114
     row_h = 26
     bottom = 52
     h = top + len(langs) * row_h + bottom
     left = 124
-    right = 180
+    right = 190
     plot_w = w - left - right
     max_n = max(v["strict"]["cases"] for _, v in langs)
-    axis_max = math.ceil((max_n + 200) / 400.0) * 400.0
+    axis_max = math.ceil((max_n + 200) / 500.0) * 500.0
 
     parts = svg_header(
         w,
         h,
-        f"ironoak-sast-bench Ground-Truth Corpus Coverage ({tot_all:,} Labeled Cases · All 18 Ironoak Languages)",
-        "5,722 strictly independent cases (OWASP Java/Python, CASTLE-C250, Ironoak Polyglot & Challenge) + 1,090 Batou tracks",
+        f"ironoak-sast-bench Ground-Truth Corpus Coverage ({tot_all:,} Cases · All 18 Ironoak Languages)",
+        "31,300 strictly independent cases (BenchProctor 14K + Extended 10.2K + OWASP 4K + Polyglot 1.5K + Juliet C# 1.3K + CASTLE 250) + 1,090 Batou",
     )
 
     ly = 78
     parts.append(f'<rect x="28" y="{ly - 9}" width="14" height="10" rx="2.5" fill="{PALETTE["rose"]}" opacity="0.88"/>')
     parts.append(f'<text x="48" y="{ly}" font-family="{FONT}" font-size="12" font-weight="600" fill="{PALETTE["text"]}">Vulnerable (TP targets: {tot_v:,})</text>')
-    parts.append(f'<rect x="286" y="{ly - 9}" width="14" height="10" rx="2.5" fill="{PALETTE["teal"]}" opacity="0.85"/>')
-    parts.append(f'<text x="306" y="{ly}" font-family="{FONT}" font-size="12" font-weight="600" fill="{PALETTE["text"]}">Safe / Patched Controls (TN targets: {tot_s:,})</text>')
+    parts.append(f'<rect x="296" y="{ly - 9}" width="14" height="10" rx="2.5" fill="{PALETTE["teal"]}" opacity="0.85"/>')
+    parts.append(f'<text x="316" y="{ly}" font-family="{FONT}" font-size="12" font-weight="600" fill="{PALETTE["text"]}">Safe / Patched Controls (TN targets: {tot_s:,})</text>')
 
     parts.append(f'<rect x="{left}" y="{top - 6}" width="{plot_w}" height="{len(langs) * row_h + 6}" rx="6" fill="{PALETTE["panel"]}"/>')
-    for tick in range(0, int(axis_max) + 1, 400):
+    for tick in range(0, int(axis_max) + 1, 500):
         x = left + (tick / axis_max) * plot_w
         parts.append(f'<line x1="{x:.1f}" y1="{top - 6}" x2="{x:.1f}" y2="{top + len(langs) * row_h}" stroke="{PALETTE["grid"]}"/>')
-        parts.append(f'<text x="{x:.1f}" y="{top - 12}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{PALETTE["subtle"]}">{tick}</text>')
+        parts.append(f'<text x="{x:.1f}" y="{top - 12}" text-anchor="middle" font-family="{MONO}" font-size="10.2" fill="{PALETTE["subtle"]}">{tick:,}</text>')
 
     for idx, (lang, vals) in enumerate(langs):
         y = top + idx * row_h
@@ -408,9 +420,9 @@ def chart_corpus_overview(sg_def: dict[str, Any]) -> None:
         parts.append(f'<text x="{left - 12}" y="{y + 17}" text-anchor="end" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{PALETTE["text"]}">{escape(lang)}</text>')
         parts.append(f'<rect x="{left}" y="{y + 5}" width="{max(vw, 2.0):.1f}" height="15" rx="2.5" fill="{PALETTE["rose"]}" opacity="0.88"/>')
         parts.append(f'<rect x="{left + max(vw, 2.0):.1f}" y="{y + 5}" width="{max(sw, 2.0):.1f}" height="15" rx="2.5" fill="{PALETTE["teal"]}" opacity="0.85"/>')
-        parts.append(f'<text x="{left + max(vw, 2.0) + max(sw, 2.0) + 8:.1f}" y="{y + 17}" font-family="{MONO}" font-size="10.3" font-weight="600" fill="{PALETTE["muted"]}">{tot:,} ({vuln}V / {safe}S)</text>')
+        parts.append(f'<text x="{left + max(vw, 2.0) + max(sw, 2.0) + 8:.1f}" y="{y + 17}" font-family="{MONO}" font-size="10.2" font-weight="600" fill="{PALETTE["muted"]}">{tot:,} ({vuln:,}V / {safe:,}S)</text>')
 
-    footnote = "All 18/18 Ironoak languages have >=60 strictly independent cases; 2,842 MIT in-repo cases + 3,970 official OWASP Java/Python cases"
+    footnote = "Every single Ironoak language has 1,400–4,200 labeled TP/FP cases · All 10 tracks scored via unified SARIF 2.1.0"
     (CHARTS_DIR / "corpus_overview.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
@@ -431,7 +443,7 @@ def main() -> None:
     chart_track_comparison(tools)
     chart_language_heatmap(tools)
     chart_corpus_overview(tools["semgrep_default"])
-    print("Generated 4 multi-tool 18-language SVG charts in", CHARTS_DIR)
+    print("Generated 4 multi-tool 32,390-case 18-language SVG charts in", CHARTS_DIR)
 
 
 if __name__ == "__main__":

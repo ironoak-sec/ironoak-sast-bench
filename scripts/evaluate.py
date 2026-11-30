@@ -32,8 +32,11 @@ ROOT = Path(__file__).resolve().parent.parent
 INDEPENDENT_TRACKS: set[str] = {
     "owasp_java",
     "owasp_python",
+    "benchproctor",
+    "juliet_csharp",
     "castle_c250",
     "ironoak_polyglot",
+    "polyglot_extended",
     "ironoak_challenge",
 }
 
@@ -76,6 +79,7 @@ CATEGORY_ALIASES = {
     "deserialization": "deser",
     "eval": "codei",
     "code_injection": "codei",
+    "codeinj": "codei",
     "include": "pathtraver",
     "weak_crypto": "crypto",
     "weak_hash": "hash",
@@ -83,6 +87,13 @@ CATEGORY_ALIASES = {
     "prototype_pollution": "proto",
     "rce": "codei",
     "injection": "codei",
+    "nosqli": "sqli",
+    "headeri": "header",
+    "formatstr": "memory",
+    "bufover": "memory",
+    "uaf": "memory",
+    "intover": "memory",
+    "hardcoded": "secrets",
 }
 
 CWE_RE = re.compile(r"CWE[-_]?(\d+)", re.IGNORECASE)
@@ -337,11 +348,122 @@ def load_castle_c250() -> list[dict[str, Any]]:
     return out
 
 
+def load_benchproctor() -> list[dict[str, Any]]:
+    bp_root = ROOT / "corpora" / "external" / "benchproctor" / "Benchmarks" / "standalone"
+    if not bp_root.is_dir():
+        return []
+    ext_map = {
+        "bash": ".sh",
+        "c": ".c",
+        "cpp": ".cpp",
+        "go": ".go",
+        "java": ".java",
+        "javascript": ".js",
+        "php": ".php",
+        "python": ".py",
+        "rust": ".rs",
+        "typescript": ".ts",
+    }
+    cases = []
+    for lang, ext in sorted(ext_map.items()):
+        lang_dir = bp_root / lang
+        if not lang_dir.is_dir():
+            continue
+        for csv_p in sorted(lang_dir.rglob("expectedresults-*.csv")):
+            fw_dir = csv_p.parent
+            fw = fw_dir.name
+            tc_dir = fw_dir / "testcode"
+            if not tc_dir.is_dir():
+                continue
+            with csv_p.open(encoding="utf-8") as f:
+                for row in csv.reader(f):
+                    if not row or row[0].startswith("#") or len(row) < 4:
+                        continue
+                    test_name, category, real_vuln, cwe_raw = (
+                        row[0].strip(),
+                        row[1].strip(),
+                        row[2].strip(),
+                        row[3].strip(),
+                    )
+                    # Java uses BenchmarkTest00001.java; other languages use benchmark_test_00001.<ext>
+                    fpath = tc_dir / f"{test_name}{ext}"
+                    if not fpath.exists():
+                        m = re.match(r"BenchmarkTest(\d+)$", test_name)
+                        if m:
+                            fpath = tc_dir / f"benchmark_test_{m.group(1)}{ext}"
+                    if not fpath.exists():
+                        continue
+                    rel = fpath.relative_to(ROOT).as_posix()
+                    cwe_num = normalize_cwe_num(cwe_raw)
+                    cases.append({
+                        "id": f"benchproctor/{lang}/{fw}/{test_name}",
+                        "track": "benchproctor",
+                        "tier": "benchproctor_frameworks",
+                        "language": lang,
+                        "expected_vulnerable": real_vuln.lower() == "true",
+                        "cwe": cwe_num,
+                        "cwe_family": infer_family(category, cwe_num),
+                        "match_paths": [rel],
+                        "primary_path": rel,
+                        "description": f"BenchProctor {lang}/{fw} {category} (CWE-{cwe_num})",
+                    })
+    return cases
+
+
+def load_juliet_csharp() -> list[dict[str, Any]]:
+    manifest_p = ROOT / "corpora" / "external" / "juliet-csharp-split" / "manifest.json"
+    if not manifest_p.exists():
+        return []
+    data = json.loads(manifest_p.read_text(encoding="utf-8"))
+    out = []
+    for c in data["cases"]:
+        cwe_num = normalize_cwe_num(c["cwe"])
+        out.append({
+            "id": c["id"],
+            "track": "juliet_csharp",
+            "tier": "juliet_nist",
+            "language": "csharp",
+            "expected_vulnerable": bool(c["expected_vulnerable"]),
+            "cwe": cwe_num,
+            "cwe_family": infer_family(c["cwe_family"], cwe_num),
+            "match_paths": [c["target_file"]],
+            "primary_path": c["target_file"],
+            "description": c["description"],
+        })
+    return out
+
+
+def load_polyglot_extended() -> list[dict[str, Any]]:
+    manifest_p = ROOT / "corpora" / "external" / "ironoak-polyglot-extended" / "manifest.json"
+    if not manifest_p.exists():
+        return []
+    data = json.loads(manifest_p.read_text(encoding="utf-8"))
+    out = []
+    for c in data["cases"]:
+        cwe_num = normalize_cwe_num(c["cwe"])
+        out.append({
+            "id": c["id"],
+            "track": "polyglot_extended",
+            "tier": "polyglot_extended",
+            "language": c["language"],
+            "expected_vulnerable": bool(c["expected_vulnerable"]),
+            "cwe": cwe_num,
+            "cwe_family": infer_family(c["cwe_family"], cwe_num),
+            "match_paths": [c["target_file"]],
+            "primary_path": c["target_file"],
+            "description": c["description"],
+        })
+    return out
+
+
 def load_all_cases(tracks: set[str] | None = None) -> list[dict[str, Any]]:
     loaders = {
         "ironoak_challenge": load_ironoak_challenge,
         "ironoak_polyglot": load_ironoak_polyglot,
+        "polyglot_extended": load_polyglot_extended,
         "castle_c250": load_castle_c250,
+        "benchproctor": load_benchproctor,
+        "juliet_csharp": load_juliet_csharp,
         "batou_cve": load_batou_cve,
         "batou_bench": load_batou_bench,
         "owasp_python": load_owasp_python,

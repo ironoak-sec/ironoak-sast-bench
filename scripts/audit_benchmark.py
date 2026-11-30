@@ -44,7 +44,7 @@ def audit() -> int:
     for lang, flags in sorted(by_lang.items()):
         if not any(flags) or all(flags):
             failures.append(f"Language {lang} lacks balanced TP/TN controls")
-    print("[PASS] 1. Corpus integrity: unique IDs, all files exist, all 18 languages have TP & TN")
+    print(f"[PASS] 1. Corpus integrity: unique IDs, all files exist, all {len(by_lang)} languages have TP & TN")
 
     # 2. Structural Uniqueness Gate on authored suites
     for track in ("ironoak_polyglot", "ironoak_challenge"):
@@ -156,12 +156,13 @@ def audit() -> int:
             has_juliet = any("juliet-csharp-split/" in k for k in by_f)
             has_kics_hcl = any("prepared/kics_hcl/" in k for k in by_f)
             has_kics_json = any("prepared/kics_json/" in k for k in by_f)
-            if not (has_juliet and has_kics_hcl and has_kics_json):
+            has_kics_yaml = any("prepared/kics_yaml/" in k for k in by_f)
+            if not (has_juliet and has_kics_hcl and has_kics_json and has_kics_yaml):
                 failures.append(
-                    f"Semgrep missed gitignored external suites (juliet={has_juliet}, kics_hcl={has_kics_hcl}, kics_json={has_kics_json})"
+                    f"Semgrep missed gitignored external suites (juliet={has_juliet}, kics_hcl={has_kics_hcl}, kics_json={has_kics_json}, kics_yaml={has_kics_yaml})"
                 )
             else:
-                print("[PASS] 5d. Semgrep scanned gitignored external suites (juliet_csharp, kics_hcl, kics_json verified)")
+                print("[PASS] 5d. Semgrep scanned gitignored external suites (juliet_csharp, kics_hcl, kics_json, kics_yaml verified)")
 
     if failures:
         print("\n=== ANTI-CHEAT AUDIT FAILED ===")

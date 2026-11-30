@@ -581,7 +581,7 @@ def build_libinjection_sql(target_per_side: int = 400) -> None:
 
 
 # ---------------------------------------------------------------------------
-# 6 & 7. Checkmarx KICS (Apache-2.0) -> balanced real Terraform HCL & JSON suites
+# 6, 7 & 8. Checkmarx KICS (Apache-2.0) -> balanced real Terraform HCL, JSON & YAML suites
 # ---------------------------------------------------------------------------
 def build_kics_suites() -> None:
     kics_q = EXT / "kics" / "assets" / "queries"
@@ -591,13 +591,15 @@ def build_kics_suites() -> None:
 
     hcl_out = PREP / "kics_hcl"
     json_out = PREP / "kics_json"
-    for d in (hcl_out, json_out):
+    yaml_out = PREP / "kics_yaml"
+    for d in (hcl_out, json_out, yaml_out):
         if d.exists():
             shutil.rmtree(d)
         d.mkdir(parents=True, exist_ok=True)
 
     hcl_cases: list[dict[str, Any]] = []
     json_cases: list[dict[str, Any]] = []
+    yaml_cases: list[dict[str, Any]] = []
 
     for meta_p in sorted(kics_q.rglob("metadata.json")):
         qdir = meta_p.parent
@@ -671,10 +673,33 @@ def build_kics_suites() -> None:
                     "description": f"KICS {platform}/{provider} ({tag}): {qname}",
                 })
 
+        # 8. YAML across CloudFormation / OpenAPI / Ansible / Kubernetes / Docker Compose / CI-CD
+        pos_y = sorted(list(tdir.glob("positive*.yaml")) + list(tdir.glob("positive*.yml")))
+        neg_y = sorted(list(tdir.glob("negative*.yaml")) + list(tdir.glob("negative*.yml")))
+        yk = min(len(pos_y), len(neg_y))
+        for idx in range(yk):
+            for src, is_vuln, tag in ((pos_y[idx], True, "tp"), (neg_y[idx], False, "fp")):
+                dst = yaml_out / f"{slug_base}_{idx+1:02d}_{tag}.yaml"
+                shutil.copy2(src, dst)
+                rel = dst.relative_to(ROOT).as_posix()
+                yaml_cases.append({
+                    "id": f"kics_yaml/{dst.stem}",
+                    "language": "yaml",
+                    "tier": "kics_yaml",
+                    "expected_vulnerable": is_vuln,
+                    "cwe": f"CWE-{cwe_num}",
+                    "cwe_family": "",
+                    "target_file": rel,
+                    "files": [rel],
+                    "description": f"KICS YAML {platform}/{provider} ({tag}): {qname}",
+                })
+
     write_manifest(hcl_out, "kics_hcl", "Apache-2.0", hcl_cases)
     write_manifest(json_out, "kics_json", "Apache-2.0", json_cases)
+    write_manifest(yaml_out, "kics_yaml", "Apache-2.0", yaml_cases)
     print(f"[ok] kics_hcl: {len(hcl_cases)} balanced real Terraform HCL cases ({len(hcl_cases)//2} vuln / {len(hcl_cases)//2} safe)")
     print(f"[ok] kics_json: {len(json_cases)} balanced real KICS JSON cases ({len(json_cases)//2} vuln / {len(json_cases)//2} safe)")
+    print(f"[ok] kics_yaml: {len(yaml_cases)} balanced real KICS YAML cases ({len(yaml_cases)//2} vuln / {len(yaml_cases)//2} safe)")
 
 
 def main() -> None:

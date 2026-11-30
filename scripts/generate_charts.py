@@ -112,7 +112,7 @@ def per_language_entries(tools: dict[str, dict[str, Any]], lang: str) -> list[di
             return
         entries.append({"label": label, "col": col, "shape": shape, "m": m})
 
-    # Polyglot engines covering all 18 languages
+    # Polyglot engines covering all 19 languages
     if "opengrep" in tools:
         add("OpenGrep 2.1", PALETTE["cyan"], "diamond", indep_lang_metric(tools["opengrep"], lang))
     add("Batou (regex)", PALETTE["emerald"], "diamond", indep_lang_metric(tools["batou_with_regex"], lang))
@@ -126,8 +126,15 @@ def per_language_entries(tools: dict[str, dict[str, Any]], lang: str) -> list[di
         add("Bearer 2.1", PALETTE["indigo"], "square", indep_lang_metric(tools["bearer"], lang))
 
     # Language-specialist engines
-    if lang == "python" and "bandit_python" in tools:
-        add("Bandit 1.9", PALETTE["sky"], "square", indep_lang_metric(tools["bandit_python"], lang))
+    if lang == "python":
+        if "ruff_python" in tools:
+            add("Ruff 0.17 (S)", PALETTE["sky"], "square", indep_lang_metric(tools["ruff_python"], lang))
+        if "bandit_python" in tools:
+            add("Bandit 1.9", PALETTE["pink"], "triangle", indep_lang_metric(tools["bandit_python"], lang))
+    if lang == "java" and "pmd_java" in tools:
+        add("PMD 7.30", PALETTE["slate"], "square", indep_lang_metric(tools["pmd_java"], lang))
+    if lang in ("javascript", "typescript") and "eslint_security" in tools:
+        add("ESLint (sec)", PALETTE["sky"], "square", indep_lang_metric(tools["eslint_security"], lang))
     if lang == "go" and "gosec_go" in tools:
         add("Gosec 2.30", PALETTE["rose"], "square", indep_lang_metric(tools["gosec_go"], lang))
     if lang in ("c", "cpp"):
@@ -141,35 +148,44 @@ def per_language_entries(tools: dict[str, dict[str, Any]], lang: str) -> list[di
         add("Psalm 7.24", PALETTE["sky"], "square", indep_lang_metric(tools["psalm_php"], lang))
     if lang == "bash" and "shellcheck_bash" in tools:
         add("ShellCheck", PALETTE["sky"], "square", indep_lang_metric(tools["shellcheck_bash"], lang))
-    if lang in ("hcl", "json"):
+    if lang in ("hcl", "json", "yaml"):
         if "checkov_iac" in tools:
             add("Checkov 3.4", PALETTE["sky"], "square", indep_lang_metric(tools["checkov_iac"], lang))
         if "trivy_iac" in tools:
             add("Trivy 0.76", PALETTE["rose"], "square", indep_lang_metric(tools["trivy_iac"], lang))
+    if lang == "yaml":
+        if "kubescape_yaml" in tools:
+            add("Kubescape", PALETTE["pink"], "triangle", indep_lang_metric(tools["kubescape_yaml"], lang))
+        if "kubelinter_yaml" in tools:
+            add("KubeLinter", PALETTE["slate"], "circle", indep_lang_metric(tools["kubelinter_yaml"], lang))
+    if lang in ("yaml", "json") and "cfn_lint" in tools:
+        add("cfn-lint 1.61", PALETTE["indigo"], "triangle", indep_lang_metric(tools["cfn_lint"], lang))
+    if "gitleaks" in tools:
+        gl_m = indep_lang_metric(tools["gitleaks"], lang)
+        if gl_m and gl_m["youden"] > 0.0005:
+            add("Gitleaks 8.30", PALETTE["slate"], "square", gl_m)
 
     entries.sort(key=lambda e: (e["m"]["youden"], e["m"]["tpr"]), reverse=True)
     return entries
 
 
 def chart_per_language_ranking(tools: dict[str, dict[str, Any]]) -> None:
-    """Hero banner chart: #1 Winner & #2 Runner-Up SAST Engine per Language across all 18 languages."""
+    """Hero banner chart: #1 Winner & #2 Runner-Up SAST Engine per Language across all 19 languages."""
     sg_def = tools["semgrep_default"]
     all_langs = sorted(sg_def["independent_by_language"].keys())
+
+    def family(lbl: str) -> str:
+        if lbl.startswith("Batou"):
+            return "Batou"
+        if lbl.startswith("Semgrep"):
+            return "Semgrep"
+        return lbl
 
     rows_data = []
     for lang in all_langs:
         ents = per_language_entries(tools, lang)
         n_ind = sg_def["independent_by_language"][lang]["strict"]["cases"]
-        # Pick distinct-family runner-up when possible? No, show true #1 and true #2 from distinct engines
         top1 = ents[0] if ents else None
-        # For #2 runner-up, pick the highest-scoring DIFFERENT engine family (e.g. don't show Batou def right behind Batou regex when CodeQL/Bandit/etc. exists — wait: for true transparency, show the true #2 distinct engine family!)
-        def family(lbl: str) -> str:
-            if lbl.startswith("Batou"):
-                return "Batou"
-            if lbl.startswith("Semgrep"):
-                return "Semgrep"
-            return lbl
-
         top2 = None
         if top1:
             f1 = family(top1["label"])
@@ -184,24 +200,23 @@ def chart_per_language_ranking(tools: dict[str, dict[str, Any]]) -> None:
 
     w = 1140
     top = 116
-    row_h = 28
+    row_h = 27
     bottom = 52
     h = top + len(rows_data) * row_h + bottom
 
     left_bar = 196
     bar_w = 472
     col1_x = left_bar + bar_w + 28
-    right_col_x = col1_x + 184  # runner-up column start
+    right_col_x = col1_x + 184
 
     ind_total = sg_def["independent_cases"]
     parts = svg_header(
         w,
         h,
-        "Per-Language SAST Engine Ranking — #1 Winner & Runner-Up (18 Languages · 14 Engines)",
-        f"Strictly independent Strict-CWE Youden's J (TPR - FPR) across {ind_total:,} cases · Bar = #1 engine, diamond = #2 distinct engine",
+        "Per-Language SAST Engine Ranking — #1 Winner & Runner-Up (19 Languages · 21 Engines)",
+        f"Out-of-the-box defaults · Strictly independent Strict-CWE Youden's J across {ind_total:,} cases · Bar = #1, diamond = #2 distinct engine",
     )
 
-    # Top winner-engine legend
     ly = 79
     legend_items = [
         ("Batou (regex)", PALETTE["emerald"]),
@@ -217,12 +232,10 @@ def chart_per_language_ranking(tools: dict[str, dict[str, Any]]) -> None:
         parts.append(f'<text x="{lx + 16:.1f}" y="{ly}" font-family="{FONT}" font-size="11" font-weight="600" fill="{PALETTE["text"]}">{escape(lbl)}</text>')
         lx += 16 + len(lbl) * 6.7 + 18
 
-    # Column headers
     parts.append(f'<text x="28" y="{top - 12}" font-family="{FONT}" font-size="10" font-weight="700" fill="{PALETTE["subtle"]}">Rank &amp; Language</text>')
     parts.append(f'<text x="{col1_x}" y="{top - 12}" font-family="{FONT}" font-size="10" font-weight="700" fill="{PALETTE["subtle"]}">#1 Engine (Youden J)</text>')
     parts.append(f'<text x="{right_col_x}" y="{top - 12}" font-family="{FONT}" font-size="10" font-weight="700" fill="{PALETTE["subtle"]}">#2 Runner-Up (Distinct Engine)</text>')
 
-    # Plot background & 0..100% grid
     parts.append(f'<rect x="{left_bar}" y="{top - 4}" width="{bar_w}" height="{len(rows_data) * row_h + 4}" rx="6" fill="{PALETTE["panel"]}"/>')
     for pct in (0, 20, 40, 60, 80, 100):
         gx = left_bar + (pct / 100.0) * bar_w
@@ -249,47 +262,42 @@ def chart_per_language_ranking(tools: dict[str, dict[str, Any]]) -> None:
         if idx % 2 == 1:
             parts.append(f'<rect x="24" y="{y}" width="{w - 48}" height="{row_h}" rx="4" fill="#f8fafc" opacity="0.75"/>')
 
-        # Rank + Language + n
-        parts.append(f'<text x="46" y="{y + 18}" text-anchor="end" font-family="{MONO}" font-size="10" font-weight="700" fill="{PALETTE["subtle"]}">#{idx + 1}</text>')
-        parts.append(f'<text x="58" y="{y + 18}" font-family="{MONO}" font-size="11.5" font-weight="700" fill="{PALETTE["text"]}">{escape(lang)}</text>')
-        parts.append(f'<text x="{left_bar - 10}" y="{y + 18}" text-anchor="end" font-family="{MONO}" font-size="9.5" fill="{PALETTE["subtle"]}">n={n_ind:,}</text>')
+        parts.append(f'<text x="46" y="{y + 17.5}" text-anchor="end" font-family="{MONO}" font-size="10" font-weight="700" fill="{PALETTE["subtle"]}">#{idx + 1}</text>')
+        parts.append(f'<text x="58" y="{y + 17.5}" font-family="{MONO}" font-size="11.3" font-weight="700" fill="{PALETTE["text"]}">{escape(lang)}</text>')
+        parts.append(f'<text x="{left_bar - 10}" y="{y + 17.5}" text-anchor="end" font-family="{MONO}" font-size="9.4" fill="{PALETTE["subtle"]}">n={n_ind:,}</text>')
 
-        # Winner bar
         w_lbl = top1["label"] if top1 else "None"
         w_col = winner_color(w_lbl, best_j)
         if best_j > 0.0005:
             bw = max(best_j * bar_w, 4.0)
-            parts.append(f'<rect x="{left_bar}" y="{y + 6}" width="{bw:.1f}" height="16" rx="3" fill="{w_col}" opacity="0.90"/>')
-            # Runner-up diamond marker on the same 0-100% scale
+            parts.append(f'<rect x="{left_bar}" y="{y + 5.5}" width="{bw:.1f}" height="15.5" rx="3" fill="{w_col}" opacity="0.90"/>')
             if top2 is not None and top2["m"]["youden"] > 0.0005:
                 r2x = left_bar + top2["m"]["youden"] * bar_w
-                ryc = y + 14.0
+                ryc = y + 13.3
                 parts.append(
-                    f'<polygon points="{r2x:.1f},{ryc - 4.5:.1f} {r2x + 4.5:.1f},{ryc:.1f} {r2x:.1f},{ryc + 4.5:.1f} {r2x - 4.5:.1f},{ryc:.1f}" '
+                    f'<polygon points="{r2x:.1f},{ryc - 4.4:.1f} {r2x + 4.4:.1f},{ryc:.1f} {r2x:.1f},{ryc + 4.4:.1f} {r2x - 4.4:.1f},{ryc:.1f}" '
                     f'fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>'
                 )
-            # #1 label pill right of plot
-            parts.append(f'<text x="{col1_x}" y="{y + 18}" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{w_col}">{best_j*100:+5.1f}%</text>')
-            parts.append(f'<text x="{col1_x + 54}" y="{y + 18}" font-family="{FONT}" font-size="10.5" font-weight="600" fill="{PALETTE["text"]}">{escape(w_lbl)}</text>')
+            parts.append(f'<text x="{col1_x}" y="{y + 17.5}" font-family="{MONO}" font-size="10.4" font-weight="700" fill="{w_col}">{best_j*100:+5.1f}%</text>')
+            parts.append(f'<text x="{col1_x + 54}" y="{y + 17.5}" font-family="{FONT}" font-size="10.4" font-weight="600" fill="{PALETTE["text"]}">{escape(w_lbl)}</text>')
         else:
-            parts.append(f'<rect x="{left_bar}" y="{y + 6}" width="4" height="16" rx="2" fill="{PALETTE["rose"]}" opacity="0.85"/>')
-            parts.append(f'<rect x="{col1_x}" y="{y + 5}" width="118" height="18" rx="4" fill="#fee2e2"/>')
-            parts.append(f'<text x="{col1_x + 59}" y="{y + 17.5}" text-anchor="middle" font-family="{MONO}" font-size="9.6" font-weight="700" fill="#991b1b">No engine &gt; 0%</text>')
+            parts.append(f'<rect x="{left_bar}" y="{y + 5.5}" width="4" height="15.5" rx="2" fill="{PALETTE["rose"]}" opacity="0.85"/>')
+            parts.append(f'<rect x="{col1_x}" y="{y + 4.5}" width="118" height="17.5" rx="4" fill="#fee2e2"/>')
+            parts.append(f'<text x="{col1_x + 59}" y="{y + 16.8}" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="700" fill="#991b1b">No engine &gt; 0%</text>')
 
-        # #2 Runner-up column
         if top2 is not None:
             r2j = top2["m"]["youden"] * 100.0
-            parts.append(f'<text x="{right_col_x}" y="{y + 18}" font-family="{FONT}" font-size="10.3" font-weight="600" fill="{PALETTE["muted"]}">{escape(top2["label"])}</text>')
-            parts.append(f'<text x="{w - 30}" y="{y + 18}" text-anchor="end" font-family="{MONO}" font-size="10.2" font-weight="700" fill="{PALETTE["muted"]}">{r2j:+5.1f}%</text>')
+            parts.append(f'<text x="{right_col_x}" y="{y + 17.5}" font-family="{FONT}" font-size="10.2" font-weight="600" fill="{PALETTE["muted"]}">{escape(top2["label"])}</text>')
+            parts.append(f'<text x="{w - 30}" y="{y + 17.5}" text-anchor="end" font-family="{MONO}" font-size="10.1" font-weight="700" fill="{PALETTE["muted"]}">{r2j:+5.1f}%</text>')
         else:
-            parts.append(f'<text x="{right_col_x}" y="{y + 18}" font-family="{MONO}" font-size="10" fill="#94a3b8">—</text>')
+            parts.append(f'<text x="{right_col_x}" y="{y + 17.5}" font-family="{MONO}" font-size="10" fill="#94a3b8">—</text>')
 
-    footnote = "14 engines evaluated on strictly independent cases (excl. Batou tracks) · Remaining 36%–100% bar headroom shows unsolved SAST gap per language"
+    footnote = "21 stock open-source engines (default configs, excl. Batou tracks) · Remaining 36%–100% bar headroom shows unsolved SAST gap"
     (CHARTS_DIR / "per_language_ranking.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
 def chart_per_language_quadrants(tools: dict[str, dict[str, Any]]) -> None:
-    """3x6 Small-Multiples Per-Language TPR vs. FPR Accuracy Quadrants across all 18 Ironoak languages."""
+    """3x7 Small-Multiples Per-Language TPR vs. FPR Accuracy Quadrants across all 19 Ironoak languages."""
     sg_def = tools["semgrep_default"]
     all_langs = sorted(sg_def["independent_by_language"].keys())
 
@@ -314,8 +322,8 @@ def chart_per_language_quadrants(tools: dict[str, dict[str, Any]]) -> None:
     parts = svg_header(
         w,
         h,
-        "Per-Language Multi-Tool SAST Accuracy Quadrants (TPR vs. FPR · All 18 Languages)",
-        f"Apples-to-apples strictly independent comparison ({ind_total:,} cases, excl. Batou tracks) across 14 open-source SAST engines",
+        "Per-Language Multi-Tool SAST Accuracy Quadrants (TPR vs. FPR · All 19 Languages)",
+        f"Out-of-the-box defaults · Strictly independent comparison ({ind_total:,} cases, excl. Batou tracks) across 21 open-source SAST engines",
     )
 
     ly = 79
@@ -327,13 +335,13 @@ def chart_per_language_quadrants(tools: dict[str, dict[str, Any]]) -> None:
         ("Semgrep (def)", PALETTE["amber"], "circle"),
         ("Semgrep (sec)", PALETTE["orange"], "triangle"),
         ("Bearer 2.1", PALETTE["indigo"], "square"),
-        ("Specialist A/B/C", PALETTE["sky"], "square"),
+        ("Specialists", PALETTE["sky"], "square"),
     ]
     lx = 28.0
     for lbl, col, shape in legend_items:
         draw_marker(parts, shape, lx + 5, ly - 3.5, col, r=4.2)
         parts.append(f'<text x="{lx + 14:.1f}" y="{ly}" font-family="{FONT}" font-size="10.6" font-weight="600" fill="{PALETTE["text"]}">{escape(lbl)}</text>')
-        lx += 14 + len(lbl) * 6.4 + 15
+        lx += 14 + len(lbl) * 6.4 + 16
 
     for idx, (lang, n_ind, best_j, ents) in enumerate(lang_rows):
         r = idx // cols
@@ -358,7 +366,6 @@ def chart_per_language_quadrants(tools: dict[str, dict[str, Any]]) -> None:
         parts.append(f'<text x="{cx + card_w - bw / 2 - 10:.1f}" y="{cy + 20.5}" text-anchor="middle" font-family="{MONO}" font-size="9.5" font-weight="700" fill="{badge_fg}">{badge_txt}</text>')
         parts.append(f'<line x1="{cx + 10}" y1="{cy + 31}" x2="{cx + card_w - 10}" y2="{cy + 31}" stroke="{PALETTE["border"]}"/>')
 
-        # Mini ROC Quadrant (left half)
         px = cx + 32
         py = cy + 44
         pw = 144
@@ -394,7 +401,6 @@ def chart_per_language_quadrants(tools: dict[str, dict[str, Any]]) -> None:
                 origin_seen += 1
             draw_marker(parts, e["shape"], mx, my, e["col"], r=4.2)
 
-        # Right-hand ranked mini-leaderboard (supports up to 9 rows cleanly)
         lx_r = cx + 188
         parts.append(f'<text x="{lx_r}" y="{cy + 46}" font-family="{FONT}" font-size="8.8" font-weight="700" fill="{PALETTE["subtle"]}">Engine</text>')
         parts.append(f'<text x="{cx + card_w - 11}" y="{cy + 46}" text-anchor="end" font-family="{FONT}" font-size="8.8" font-weight="700" fill="{PALETTE["subtle"]}">Youden J</text>')
@@ -410,21 +416,49 @@ def chart_per_language_quadrants(tools: dict[str, dict[str, Any]]) -> None:
             jcol = "#991b1b" if jv < 0 else (PALETTE["subtle"] if jv == 0 else e["col"])
             parts.append(f'<text x="{cx + card_w - 11}" y="{ry}" text-anchor="end" font-family="{MONO}" font-size="9.4" font-weight="700" fill="{jcol}">{jv:+5.1f}%</text>')
 
-    footnote = "Youden J = TPR - FPR (Strict CWE) · Strictly independent per-language scoring (excl. Batou tracks) · 14 engines incl. OpenGrep, Clang SA, Psalm, Checkov, Trivy"
+    # Fill the remaining 2-column slot on row 7 with a clean Key Empirical Takeaways summary box
+    if len(lang_rows) % cols == 1:
+        sx = margin_x + 1 * (card_w + gap_x)
+        sy = top_y + (rows - 1) * (card_h + gap_y)
+        sw = card_w * 2 + gap_x
+        parts.append(f'<rect x="{sx}" y="{sy}" width="{sw}" height="{card_h}" rx="8" fill="{PALETTE["panel"]}" stroke="{PALETTE["border"]}"/>')
+        parts.append(f'<text x="{sx + 18}" y="{sy + 26}" font-family="{FONT}" font-size="13" font-weight="700" fill="{PALETTE["text"]}">Key Empirical Findings Across 21 Open-Source Engines (32,736 Independent Cases)</text>')
+        parts.append(f'<line x1="{sx + 18}" y1="{sy + 36}" x2="{sx + sw - 18}" y2="{sy + 36}" stroke="{PALETTE["border"]}"/>')
+        bullets = [
+            ("Fragmented landscape:", "No single engine leads across all 19 languages — Batou leads 8 app languages, Cppcheck leads C/C++, Checkov leads HCL/JSON/YAML, ShellCheck leads Bash, OpenGrep leads HTML/ASM."),
+            ("Speed vs. precision:", "Ruff (--select S) hits +25.7% on Python in 0.82s (4,185 f/s), beating Bandit (+24.5%), Bearer (+21.1%), OpenGrep (+16.3%), Semgrep (+13.6%), and CodeQL (+9.0%)."),
+            ("Modern framework drop:", "All stock engines drop sharply on BenchProctor's 21 modern frameworks (FastAPI, Axum, Actix, NestJS, Laravel, Symfony) due to loop/collection taint & missing framework stubs."),
+            ("C/C++ compiler edge:", "Cppcheck (+14.0%/+12.2% at 1.0% FPR) & Clang SA (+17.3% on CASTLE-C250) outperform pattern matchers and build-mode=none CodeQL (+3.1%/+3.2%)."),
+            ("5 unsolved languages:", "Even with 21 engines combined, html (+1.0%), asm (+0.2%), php_only (0%), toml (0%), and sql (0%) remain effectively uncovered by open-source SAST."),
+        ]
+        for b_i, (head, body) in enumerate(bullets):
+            by = sy + 60 + b_i * 31
+            parts.append(f'<circle cx="{sx + 24}" cy="{by - 3.5}" r="3.2" fill="{PALETTE["teal"]}"/>')
+            parts.append(f'<text x="{sx + 34}" y="{by}" font-family="{FONT}" font-size="10.2" font-weight="700" fill="{PALETTE["text"]}">{escape(head)}</text>')
+            if len(body) > 88:
+                split_at = body.rfind(" ", 0, 90)
+                line1, line2 = body[:split_at], body[split_at + 1:]
+                parts.append(f'<text x="{sx + 180}" y="{by - 3}" font-family="{FONT}" font-size="9.7" fill="{PALETTE["muted"]}">{escape(line1)}</text>')
+                parts.append(f'<text x="{sx + 180}" y="{by + 10}" font-family="{FONT}" font-size="9.7" fill="{PALETTE["muted"]}">{escape(line2)}</text>')
+            else:
+                parts.append(f'<text x="{sx + 180}" y="{by}" font-family="{FONT}" font-size="9.7" fill="{PALETTE["muted"]}">{escape(body)}</text>')
+
+    footnote = "Youden J = TPR - FPR (Strict CWE) · Out-of-the-box stock configs, strictly independent per-language scoring (excl. Batou tracks)"
     (CHARTS_DIR / "per_language_quadrants.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
 def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
-    """Multi-tool Youden J comparison across 8 Strictly Independent upstream tracks."""
+    """Multi-tool Youden J comparison across 9 Strictly Independent upstream tracks."""
     tracks = [
-        ("owasp_java", "OWASP Java\n2,740 servlets"),
-        ("owasp_python", "OWASP Python\n1,230 cases"),
+        ("owasp_java", "OWASP Java\n2,740"),
+        ("owasp_python", "OWASP Py\n1,230"),
         ("benchproctor", "BenchProctor\n14,012 (21 FWs)"),
-        ("juliet_csharp", "Juliet C#\n1,326 (17 CWEs)"),
-        ("kics_hcl", "KICS Terraform\n2,254 HCL IaC"),
-        ("kics_json", "KICS JSON\n1,858 CFN/API"),
-        ("castle_c250", "CASTLE-C250\n250 C (25 CWEs)"),
-        ("ironoak_challenge", "Ironoak Hard\n42 multi-file"),
+        ("juliet_csharp", "Juliet C#\n1,326"),
+        ("kics_hcl", "KICS HCL\n2,254"),
+        ("kics_json", "KICS JSON\n1,858"),
+        ("kics_yaml", "KICS YAML\n2,864"),
+        ("castle_c250", "CASTLE-C\n250 C"),
+        ("ironoak_challenge", "Ironoak\n42 hard"),
     ]
     series = [
         ("OpenGrep 2.1", "opengrep", PALETTE["cyan"]),
@@ -460,14 +494,15 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
     specialist_track_map = {
         "owasp_java": tools["bearer"]["by_track"]["owasp_java"]["strict"]["youden"] * 100.0,
         "owasp_python": tools["bearer"]["by_track"]["owasp_python"]["strict"]["youden"] * 100.0,
-        "benchproctor": tools["bandit_python"]["by_track"]["benchproctor"]["strict"]["youden"] * 100.0,
+        "benchproctor": tools["ruff_python"]["by_track"]["benchproctor"]["strict"]["youden"] * 100.0,
         "kics_hcl": tools["checkov_iac"]["by_track"]["kics_hcl"]["strict"]["youden"] * 100.0,
         "kics_json": tools["checkov_iac"]["by_track"]["kics_json"]["strict"]["youden"] * 100.0,
+        "kics_yaml": tools["checkov_iac"]["by_track"]["kics_yaml"]["strict"]["youden"] * 100.0,
         "castle_c250": tools["clang_sa_c_cpp"]["by_track"]["castle_c250"]["strict"]["youden"] * 100.0,
         "ironoak_challenge": tools["psalm_php"]["by_track"]["ironoak_challenge"]["strict"]["youden"] * 100.0,
     }
 
-    w = 1220
+    w = 1240
     h = 484
     left = 60
     right = 24
@@ -479,8 +514,8 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
     parts = svg_header(
         w,
         h,
-        "Generalization Collapse Across 8 Strictly Independent Upstream Tracks (Youden's J)",
-        "Tools tuned on OWASP drop sharply on BenchProctor (14K), KICS IaC/JSON (4.1K), NIST Juliet C# (1.3K), and CASTLE-C250 (250)",
+        "Generalization Collapse Across 9 Strictly Independent Upstream Tracks (Youden's J)",
+        "Stock open-source engines tuned on OWASP drop sharply on BenchProctor (14K), KICS HCL/JSON/YAML (7K), Juliet C# (1.3K), and CASTLE-C250",
     )
 
     ly = 78
@@ -504,15 +539,15 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
     for t_idx, (tkey, tlabel) in enumerate(tracks):
         gx = left + t_idx * slot + slot * 0.10
         for s_idx, (_, skey, col) in enumerate(series):
-            bx = gx + s_idx * (bw + 1.4)
+            bx = gx + s_idx * (bw + 1.3)
             if skey == "_codeql_merged":
                 if tkey not in codeql_track_map:
-                    parts.append(f'<text x="{bx + bw / 2:.1f}" y="{top + plot_h - 8}" text-anchor="middle" font-family="{MONO}" font-size="7.4" fill="#94a3b8">n/a</text>')
+                    parts.append(f'<text x="{bx + bw / 2:.1f}" y="{top + plot_h - 8}" text-anchor="middle" font-family="{MONO}" font-size="7.1" fill="#94a3b8">n/a</text>')
                     continue
                 j_val = max(0.0, codeql_track_map[tkey])
             elif skey == "_specialist":
                 if tkey not in specialist_track_map:
-                    parts.append(f'<text x="{bx + bw / 2:.1f}" y="{top + plot_h - 8}" text-anchor="middle" font-family="{MONO}" font-size="7.4" fill="#94a3b8">n/a</text>')
+                    parts.append(f'<text x="{bx + bw / 2:.1f}" y="{top + plot_h - 8}" text-anchor="middle" font-family="{MONO}" font-size="7.1" fill="#94a3b8">n/a</text>')
                     continue
                 j_val = max(0.0, specialist_track_map[tkey])
             else:
@@ -521,19 +556,19 @@ def chart_track_comparison(tools: dict[str, dict[str, Any]]) -> None:
             bh = (j_val / 100.0) * plot_h
             by = top + plot_h - bh
             parts.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{max(bh, 2.0):.1f}" rx="2" fill="{col}"/>')
-            parts.append(f'<text x="{bx + bw / 2:.1f}" y="{by - 4.5:.1f}" text-anchor="middle" font-family="{MONO}" font-size="7.4" font-weight="700" fill="{col}">{j_val:.0f}%</text>')
+            parts.append(f'<text x="{bx + bw / 2:.1f}" y="{by - 4.5:.1f}" text-anchor="middle" font-family="{MONO}" font-size="7.1" font-weight="700" fill="{col}">{j_val:.0f}%</text>')
 
         cx = left + (t_idx + 0.5) * slot
         l1, l2 = tlabel.split("\n")
-        parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 20}" text-anchor="middle" font-family="{FONT}" font-size="11.2" font-weight="700" fill="{PALETTE["text"]}">{escape(l1)}</text>')
-        parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 36}" text-anchor="middle" font-family="{FONT}" font-size="9.8" fill="{PALETTE["subtle"]}">{escape(l2)}</text>')
+        parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 20}" text-anchor="middle" font-family="{FONT}" font-size="10.8" font-weight="700" fill="{PALETTE["text"]}">{escape(l1)}</text>')
+        parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 36}" text-anchor="middle" font-family="{FONT}" font-size="9.5" fill="{PALETTE["subtle"]}">{escape(l2)}</text>')
 
-    footnote = "*Best Specialist: Bearer (OWASP Java/Py), Bandit (BenchProctor Py), Checkov (KICS HCL & JSON), Clang SA (CASTLE-C250), Psalm (Challenge PHP)"
+    footnote = "*Best Specialist: Bearer (OWASP Java/Py), Ruff (BenchProctor Py), Checkov (KICS HCL/JSON/YAML), Clang SA (CASTLE-C250), Psalm (Challenge PHP)"
     (CHARTS_DIR / "semgrep_challenge_gaps.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
 def chart_language_heatmap(tools: dict[str, dict[str, Any]]) -> None:
-    """18-Language x 14-Engine Strictly Independent Coverage & Blind-Spot Heatmap."""
+    """19-Language x 21-Engine Strictly Independent Coverage & Blind-Spot Heatmap."""
     sg_def = tools["semgrep_default"]
     langs = sorted(sg_def["independent_by_language"].keys())
 
@@ -546,8 +581,8 @@ def chart_language_heatmap(tools: dict[str, dict[str, Any]]) -> None:
         ("Bearer 2.1\n(6 langs)", "_bearer"),
         ("Cppcheck\n(C / C++)", "_cppcheck"),
         ("Clang SA 21\n(C / C++)", "_clangsa"),
-        ("Checkov 3.4\n(HCL / JSON)", "_checkov"),
-        ("Specialist*\n(Py/Go/PHP/Sh)", "_special"),
+        ("Checkov 3.4\n(HCL/JSON/YML)", "_checkov"),
+        ("Specialist*\n(Py/Go/JS/Sh)", "_special"),
     ]
 
     w = 1220
@@ -562,15 +597,15 @@ def chart_language_heatmap(tools: dict[str, dict[str, Any]]) -> None:
     parts = svg_header(
         w,
         h,
-        f"18-Language x 14-Engine Strictly Independent Blind-Spot Matrix ({sg_def['independent_cases']:,} Cases)",
-        "Strict CWE Youden J (%) on strictly independent cases (excl. Batou tracks) · Gray = unsupported · Red = <=0% · Teal = stronger",
+        f"19-Language x 21-Engine Strictly Independent Blind-Spot Matrix ({sg_def['independent_cases']:,} Cases)",
+        "Out-of-the-box defaults · Strict CWE Youden J (%) on strictly independent cases · Gray = unsupported · Red = <=0% · Teal = stronger",
     )
 
     for ci, (cname, _) in enumerate(cols):
         cx = left + (ci + 0.5) * col_w
         l1, l2 = cname.split("\n")
         parts.append(f'<text x="{cx:.1f}" y="{top - 22}" text-anchor="middle" font-family="{FONT}" font-size="10.2" font-weight="700" fill="{PALETTE["text"]}">{escape(l1)}</text>')
-        parts.append(f'<text x="{cx:.1f}" y="{top - 9}" text-anchor="middle" font-family="{FONT}" font-size="9.0" fill="{PALETTE["subtle"]}">{escape(l2)}</text>')
+        parts.append(f'<text x="{cx:.1f}" y="{top - 9}" text-anchor="middle" font-family="{FONT}" font-size="8.9" fill="{PALETTE["subtle"]}">{escape(l2)}</text>')
 
     def cell_color(val: float | None) -> tuple[str, str]:
         if val is None:
@@ -608,17 +643,21 @@ def chart_language_heatmap(tools: dict[str, dict[str, Any]]) -> None:
                 if lang in ("c", "cpp"):
                     val = indep_lang_metric(tools["clang_sa_c_cpp"], lang)["youden"] * 100.0
             elif key == "_checkov":
-                if lang in ("hcl", "json"):
+                if lang in ("hcl", "json", "yaml"):
                     val = indep_lang_metric(tools["checkov_iac"], lang)["youden"] * 100.0
             elif key == "_special":
                 if lang == "python":
-                    val = indep_lang_metric(tools["bandit_python"], lang)["youden"] * 100.0
+                    val = indep_lang_metric(tools["ruff_python"], lang)["youden"] * 100.0
                 elif lang == "go":
                     val = indep_lang_metric(tools["gosec_go"], lang)["youden"] * 100.0
+                elif lang in ("javascript", "typescript"):
+                    val = indep_lang_metric(tools["eslint_security"], lang)["youden"] * 100.0
                 elif lang in ("php", "php_only"):
                     val = indep_lang_metric(tools["psalm_php"], lang)["youden"] * 100.0
                 elif lang == "bash":
                     val = indep_lang_metric(tools["shellcheck_bash"], lang)["youden"] * 100.0
+                elif lang == "java":
+                    val = indep_lang_metric(tools["pmd_java"], lang)["youden"] * 100.0
             else:
                 val = indep_lang_metric(tools[key], lang)["youden"] * 100.0
 
@@ -627,12 +666,12 @@ def chart_language_heatmap(tools: dict[str, dict[str, Any]]) -> None:
             txt = "n/a" if val is None else f"{val:+5.1f}%"
             parts.append(f'<text x="{x + (col_w - 5) / 2:.1f}" y="{y + 16.5}" text-anchor="middle" font-family="{MONO}" font-size="9.6" font-weight="700" fill="{fg}">{txt}</text>')
 
-    footnote = "*Specialist: Bandit (Py), Gosec (Go), Psalm (PHP/php_only), ShellCheck (Bash) · Trivy & Flawfinder shown in per_language_quadrants.svg"
+    footnote = "*Specialist: Ruff (Py), Gosec (Go), ESLint (JS/TS), Psalm (PHP), ShellCheck (Bash), PMD (Java) · Bandit/Trivy/KubeLinter/Kubescape/cfn-lint/Gitleaks in quadrants"
     (CHARTS_DIR / "language_blindspot_matrix.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
 def chart_corpus_overview(sg_def: dict[str, Any]) -> None:
-    """Stacked bar overview of all 18 Ironoak benchmark languages (30,962 cases)."""
+    """Stacked bar overview of all 19 Ironoak benchmark languages (33,826 cases)."""
     langs = sorted(
         sg_def["by_language"].items(),
         key=lambda kv: kv[1]["strict"]["cases"],
@@ -657,8 +696,8 @@ def chart_corpus_overview(sg_def: dict[str, Any]) -> None:
     parts = svg_header(
         w,
         h,
-        f"ironoak-sast-bench Ground-Truth Corpus Coverage ({tot_all:,} Cases · All 18 Ironoak Languages)",
-        f"{ind_all:,} strictly independent, zero-clone cases (BenchProctor 14K + KICS 4.1K + OWASP 4K + Juliet 2.7K + RustSec/DOMPurify/ASM/SQL) + 1,090 Batou",
+        f"ironoak-sast-bench Ground-Truth Corpus Coverage ({tot_all:,} Cases · All 19 Ironoak Languages)",
+        f"{ind_all:,} strictly independent, zero-clone cases (BenchProctor 14K + KICS HCL/JSON/YAML 7K + OWASP 4K + Juliet 2.7K + RustSec/DOMPurify/ASM/SQL) + 1,090 Batou",
     )
 
     ly = 78
@@ -690,7 +729,7 @@ def chart_corpus_overview(sg_def: dict[str, Any]) -> None:
         parts.append(f'<rect x="{left + max(vw, 2.0):.1f}" y="{y + 5}" width="{max(sw, 2.0):.1f}" height="15" rx="2.5" fill="{PALETTE["teal"]}" opacity="0.85"/>')
         parts.append(f'<text x="{left + max(vw, 2.0) + max(sw, 2.0) + 8:.1f}" y="{y + 17}" font-family="{MONO}" font-size="10.2" font-weight="600" fill="{PALETTE["muted"]}">{tot:,} ({vuln:,}V / {safe:,}S)</text>')
 
-    footnote = "Zero rename-clone padding: all 18/18 Ironoak languages carry 458 to 4,200 real upstream security cases"
+    footnote = "Zero rename-clone padding: all 19/19 Ironoak languages carry 458 to 4,200 real upstream security cases"
     (CHARTS_DIR / "corpus_overview.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
@@ -709,15 +748,22 @@ def main() -> None:
         "codeql_csharp",
         "codeql_cpp",
         "codeql_rust",
+        "ruff_python",
         "bandit_python",
         "gosec_go",
         "cppcheck_c_cpp",
         "clang_sa_c_cpp",
         "flawfinder_c_cpp",
+        "pmd_java",
+        "eslint_security",
         "psalm_php",
         "checkov_iac",
         "trivy_iac",
+        "kubelinter_yaml",
+        "kubescape_yaml",
+        "cfn_lint",
         "shellcheck_bash",
+        "gitleaks",
     ]
     tools = {k: json.loads((ROOT / "results" / f"{k}.json").read_text()) for k in keys if (ROOT / "results" / f"{k}.json").exists()}
     chart_per_language_ranking(tools)
@@ -726,7 +772,7 @@ def main() -> None:
     chart_language_heatmap(tools)
     chart_corpus_overview(tools["semgrep_default"])
     tot = tools["semgrep_default"]["total_cases"]
-    print(f"Generated 5 multi-tool 14-engine {tot:,}-case 18-language SVG charts in", CHARTS_DIR)
+    print(f"Generated 5 multi-tool 21-engine {tot:,}-case 19-language SVG charts in", CHARTS_DIR)
 
 
 if __name__ == "__main__":

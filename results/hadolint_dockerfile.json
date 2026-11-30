@@ -1,0 +1,387 @@
+{
+  "schema_version": 2,
+  "tool": "Hadolint 2.15 (Dockerfile)",
+  "total_cases": 290,
+  "independent_cases": 290,
+  "overall": {
+    "strict": {
+      "cases": 290,
+      "tp": 69,
+      "fp": 55,
+      "tn": 90,
+      "fn": 76,
+      "tpr": 0.4759,
+      "fpr": 0.3793,
+      "precision": 0.5565,
+      "f1": 0.513,
+      "youden": 0.0966,
+      "any_alert_fpr": 0.9034,
+      "effective_j": -0.4275
+    },
+    "relaxed": {
+      "cases": 290,
+      "tp": 136,
+      "fp": 131,
+      "tn": 14,
+      "fn": 9,
+      "tpr": 0.9379,
+      "fpr": 0.9034,
+      "precision": 0.5094,
+      "f1": 0.6602,
+      "youden": 0.0345
+    }
+  },
+  "independent_overall": {
+    "strict": {
+      "cases": 290,
+      "tp": 69,
+      "fp": 55,
+      "tn": 90,
+      "fn": 76,
+      "tpr": 0.4759,
+      "fpr": 0.3793,
+      "precision": 0.5565,
+      "f1": 0.513,
+      "youden": 0.0966,
+      "any_alert_fpr": 0.9034,
+      "effective_j": -0.4275
+    },
+    "relaxed": {
+      "cases": 290,
+      "tp": 136,
+      "fp": 131,
+      "tn": 14,
+      "fn": 9,
+      "tpr": 0.9379,
+      "fpr": 0.9034,
+      "precision": 0.5094,
+      "f1": 0.6602,
+      "youden": 0.0345
+    }
+  },
+  "by_track": {
+    "ironoak_dockerfile": {
+      "strict": {
+        "cases": 24,
+        "tp": 3,
+        "fp": 1,
+        "tn": 11,
+        "fn": 9,
+        "tpr": 0.25,
+        "fpr": 0.0833,
+        "precision": 0.75,
+        "f1": 0.375,
+        "youden": 0.1667,
+        "any_alert_fpr": 0.5,
+        "effective_j": -0.25
+      },
+      "relaxed": {
+        "cases": 24,
+        "tp": 7,
+        "fp": 6,
+        "tn": 6,
+        "fn": 5,
+        "tpr": 0.5833,
+        "fpr": 0.5,
+        "precision": 0.5385,
+        "f1": 0.56,
+        "youden": 0.0833
+      }
+    },
+    "kics_dockerfile": {
+      "strict": {
+        "cases": 266,
+        "tp": 66,
+        "fp": 54,
+        "tn": 79,
+        "fn": 67,
+        "tpr": 0.4962,
+        "fpr": 0.406,
+        "precision": 0.55,
+        "f1": 0.5217,
+        "youden": 0.0902,
+        "any_alert_fpr": 0.9398,
+        "effective_j": -0.4436
+      },
+      "relaxed": {
+        "cases": 266,
+        "tp": 129,
+        "fp": 125,
+        "tn": 8,
+        "fn": 4,
+        "tpr": 0.9699,
+        "fpr": 0.9398,
+        "precision": 0.5079,
+        "f1": 0.6667,
+        "youden": 0.0301
+      }
+    }
+  },
+  "by_language": {
+    "dockerfile": {
+      "strict": {
+        "cases": 290,
+        "tp": 69,
+        "fp": 55,
+        "tn": 90,
+        "fn": 76,
+        "tpr": 0.4759,
+        "fpr": 0.3793,
+        "precision": 0.5565,
+        "f1": 0.513,
+        "youden": 0.0966,
+        "any_alert_fpr": 0.9034,
+        "effective_j": -0.4275
+      },
+      "relaxed": {
+        "cases": 290,
+        "tp": 136,
+        "fp": 131,
+        "tn": 14,
+        "fn": 9,
+        "tpr": 0.9379,
+        "fpr": 0.9034,
+        "precision": 0.5094,
+        "f1": 0.6602,
+        "youden": 0.0345
+      }
+    }
+  },
+  "independent_by_language": {
+    "dockerfile": {
+      "strict": {
+        "cases": 290,
+        "tp": 69,
+        "fp": 55,
+        "tn": 90,
+        "fn": 76,
+        "tpr": 0.4759,
+        "fpr": 0.3793,
+        "precision": 0.5565,
+        "f1": 0.513,
+        "youden": 0.0966,
+        "any_alert_fpr": 0.9034,
+        "effective_j": -0.4275
+      },
+      "relaxed": {
+        "cases": 290,
+        "tp": 136,
+        "fp": 131,
+        "tn": 14,
+        "fn": 9,
+        "tpr": 0.9379,
+        "fpr": 0.9034,
+        "precision": 0.5094,
+        "f1": 0.6602,
+        "youden": 0.0345
+      }
+    }
+  },
+  "by_cwe_family": {
+    "crypto": {
+      "strict": {
+        "cases": 6,
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 3,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.6667,
+        "effective_j": -0.6667
+      },
+      "relaxed": {
+        "cases": 6,
+        "tp": 2,
+        "fp": 2,
+        "tn": 1,
+        "fn": 1,
+        "tpr": 0.6667,
+        "fpr": 0.6667,
+        "precision": 0.5,
+        "f1": 0.5714,
+        "youden": 0.0
+      }
+    },
+    "misconfig": {
+      "strict": {
+        "cases": 162,
+        "tp": 29,
+        "fp": 32,
+        "tn": 49,
+        "fn": 52,
+        "tpr": 0.358,
+        "fpr": 0.3951,
+        "precision": 0.4754,
+        "f1": 0.4085,
+        "youden": -0.037,
+        "any_alert_fpr": 0.9383,
+        "effective_j": -0.5803
+      },
+      "relaxed": {
+        "cases": 162,
+        "tp": 76,
+        "fp": 76,
+        "tn": 5,
+        "fn": 5,
+        "tpr": 0.9383,
+        "fpr": 0.9383,
+        "precision": 0.5,
+        "f1": 0.6524,
+        "youden": 0.0
+      }
+    },
+    "reliability": {
+      "strict": {
+        "cases": 56,
+        "tp": 18,
+        "fp": 11,
+        "tn": 17,
+        "fn": 10,
+        "tpr": 0.6429,
+        "fpr": 0.3929,
+        "precision": 0.6207,
+        "f1": 0.6316,
+        "youden": 0.25,
+        "any_alert_fpr": 1.0,
+        "effective_j": -0.3571
+      },
+      "relaxed": {
+        "cases": 56,
+        "tp": 28,
+        "fp": 28,
+        "tn": 0,
+        "fn": 0,
+        "tpr": 1.0,
+        "fpr": 1.0,
+        "precision": 0.5,
+        "f1": 0.6667,
+        "youden": 0.0
+      }
+    },
+    "secrets": {
+      "strict": {
+        "cases": 8,
+        "tp": 0,
+        "fp": 0,
+        "tn": 4,
+        "fn": 4,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.25,
+        "effective_j": -0.25
+      },
+      "relaxed": {
+        "cases": 8,
+        "tp": 2,
+        "fp": 1,
+        "tn": 3,
+        "fn": 2,
+        "tpr": 0.5,
+        "fpr": 0.25,
+        "precision": 0.6667,
+        "f1": 0.5714,
+        "youden": 0.25
+      }
+    },
+    "vuln_dep": {
+      "strict": {
+        "cases": 58,
+        "tp": 22,
+        "fp": 12,
+        "tn": 17,
+        "fn": 7,
+        "tpr": 0.7586,
+        "fpr": 0.4138,
+        "precision": 0.6471,
+        "f1": 0.6984,
+        "youden": 0.3448,
+        "any_alert_fpr": 0.8276,
+        "effective_j": -0.069
+      },
+      "relaxed": {
+        "cases": 58,
+        "tp": 28,
+        "fp": 24,
+        "tn": 5,
+        "fn": 1,
+        "tpr": 0.9655,
+        "fpr": 0.8276,
+        "precision": 0.5385,
+        "f1": 0.6914,
+        "youden": 0.1379
+      }
+    }
+  },
+  "by_tier": {
+    "ironoak_dockerfile": {
+      "strict": {
+        "cases": 24,
+        "tp": 3,
+        "fp": 1,
+        "tn": 11,
+        "fn": 9,
+        "tpr": 0.25,
+        "fpr": 0.0833,
+        "precision": 0.75,
+        "f1": 0.375,
+        "youden": 0.1667,
+        "any_alert_fpr": 0.5,
+        "effective_j": -0.25
+      },
+      "relaxed": {
+        "cases": 24,
+        "tp": 7,
+        "fp": 6,
+        "tn": 6,
+        "fn": 5,
+        "tpr": 0.5833,
+        "fpr": 0.5,
+        "precision": 0.5385,
+        "f1": 0.56,
+        "youden": 0.0833
+      }
+    },
+    "kics_dockerfile": {
+      "strict": {
+        "cases": 266,
+        "tp": 66,
+        "fp": 54,
+        "tn": 79,
+        "fn": 67,
+        "tpr": 0.4962,
+        "fpr": 0.406,
+        "precision": 0.55,
+        "f1": 0.5217,
+        "youden": 0.0902,
+        "any_alert_fpr": 0.9398,
+        "effective_j": -0.4436
+      },
+      "relaxed": {
+        "cases": 266,
+        "tp": 129,
+        "fp": 125,
+        "tn": 8,
+        "fn": 4,
+        "tpr": 0.9699,
+        "fpr": 0.9398,
+        "precision": 0.5079,
+        "f1": 0.6667,
+        "youden": 0.0301
+      }
+    }
+  },
+  "performance": {
+    "elapsed_sec": 0.56,
+    "files": 290,
+    "bytes": 68490,
+    "files_per_sec": 517.86,
+    "mb_per_sec": 0.122
+  }
+}

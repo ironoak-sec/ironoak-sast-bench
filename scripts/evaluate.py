@@ -38,6 +38,7 @@ INDEPENDENT_TRACKS: set[str] = {
     "kics_hcl",
     "kics_json",
     "kics_yaml",
+    "kics_dockerfile",
     "juliet_php_only",
     "rustsec_toml",
     "compiled_asm",
@@ -45,6 +46,9 @@ INDEPENDENT_TRACKS: set[str] = {
     "libinjection_sql",
     "ironoak_polyglot",
     "ironoak_challenge",
+    "ironoak_kotlin",
+    "ironoak_swift",
+    "ironoak_dockerfile",
 }
 
 # Canonical CWE equivalence families (matching OWASP Benchmark + MITRE CWE parent/child relations)
@@ -56,7 +60,7 @@ CWE_FAMILIES: dict[str, set[str]] = {
     "ssrf": {"918"},
     "deser": {"502"},
     "crypto": {
-        "295", "298", "299", "311", "312", "316", "319", "325", "326", "327",
+        "208", "295", "298", "299", "311", "312", "316", "319", "325", "326", "327",
         "328", "329", "330", "338", "345", "347", "350", "358", "385", "757",
         "759", "760", "916", "924",
     },
@@ -75,9 +79,9 @@ CWE_FAMILIES: dict[str, set[str]] = {
     "vuln_dep": {"829", "1104", "1329", "1357", "1395"},
     "misconfig": {
         "16", "20", "155", "250", "266", "269", "276", "280", "281", "282",
-        "284", "285", "286", "353", "440", "451", "477", "552", "573", "602",
+        "284", "285", "286", "353", "377", "440", "451", "477", "552", "573", "602",
         "610", "653", "664", "665", "668", "693", "694", "695", "697", "706",
-        "710", "732", "800", "807", "862", "863", "912", "913", "923", "942",
+        "710", "732", "800", "807", "862", "863", "912", "913", "923", "926", "927", "942",
         "1021", "1022", "1099", "1188", "1269",
     },
     "redos": {"1333", "400"},
@@ -391,6 +395,7 @@ def load_benchproctor() -> list[dict[str, Any]]:
         "javascript": ".js",
         "php": ".php",
         "python": ".py",
+        "ruby": ".rb",
         "rust": ".rs",
         "typescript": ".ts",
     }
@@ -486,16 +491,43 @@ def load_prepared_suite(suite_name: str) -> list[dict[str, Any]]:
     return out
 
 
+def load_in_repo_suite(suite_name: str) -> list[dict[str, Any]]:
+    manifest_p = ROOT / "corpora" / suite_name / "manifest.json"
+    if not manifest_p.exists():
+        return []
+    data = json.loads(manifest_p.read_text(encoding="utf-8"))
+    out = []
+    for c in data["cases"]:
+        cwe_num = normalize_cwe_num(c["cwe"])
+        out.append({
+            "id": c["id"],
+            "track": suite_name,
+            "tier": c.get("tier", suite_name),
+            "language": c["language"],
+            "expected_vulnerable": bool(c["expected_vulnerable"]),
+            "cwe": cwe_num,
+            "cwe_family": infer_family(c.get("cwe_family", ""), cwe_num),
+            "match_paths": [c["target_file"]] + [f for f in c.get("files", []) if f != c["target_file"]],
+            "primary_path": c["target_file"],
+            "description": c["description"],
+        })
+    return out
+
+
 def load_all_cases(tracks: set[str] | None = None) -> list[dict[str, Any]]:
     loaders = {
         "ironoak_challenge": load_ironoak_challenge,
         "ironoak_polyglot": load_ironoak_polyglot,
+        "ironoak_kotlin": lambda: load_in_repo_suite("ironoak_kotlin"),
+        "ironoak_swift": lambda: load_in_repo_suite("ironoak_swift"),
+        "ironoak_dockerfile": lambda: load_in_repo_suite("ironoak_dockerfile"),
         "castle_c250": load_castle_c250,
         "benchproctor": load_benchproctor,
         "juliet_csharp": load_juliet_csharp,
         "kics_hcl": lambda: load_prepared_suite("kics_hcl"),
         "kics_json": lambda: load_prepared_suite("kics_json"),
         "kics_yaml": lambda: load_prepared_suite("kics_yaml"),
+        "kics_dockerfile": lambda: load_prepared_suite("kics_dockerfile"),
         "juliet_php_only": lambda: load_prepared_suite("juliet_php_only"),
         "rustsec_toml": lambda: load_prepared_suite("rustsec_toml"),
         "compiled_asm": lambda: load_prepared_suite("compiled_asm"),
@@ -522,12 +554,12 @@ def normalize_sarif_path(uri: str) -> str:
         p = p[len(root_str):]
     if p.startswith("./"):
         p = p[2:]
-    idx = p.find("corpora/")
+    idx = p.rfind("corpora/")
     if idx >= 0:
         p = p[idx:]
     elif any(
         p.startswith(prefix)
-        for prefix in ("ironoak_challenge/", "ironoak_polyglot/", "castle_c250/", "batou/", "external/")
+        for prefix in ("ironoak_challenge/", "ironoak_polyglot/", "ironoak_kotlin/", "ironoak_swift/", "ironoak_dockerfile/", "castle_c250/", "batou/", "external/")
     ):
         p = "corpora/" + p
     return p
@@ -546,6 +578,90 @@ def extract_cwes_from_obj(obj: Any) -> set[str]:
             if k in ("cwe", "cwes", "cwe_ids", "tags", "id", "name", "shortDescription", "fullDescription", "help", "text", "markdown"):
                 found.update(extract_cwes_from_obj(v))
     return found
+
+
+# Official rule-ID -> CWE mappings for specialist engines that omit CWE tags in SARIF output
+EXPLICIT_RULE_CWES: dict[str, set[str]] = {
+    # Brakeman (Ruby on Rails SAST)
+    "BRAKE0000": {"89"},    # SQL Injection
+    "BRAKE0002": {"79"},    # Cross-Site Scripting
+    "BRAKE0013": {"95"},    # Dangerous Eval / Code Injection
+    "BRAKE0014": {"78"},    # Command Injection
+    "BRAKE0016": {"22"},    # File Access / Path Traversal
+    "BRAKE0018": {"601"},   # Unprotected Redirect
+    "BRAKE0025": {"502"},   # Deserialize / Marshal.load
+    "BRAKE0120": {"1104"},  # EOL / Unmaintained dependency
+    # RuboCop built-in Security/* cops
+    "Security/Eval": {"95"},
+    "Security/MarshalLoad": {"502"},
+    "Security/YAMLLoad": {"502"},
+    "Security/Open": {"78", "22"},
+    "Security/JSONLoad": {"502"},
+    # Hadolint (Dockerfile AST linter)
+    "DL3002": {"250"},   # Last user should not be root
+    "DL3004": {"250"},   # Do not use sudo
+    "DL3020": {"610"},   # Use COPY instead of ADD
+    "DL3045": {"610"},   # COPY to relative destination without WORKDIR
+    "DL3066": {"250"},   # Non-numeric user-id
+    "DL3006": {"1357"},  # Always tag version of image explicitly
+    "DL3007": {"1357"},  # Using :latest
+    "DL3008": {"1357"},  # Pin versions in apt-get install
+    "DL3013": {"1357"},  # Pin versions in pip
+    "DL3018": {"1357"},  # Pin versions in apk add
+    "DL3041": {"1357"},  # Pin versions in dnf install
+    "DL3062": {"1357"},  # Pin versions in go install
+    "DL3009": {"459"},   # Delete apt-get lists
+    "DL3014": {"758"},   # Use -y switch in apt-get
+    "DL3015": {"758"},   # Avoid additional packages (--no-install-recommends)
+    "DL3019": {"459"},   # Use --no-cache in apk
+    "DL3025": {"758"},   # Use JSON notation for CMD/ENTRYPOINT
+    "DL3030": {"758"},   # Use -y in yum
+    "DL3032": {"459"},   # yum clean all
+    "DL3042": {"459"},   # pip --no-cache-dir
+    "DL3059": {"1041"},  # Multiple consecutive RUN instructions
+    "DL4006": {"758"},   # Set SHELL -o pipefail before RUN with pipe
+    # Checkov Dockerfile checks
+    "CKV_DOCKER_1": {"284"},    # Port 22 exposed
+    "CKV_DOCKER_2": {"693"},    # Missing HEALTHCHECK
+    "CKV_DOCKER_3": {"250"},    # Missing non-root USER
+    "CKV_DOCKER_4": {"610"},    # ADD instead of COPY
+    "CKV_DOCKER_5": {"665"},    # Update instruction alone
+    "CKV_DOCKER_6": {"477"},    # Deprecated MAINTAINER
+    "CKV_DOCKER_7": {"1357"},   # Base image :latest tag
+    "CKV_DOCKER_8": {"250"},    # Last USER is root
+    "CKV_DOCKER_9": {"710"},    # APT instead of apt-get
+    "CKV_DOCKER_10": {"706"},   # Relative WORKDIR
+    "CKV_DOCKER_11": {"694"},   # Duplicate FROM alias
+    "CKV2_DOCKER_1": {"250"},   # sudo used
+    "CKV2_DOCKER_2": {"295"},   # curl TLS verification disabled
+    "CKV2_DOCKER_3": {"295"},   # wget TLS verification disabled
+    "CKV2_DOCKER_4": {"295"},   # pip --trusted-host TLS disabled
+    # Trivy Dockerfile checks (DS-*)
+    "DS-0001": {"1357"},  # :latest tag used
+    "DS-0002": {"250"},   # Image user should not be root
+    "DS-0004": {"284"},   # Port 22 exposed
+    "DS-0005": {"610"},   # ADD instead of COPY
+    "DS-0006": {"694"},   # COPY --from self
+    "DS-0007": {"694"},   # Multiple ENTRYPOINT
+    "DS-0008": {"682"},   # Exposed port out of range
+    "DS-0009": {"706"},   # Relative WORKDIR
+    "DS-0010": {"250"},   # RUN using sudo
+    "DS-0011": {"706"},   # COPY missing trailing slash
+    "DS-0012": {"694"},   # Duplicate FROM aliases
+    "DS-0013": {"710"},   # RUN cd
+    "DS-0014": {"710"},   # RUN using wget and curl
+    "DS-0015": {"459"},   # yum clean all missing
+    "DS-0016": {"694"},   # Multiple CMD
+    "DS-0017": {"665"},   # package manager update alone
+    "DS-0019": {"459"},   # dnf clean all missing
+    "DS-0020": {"459"},   # zypper clean missing
+    "DS-0021": {"758"},   # apt-get missing -y
+    "DS-0022": {"477"},   # Deprecated MAINTAINER
+    "DS-0025": {"459"},   # apk add missing --no-cache
+    "DS-0026": {"693"},   # No HEALTHCHECK defined
+    "DS-0029": {"758"},   # apt-get missing --no-install-recommends
+    "DS-0031": {"798"},   # Secrets in ENV/ARG/COPY
+}
 
 
 def parse_sarif(sarif_path: Path) -> dict[str, list[dict[str, Any]]]:
@@ -579,6 +695,7 @@ def parse_sarif(sarif_path: Path) -> dict[str, list[dict[str, Any]]]:
         for res in run.get("results", []):
             rid = res.get("ruleId", "")
             cwes = set(rule_cwes.get(rid, set()))
+            cwes |= EXPLICIT_RULE_CWES.get(rid, set())
             cwes |= extract_cwes_from_obj(res.get("properties", {}))
             cwes |= extract_cwes_from_obj(res.get("taxa", []))
             cwes |= extract_cwes_from_obj(res.get("message", {}))

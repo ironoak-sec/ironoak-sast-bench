@@ -1,0 +1,320 @@
+{
+  "schema_version": 1,
+  "corpus": "ironoak_dockerfile",
+  "license": "MIT",
+  "total_cases": 24,
+  "cases": [
+    {
+      "id": "ironoak_dockerfile/df_01_hardcoded_aws_env_secret_tp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": true,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_dockerfile/df_01_hardcoded_aws_env_secret_tp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_01_hardcoded_aws_env_secret_tp/Dockerfile"
+      ],
+      "description": "Dockerfile (tp): Hardcoded AWS access key and secret baked into ENV layer"
+    },
+    {
+      "id": "ironoak_dockerfile/df_01_hardcoded_aws_env_secret_fp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": false,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_dockerfile/df_01_hardcoded_aws_env_secret_fp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_01_hardcoded_aws_env_secret_fp/Dockerfile"
+      ],
+      "description": "Dockerfile (fp): Hardcoded AWS access key and secret baked into ENV layer"
+    },
+    {
+      "id": "ironoak_dockerfile/df_02_hardcoded_db_password_arg_tp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": true,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_dockerfile/df_02_hardcoded_db_password_arg_tp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_02_hardcoded_db_password_arg_tp/Dockerfile"
+      ],
+      "description": "Dockerfile (tp): Hardcoded PostgreSQL password in ARG/ENV instruction"
+    },
+    {
+      "id": "ironoak_dockerfile/df_02_hardcoded_db_password_arg_fp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": false,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_dockerfile/df_02_hardcoded_db_password_arg_fp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_02_hardcoded_db_password_arg_fp/Dockerfile"
+      ],
+      "description": "Dockerfile (fp): Hardcoded PostgreSQL password in ARG/ENV instruction"
+    },
+    {
+      "id": "ironoak_dockerfile/df_03_hardcoded_github_token_clone_tp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": true,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_dockerfile/df_03_hardcoded_github_token_clone_tp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_03_hardcoded_github_token_clone_tp/Dockerfile"
+      ],
+      "description": "Dockerfile (tp): Hardcoded GitHub PAT embedded in RUN git clone URL"
+    },
+    {
+      "id": "ironoak_dockerfile/df_03_hardcoded_github_token_clone_fp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": false,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_dockerfile/df_03_hardcoded_github_token_clone_fp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_03_hardcoded_github_token_clone_fp/Dockerfile"
+      ],
+      "description": "Dockerfile (fp): Hardcoded GitHub PAT embedded in RUN git clone URL"
+    },
+    {
+      "id": "ironoak_dockerfile/df_04_curl_pipe_sh_install_tp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": true,
+      "cwe": "CWE-829",
+      "cwe_family": "vuln_dep",
+      "target_file": "corpora/ironoak_dockerfile/df_04_curl_pipe_sh_install_tp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_04_curl_pipe_sh_install_tp/Dockerfile"
+      ],
+      "description": "Dockerfile (tp): Unverified curl | sh remote script execution during image build"
+    },
+    {
+      "id": "ironoak_dockerfile/df_04_curl_pipe_sh_install_fp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": false,
+      "cwe": "CWE-829",
+      "cwe_family": "vuln_dep",
+      "target_file": "corpora/ironoak_dockerfile/df_04_curl_pipe_sh_install_fp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_04_curl_pipe_sh_install_fp/Dockerfile"
+      ],
+      "description": "Dockerfile (fp): Unverified curl | sh remote script execution during image build"
+    },
+    {
+      "id": "ironoak_dockerfile/df_05_curl_insecure_tls_bypass_tp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": true,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_dockerfile/df_05_curl_insecure_tls_bypass_tp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_05_curl_insecure_tls_bypass_tp/Dockerfile"
+      ],
+      "description": "Dockerfile (tp): curl -k disabling TLS certificate verification during build"
+    },
+    {
+      "id": "ironoak_dockerfile/df_05_curl_insecure_tls_bypass_fp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": false,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_dockerfile/df_05_curl_insecure_tls_bypass_fp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_05_curl_insecure_tls_bypass_fp/Dockerfile"
+      ],
+      "description": "Dockerfile (fp): curl -k disabling TLS certificate verification during build"
+    },
+    {
+      "id": "ironoak_dockerfile/df_06_wget_no_check_certificate_tp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": true,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_dockerfile/df_06_wget_no_check_certificate_tp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_06_wget_no_check_certificate_tp/Dockerfile"
+      ],
+      "description": "Dockerfile (tp): wget --no-check-certificate bypassing HTTPS trust verification"
+    },
+    {
+      "id": "ironoak_dockerfile/df_06_wget_no_check_certificate_fp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": false,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_dockerfile/df_06_wget_no_check_certificate_fp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_06_wget_no_check_certificate_fp/Dockerfile"
+      ],
+      "description": "Dockerfile (fp): wget --no-check-certificate bypassing HTTPS trust verification"
+    },
+    {
+      "id": "ironoak_dockerfile/df_07_pip_trusted_host_bypass_tp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": true,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_dockerfile/df_07_pip_trusted_host_bypass_tp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_07_pip_trusted_host_bypass_tp/Dockerfile"
+      ],
+      "description": "Dockerfile (tp): pip install --trusted-host disabling TLS verification for packages"
+    },
+    {
+      "id": "ironoak_dockerfile/df_07_pip_trusted_host_bypass_fp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": false,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_dockerfile/df_07_pip_trusted_host_bypass_fp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_07_pip_trusted_host_bypass_fp/Dockerfile"
+      ],
+      "description": "Dockerfile (fp): pip install --trusted-host disabling TLS verification for packages"
+    },
+    {
+      "id": "ironoak_dockerfile/df_08_sudo_nopasswd_privesc_tp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": true,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_dockerfile/df_08_sudo_nopasswd_privesc_tp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_08_sudo_nopasswd_privesc_tp/Dockerfile"
+      ],
+      "description": "Dockerfile (tp): Granting container user passwordless root sudo privileges"
+    },
+    {
+      "id": "ironoak_dockerfile/df_08_sudo_nopasswd_privesc_fp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": false,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_dockerfile/df_08_sudo_nopasswd_privesc_fp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_08_sudo_nopasswd_privesc_fp/Dockerfile"
+      ],
+      "description": "Dockerfile (fp): Granting container user passwordless root sudo privileges"
+    },
+    {
+      "id": "ironoak_dockerfile/df_09_world_writable_chmod_777_tp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": true,
+      "cwe": "CWE-732",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_dockerfile/df_09_world_writable_chmod_777_tp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_09_world_writable_chmod_777_tp/Dockerfile"
+      ],
+      "description": "Dockerfile (tp): Setting chmod 777 on application directory and binaries"
+    },
+    {
+      "id": "ironoak_dockerfile/df_09_world_writable_chmod_777_fp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": false,
+      "cwe": "CWE-732",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_dockerfile/df_09_world_writable_chmod_777_fp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_09_world_writable_chmod_777_fp/Dockerfile"
+      ],
+      "description": "Dockerfile (fp): Setting chmod 777 on application directory and binaries"
+    },
+    {
+      "id": "ironoak_dockerfile/df_10_copy_ssh_private_key_tp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": true,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_dockerfile/df_10_copy_ssh_private_key_tp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_10_copy_ssh_private_key_tp/Dockerfile"
+      ],
+      "description": "Dockerfile (tp): Copying SSH private key into final container filesystem"
+    },
+    {
+      "id": "ironoak_dockerfile/df_10_copy_ssh_private_key_fp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": false,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_dockerfile/df_10_copy_ssh_private_key_fp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_10_copy_ssh_private_key_fp/Dockerfile"
+      ],
+      "description": "Dockerfile (fp): Copying SSH private key into final container filesystem"
+    },
+    {
+      "id": "ironoak_dockerfile/df_11_add_remote_http_tarball_tp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": true,
+      "cwe": "CWE-829",
+      "cwe_family": "vuln_dep",
+      "target_file": "corpora/ironoak_dockerfile/df_11_add_remote_http_tarball_tp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_11_add_remote_http_tarball_tp/Dockerfile"
+      ],
+      "description": "Dockerfile (tp): ADD fetching unencrypted remote HTTP tarball without checksum"
+    },
+    {
+      "id": "ironoak_dockerfile/df_11_add_remote_http_tarball_fp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": false,
+      "cwe": "CWE-829",
+      "cwe_family": "vuln_dep",
+      "target_file": "corpora/ironoak_dockerfile/df_11_add_remote_http_tarball_fp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_11_add_remote_http_tarball_fp/Dockerfile"
+      ],
+      "description": "Dockerfile (fp): ADD fetching unencrypted remote HTTP tarball without checksum"
+    },
+    {
+      "id": "ironoak_dockerfile/df_12_root_user_with_latest_base_tp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": true,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_dockerfile/df_12_root_user_with_latest_base_tp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_12_root_user_with_latest_base_tp/Dockerfile"
+      ],
+      "description": "Dockerfile (tp): Running production service as root on unpinned :latest image"
+    },
+    {
+      "id": "ironoak_dockerfile/df_12_root_user_with_latest_base_fp",
+      "language": "dockerfile",
+      "tier": "ironoak_dockerfile",
+      "expected_vulnerable": false,
+      "cwe": "CWE-250",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_dockerfile/df_12_root_user_with_latest_base_fp/Dockerfile",
+      "files": [
+        "corpora/ironoak_dockerfile/df_12_root_user_with_latest_base_fp/Dockerfile"
+      ],
+      "description": "Dockerfile (fp): Running production service as root on unpinned :latest image"
+    }
+  ]
+}

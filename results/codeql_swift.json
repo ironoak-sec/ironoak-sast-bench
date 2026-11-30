@@ -1,0 +1,779 @@
+{
+  "schema_version": 2,
+  "tool": "CodeQL 2.27 (Swift)",
+  "total_cases": 120,
+  "independent_cases": 120,
+  "overall": {
+    "strict": {
+      "cases": 120,
+      "tp": 2,
+      "fp": 0,
+      "tn": 60,
+      "fn": 58,
+      "tpr": 0.0333,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.0645,
+      "youden": 0.0333,
+      "any_alert_fpr": 0.0,
+      "effective_j": 0.0333
+    },
+    "relaxed": {
+      "cases": 120,
+      "tp": 2,
+      "fp": 0,
+      "tn": 60,
+      "fn": 58,
+      "tpr": 0.0333,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.0645,
+      "youden": 0.0333
+    }
+  },
+  "independent_overall": {
+    "strict": {
+      "cases": 120,
+      "tp": 2,
+      "fp": 0,
+      "tn": 60,
+      "fn": 58,
+      "tpr": 0.0333,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.0645,
+      "youden": 0.0333,
+      "any_alert_fpr": 0.0,
+      "effective_j": 0.0333
+    },
+    "relaxed": {
+      "cases": 120,
+      "tp": 2,
+      "fp": 0,
+      "tn": 60,
+      "fn": 58,
+      "tpr": 0.0333,
+      "fpr": 0.0,
+      "precision": 1.0,
+      "f1": 0.0645,
+      "youden": 0.0333
+    }
+  },
+  "by_track": {
+    "ironoak_swift": {
+      "strict": {
+        "cases": 120,
+        "tp": 2,
+        "fp": 0,
+        "tn": 60,
+        "fn": 58,
+        "tpr": 0.0333,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.0645,
+        "youden": 0.0333,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0333
+      },
+      "relaxed": {
+        "cases": 120,
+        "tp": 2,
+        "fp": 0,
+        "tn": 60,
+        "fn": 58,
+        "tpr": 0.0333,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.0645,
+        "youden": 0.0333
+      }
+    }
+  },
+  "by_language": {
+    "swift": {
+      "strict": {
+        "cases": 120,
+        "tp": 2,
+        "fp": 0,
+        "tn": 60,
+        "fn": 58,
+        "tpr": 0.0333,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.0645,
+        "youden": 0.0333,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0333
+      },
+      "relaxed": {
+        "cases": 120,
+        "tp": 2,
+        "fp": 0,
+        "tn": 60,
+        "fn": 58,
+        "tpr": 0.0333,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.0645,
+        "youden": 0.0333
+      }
+    }
+  },
+  "independent_by_language": {
+    "swift": {
+      "strict": {
+        "cases": 120,
+        "tp": 2,
+        "fp": 0,
+        "tn": 60,
+        "fn": 58,
+        "tpr": 0.0333,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.0645,
+        "youden": 0.0333,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0333
+      },
+      "relaxed": {
+        "cases": 120,
+        "tp": 2,
+        "fp": 0,
+        "tn": 60,
+        "fn": 58,
+        "tpr": 0.0333,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.0645,
+        "youden": 0.0333
+      }
+    }
+  },
+  "by_cwe_family": {
+    "auth": {
+      "strict": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "cmdi": {
+      "strict": {
+        "cases": 10,
+        "tp": 0,
+        "fp": 0,
+        "tn": 5,
+        "fn": 5,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 10,
+        "tp": 0,
+        "fp": 0,
+        "tn": 5,
+        "fn": 5,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "codei": {
+      "strict": {
+        "cases": 2,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 1,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 2,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 1,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "crypto": {
+      "strict": {
+        "cases": 18,
+        "tp": 1,
+        "fp": 0,
+        "tn": 9,
+        "fn": 8,
+        "tpr": 0.1111,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.2,
+        "youden": 0.1111,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.1111
+      },
+      "relaxed": {
+        "cases": 18,
+        "tp": 1,
+        "fp": 0,
+        "tn": 9,
+        "fn": 8,
+        "tpr": 0.1111,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.2,
+        "youden": 0.1111
+      }
+    },
+    "deser": {
+      "strict": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "hash": {
+      "strict": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "header": {
+      "strict": {
+        "cases": 2,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 1,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 2,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 1,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "infoleak": {
+      "strict": {
+        "cases": 6,
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 3,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 6,
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 3,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "logging": {
+      "strict": {
+        "cases": 2,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 1,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 2,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 1,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "memory": {
+      "strict": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "misconfig": {
+      "strict": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "pathtraver": {
+      "strict": {
+        "cases": 10,
+        "tp": 0,
+        "fp": 0,
+        "tn": 5,
+        "fn": 5,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 10,
+        "tp": 0,
+        "fp": 0,
+        "tn": 5,
+        "fn": 5,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "redirect": {
+      "strict": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "redos": {
+      "strict": {
+        "cases": 2,
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 1.0,
+        "youden": 1.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 1.0
+      },
+      "relaxed": {
+        "cases": 2,
+        "tp": 1,
+        "fp": 0,
+        "tn": 1,
+        "fn": 0,
+        "tpr": 1.0,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 1.0,
+        "youden": 1.0
+      }
+    },
+    "secrets": {
+      "strict": {
+        "cases": 6,
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 3,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 6,
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 3,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "securecookie": {
+      "strict": {
+        "cases": 2,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 1,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 2,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 1,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "sqli": {
+      "strict": {
+        "cases": 12,
+        "tp": 0,
+        "fp": 0,
+        "tn": 6,
+        "fn": 6,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 12,
+        "tp": 0,
+        "fp": 0,
+        "tn": 6,
+        "fn": 6,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "ssrf": {
+      "strict": {
+        "cases": 8,
+        "tp": 0,
+        "fp": 0,
+        "tn": 4,
+        "fn": 4,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 8,
+        "tp": 0,
+        "fp": 0,
+        "tn": 4,
+        "fn": 4,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "weakrand": {
+      "strict": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "xss": {
+      "strict": {
+        "cases": 8,
+        "tp": 0,
+        "fp": 0,
+        "tn": 4,
+        "fn": 4,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 8,
+        "tp": 0,
+        "fp": 0,
+        "tn": 4,
+        "fn": 4,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    },
+    "xxe": {
+      "strict": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0
+      },
+      "relaxed": {
+        "cases": 4,
+        "tp": 0,
+        "fp": 0,
+        "tn": 2,
+        "fn": 2,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0
+      }
+    }
+  },
+  "by_tier": {
+    "ironoak_swift": {
+      "strict": {
+        "cases": 120,
+        "tp": 2,
+        "fp": 0,
+        "tn": 60,
+        "fn": 58,
+        "tpr": 0.0333,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.0645,
+        "youden": 0.0333,
+        "any_alert_fpr": 0.0,
+        "effective_j": 0.0333
+      },
+      "relaxed": {
+        "cases": 120,
+        "tp": 2,
+        "fp": 0,
+        "tn": 60,
+        "fn": 58,
+        "tpr": 0.0333,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.0645,
+        "youden": 0.0333
+      }
+    }
+  },
+  "performance": {
+    "elapsed_sec": 236.27,
+    "files": 120,
+    "bytes": 43678,
+    "files_per_sec": 0.51,
+    "mb_per_sec": 0.0
+  }
+}

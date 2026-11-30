@@ -1,0 +1,1828 @@
+{
+  "schema_version": 1,
+  "corpus": "ironoak_kotlin",
+  "license": "MIT",
+  "total_cases": 140,
+  "cases": [
+    {
+      "id": "ironoak_kotlin/kt_01_ktor_order_search_sqli_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_kotlin/kt_01_ktor_order_search_sqli_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_01_ktor_order_search_sqli_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor order lookup JDBC query"
+    },
+    {
+      "id": "ironoak_kotlin/kt_01_ktor_order_search_sqli_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_kotlin/kt_01_ktor_order_search_sqli_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_01_ktor_order_search_sqli_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor order lookup JDBC query"
+    },
+    {
+      "id": "ironoak_kotlin/kt_02_spring_customer_lookup_sqli_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_kotlin/kt_02_spring_customer_lookup_sqli_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_02_spring_customer_lookup_sqli_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring Boot JdbcTemplate customer lookup"
+    },
+    {
+      "id": "ironoak_kotlin/kt_02_spring_customer_lookup_sqli_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_kotlin/kt_02_spring_customer_lookup_sqli_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_02_spring_customer_lookup_sqli_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring Boot JdbcTemplate customer lookup"
+    },
+    {
+      "id": "ironoak_kotlin/kt_03_exposed_invoice_report_sqli_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_kotlin/kt_03_exposed_invoice_report_sqli_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_03_exposed_invoice_report_sqli_tp.kt"
+      ],
+      "description": "Kotlin (tp): JetBrains Exposed raw exec vs typed DSL"
+    },
+    {
+      "id": "ironoak_kotlin/kt_03_exposed_invoice_report_sqli_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_kotlin/kt_03_exposed_invoice_report_sqli_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_03_exposed_invoice_report_sqli_fp.kt"
+      ],
+      "description": "Kotlin (fp): JetBrains Exposed raw exec vs typed DSL"
+    },
+    {
+      "id": "ironoak_kotlin/kt_04_android_sqlite_notes_sqli_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_kotlin/kt_04_android_sqlite_notes_sqli_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_04_android_sqlite_notes_sqli_tp.kt"
+      ],
+      "description": "Kotlin (tp): Android SQLiteDatabase rawQuery"
+    },
+    {
+      "id": "ironoak_kotlin/kt_04_android_sqlite_notes_sqli_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_kotlin/kt_04_android_sqlite_notes_sqli_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_04_android_sqlite_notes_sqli_fp.kt"
+      ],
+      "description": "Kotlin (fp): Android SQLiteDatabase rawQuery"
+    },
+    {
+      "id": "ironoak_kotlin/kt_05_jpa_product_catalog_sqli_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_kotlin/kt_05_jpa_product_catalog_sqli_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_05_jpa_product_catalog_sqli_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring JPA EntityManager createNativeQuery"
+    },
+    {
+      "id": "ironoak_kotlin/kt_05_jpa_product_catalog_sqli_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_kotlin/kt_05_jpa_product_catalog_sqli_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_05_jpa_product_catalog_sqli_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring JPA EntityManager createNativeQuery"
+    },
+    {
+      "id": "ironoak_kotlin/kt_06_jdbc_audit_sort_sqli_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_kotlin/kt_06_jdbc_audit_sort_sqli_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_06_jdbc_audit_sort_sqli_tp.kt"
+      ],
+      "description": "Kotlin (tp): JDBC dynamic ORDER BY and WHERE clause"
+    },
+    {
+      "id": "ironoak_kotlin/kt_06_jdbc_audit_sort_sqli_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_kotlin/kt_06_jdbc_audit_sort_sqli_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_06_jdbc_audit_sort_sqli_fp.kt"
+      ],
+      "description": "Kotlin (fp): JDBC dynamic ORDER BY and WHERE clause"
+    },
+    {
+      "id": "ironoak_kotlin/kt_07_ktor_image_convert_cmdi_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_kotlin/kt_07_ktor_image_convert_cmdi_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_07_ktor_image_convert_cmdi_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor shell invocation for image conversion"
+    },
+    {
+      "id": "ironoak_kotlin/kt_07_ktor_image_convert_cmdi_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_kotlin/kt_07_ktor_image_convert_cmdi_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_07_ktor_image_convert_cmdi_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor shell invocation for image conversion"
+    },
+    {
+      "id": "ironoak_kotlin/kt_08_spring_network_diag_cmdi_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_kotlin/kt_08_spring_network_diag_cmdi_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_08_spring_network_diag_cmdi_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring Boot Runtime.exec ping diagnostic"
+    },
+    {
+      "id": "ironoak_kotlin/kt_08_spring_network_diag_cmdi_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_kotlin/kt_08_spring_network_diag_cmdi_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_08_spring_network_diag_cmdi_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring Boot Runtime.exec ping diagnostic"
+    },
+    {
+      "id": "ironoak_kotlin/kt_09_jvm_archive_worker_cmdi_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_kotlin/kt_09_jvm_archive_worker_cmdi_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_09_jvm_archive_worker_cmdi_tp.kt"
+      ],
+      "description": "Kotlin (tp): Background archive builder shell execution"
+    },
+    {
+      "id": "ironoak_kotlin/kt_09_jvm_archive_worker_cmdi_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_kotlin/kt_09_jvm_archive_worker_cmdi_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_09_jvm_archive_worker_cmdi_fp.kt"
+      ],
+      "description": "Kotlin (fp): Background archive builder shell execution"
+    },
+    {
+      "id": "ironoak_kotlin/kt_10_ktor_git_log_cmdi_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_kotlin/kt_10_ktor_git_log_cmdi_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_10_ktor_git_log_cmdi_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor git changelog command injection"
+    },
+    {
+      "id": "ironoak_kotlin/kt_10_ktor_git_log_cmdi_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_kotlin/kt_10_ktor_git_log_cmdi_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_10_ktor_git_log_cmdi_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor git changelog command injection"
+    },
+    {
+      "id": "ironoak_kotlin/kt_11_spring_pdf_render_cmdi_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_kotlin/kt_11_spring_pdf_render_cmdi_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_11_spring_pdf_render_cmdi_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring PDF report shell wrapper"
+    },
+    {
+      "id": "ironoak_kotlin/kt_11_spring_pdf_render_cmdi_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_kotlin/kt_11_spring_pdf_render_cmdi_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_11_spring_pdf_render_cmdi_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring PDF report shell wrapper"
+    },
+    {
+      "id": "ironoak_kotlin/kt_12_ktor_document_download_pathtraver_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_kotlin/kt_12_ktor_document_download_pathtraver_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_12_ktor_document_download_pathtraver_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor file download path traversal"
+    },
+    {
+      "id": "ironoak_kotlin/kt_12_ktor_document_download_pathtraver_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_kotlin/kt_12_ktor_document_download_pathtraver_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_12_ktor_document_download_pathtraver_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor file download path traversal"
+    },
+    {
+      "id": "ironoak_kotlin/kt_13_spring_avatar_path_pathtraver_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_kotlin/kt_13_spring_avatar_path_pathtraver_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_13_spring_avatar_path_pathtraver_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring avatar endpoint Files.readAllBytes traversal"
+    },
+    {
+      "id": "ironoak_kotlin/kt_13_spring_avatar_path_pathtraver_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_kotlin/kt_13_spring_avatar_path_pathtraver_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_13_spring_avatar_path_pathtraver_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring avatar endpoint Files.readAllBytes traversal"
+    },
+    {
+      "id": "ironoak_kotlin/kt_14_jvm_zip_slip_extractor_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_kotlin/kt_14_jvm_zip_slip_extractor_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_14_jvm_zip_slip_extractor_tp.kt"
+      ],
+      "description": "Kotlin (tp): JVM ZipInputStream ZipSlip extraction"
+    },
+    {
+      "id": "ironoak_kotlin/kt_14_jvm_zip_slip_extractor_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_kotlin/kt_14_jvm_zip_slip_extractor_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_14_jvm_zip_slip_extractor_fp.kt"
+      ],
+      "description": "Kotlin (fp): JVM ZipInputStream ZipSlip extraction"
+    },
+    {
+      "id": "ironoak_kotlin/kt_15_android_backup_provider_pathtraver_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_kotlin/kt_15_android_backup_provider_pathtraver_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_15_android_backup_provider_pathtraver_tp.kt"
+      ],
+      "description": "Kotlin (tp): Android ContentProvider file path traversal"
+    },
+    {
+      "id": "ironoak_kotlin/kt_15_android_backup_provider_pathtraver_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_kotlin/kt_15_android_backup_provider_pathtraver_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_15_android_backup_provider_pathtraver_fp.kt"
+      ],
+      "description": "Kotlin (fp): Android ContentProvider file path traversal"
+    },
+    {
+      "id": "ironoak_kotlin/kt_16_ktor_template_loader_pathtraver_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_kotlin/kt_16_ktor_template_loader_pathtraver_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_16_ktor_template_loader_pathtraver_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor theme template reader path traversal"
+    },
+    {
+      "id": "ironoak_kotlin/kt_16_ktor_template_loader_pathtraver_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_kotlin/kt_16_ktor_template_loader_pathtraver_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_16_ktor_template_loader_pathtraver_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor theme template reader path traversal"
+    },
+    {
+      "id": "ironoak_kotlin/kt_17_ktor_profile_banner_xss_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_kotlin/kt_17_ktor_profile_banner_xss_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_17_ktor_profile_banner_xss_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor reflected HTML response XSS"
+    },
+    {
+      "id": "ironoak_kotlin/kt_17_ktor_profile_banner_xss_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_kotlin/kt_17_ktor_profile_banner_xss_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_17_ktor_profile_banner_xss_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor reflected HTML response XSS"
+    },
+    {
+      "id": "ironoak_kotlin/kt_18_spring_search_result_xss_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_kotlin/kt_18_spring_search_result_xss_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_18_spring_search_result_xss_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring RestController reflected HTML XSS"
+    },
+    {
+      "id": "ironoak_kotlin/kt_18_spring_search_result_xss_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_kotlin/kt_18_spring_search_result_xss_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_18_spring_search_result_xss_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring RestController reflected HTML XSS"
+    },
+    {
+      "id": "ironoak_kotlin/kt_19_android_support_webview_xss_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_kotlin/kt_19_android_support_webview_xss_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_19_android_support_webview_xss_tp.kt"
+      ],
+      "description": "Kotlin (tp): Android WebView loadData with untrusted message and JS enabled"
+    },
+    {
+      "id": "ironoak_kotlin/kt_19_android_support_webview_xss_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_kotlin/kt_19_android_support_webview_xss_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_19_android_support_webview_xss_fp.kt"
+      ],
+      "description": "Kotlin (fp): Android WebView loadData with untrusted message and JS enabled"
+    },
+    {
+      "id": "ironoak_kotlin/kt_20_ktor_error_page_xss_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_kotlin/kt_20_ktor_error_page_xss_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_20_ktor_error_page_xss_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor error page echoing unescaped header in HTML"
+    },
+    {
+      "id": "ironoak_kotlin/kt_20_ktor_error_page_xss_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_kotlin/kt_20_ktor_error_page_xss_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_20_ktor_error_page_xss_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor error page echoing unescaped header in HTML"
+    },
+    {
+      "id": "ironoak_kotlin/kt_21_ktor_webhook_ssrf_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_kotlin/kt_21_ktor_webhook_ssrf_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_21_ktor_webhook_ssrf_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor outbound HTTP client webhook fetch SSRF"
+    },
+    {
+      "id": "ironoak_kotlin/kt_21_ktor_webhook_ssrf_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_kotlin/kt_21_ktor_webhook_ssrf_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_21_ktor_webhook_ssrf_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor outbound HTTP client webhook fetch SSRF"
+    },
+    {
+      "id": "ironoak_kotlin/kt_22_spring_link_preview_ssrf_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_kotlin/kt_22_spring_link_preview_ssrf_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_22_spring_link_preview_ssrf_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring URL.openConnection SSRF"
+    },
+    {
+      "id": "ironoak_kotlin/kt_22_spring_link_preview_ssrf_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_kotlin/kt_22_spring_link_preview_ssrf_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_22_spring_link_preview_ssrf_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring URL.openConnection SSRF"
+    },
+    {
+      "id": "ironoak_kotlin/kt_23_okhttp_avatar_import_ssrf_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_kotlin/kt_23_okhttp_avatar_import_ssrf_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_23_okhttp_avatar_import_ssrf_tp.kt"
+      ],
+      "description": "Kotlin (tp): OkHttp user-supplied avatar URL import SSRF"
+    },
+    {
+      "id": "ironoak_kotlin/kt_23_okhttp_avatar_import_ssrf_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_kotlin/kt_23_okhttp_avatar_import_ssrf_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_23_okhttp_avatar_import_ssrf_fp.kt"
+      ],
+      "description": "Kotlin (fp): OkHttp user-supplied avatar URL import SSRF"
+    },
+    {
+      "id": "ironoak_kotlin/kt_24_jvm_oauth_metadata_ssrf_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_kotlin/kt_24_jvm_oauth_metadata_ssrf_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_24_jvm_oauth_metadata_ssrf_tp.kt"
+      ],
+      "description": "Kotlin (tp): Java HttpClient fetching arbitrary OIDC issuer URL"
+    },
+    {
+      "id": "ironoak_kotlin/kt_24_jvm_oauth_metadata_ssrf_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_kotlin/kt_24_jvm_oauth_metadata_ssrf_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_24_jvm_oauth_metadata_ssrf_fp.kt"
+      ],
+      "description": "Kotlin (fp): Java HttpClient fetching arbitrary OIDC issuer URL"
+    },
+    {
+      "id": "ironoak_kotlin/kt_25_spring_session_restore_deser_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-502",
+      "cwe_family": "deser",
+      "target_file": "corpora/ironoak_kotlin/kt_25_spring_session_restore_deser_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_25_spring_session_restore_deser_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring ObjectInputStream deserialization of untrusted cookie"
+    },
+    {
+      "id": "ironoak_kotlin/kt_25_spring_session_restore_deser_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-502",
+      "cwe_family": "deser",
+      "target_file": "corpora/ironoak_kotlin/kt_25_spring_session_restore_deser_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_25_spring_session_restore_deser_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring ObjectInputStream deserialization of untrusted cookie"
+    },
+    {
+      "id": "ironoak_kotlin/kt_26_ktor_job_queue_deser_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-502",
+      "cwe_family": "deser",
+      "target_file": "corpora/ironoak_kotlin/kt_26_ktor_job_queue_deser_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_26_ktor_job_queue_deser_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor ObjectInputStream deserialization without filter"
+    },
+    {
+      "id": "ironoak_kotlin/kt_26_ktor_job_queue_deser_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-502",
+      "cwe_family": "deser",
+      "target_file": "corpora/ironoak_kotlin/kt_26_ktor_job_queue_deser_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_26_ktor_job_queue_deser_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor ObjectInputStream deserialization without filter"
+    },
+    {
+      "id": "ironoak_kotlin/kt_27_jackson_default_typing_deser_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-502",
+      "cwe_family": "deser",
+      "target_file": "corpora/ironoak_kotlin/kt_27_jackson_default_typing_deser_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_27_jackson_default_typing_deser_tp.kt"
+      ],
+      "description": "Kotlin (tp): Jackson ObjectMapper enableDefaultTyping polymorphic RCE"
+    },
+    {
+      "id": "ironoak_kotlin/kt_27_jackson_default_typing_deser_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-502",
+      "cwe_family": "deser",
+      "target_file": "corpora/ironoak_kotlin/kt_27_jackson_default_typing_deser_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_27_jackson_default_typing_deser_fp.kt"
+      ],
+      "description": "Kotlin (fp): Jackson ObjectMapper enableDefaultTyping polymorphic RCE"
+    },
+    {
+      "id": "ironoak_kotlin/kt_28_snakeyaml_config_deser_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-502",
+      "cwe_family": "deser",
+      "target_file": "corpora/ironoak_kotlin/kt_28_snakeyaml_config_deser_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_28_snakeyaml_config_deser_tp.kt"
+      ],
+      "description": "Kotlin (tp): SnakeYAML default constructor unsafe object instantiation"
+    },
+    {
+      "id": "ironoak_kotlin/kt_28_snakeyaml_config_deser_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-502",
+      "cwe_family": "deser",
+      "target_file": "corpora/ironoak_kotlin/kt_28_snakeyaml_config_deser_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_28_snakeyaml_config_deser_fp.kt"
+      ],
+      "description": "Kotlin (fp): SnakeYAML default constructor unsafe object instantiation"
+    },
+    {
+      "id": "ironoak_kotlin/kt_29_spring_invoice_xxe_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-611",
+      "cwe_family": "xxe",
+      "target_file": "corpora/ironoak_kotlin/kt_29_spring_invoice_xxe_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_29_spring_invoice_xxe_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring XML invoice DocumentBuilderFactory XXE"
+    },
+    {
+      "id": "ironoak_kotlin/kt_29_spring_invoice_xxe_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-611",
+      "cwe_family": "xxe",
+      "target_file": "corpora/ironoak_kotlin/kt_29_spring_invoice_xxe_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_29_spring_invoice_xxe_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring XML invoice DocumentBuilderFactory XXE"
+    },
+    {
+      "id": "ironoak_kotlin/kt_30_ktor_sax_feed_xxe_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-611",
+      "cwe_family": "xxe",
+      "target_file": "corpora/ironoak_kotlin/kt_30_ktor_sax_feed_xxe_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_30_ktor_sax_feed_xxe_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor SAXParserFactory XXE"
+    },
+    {
+      "id": "ironoak_kotlin/kt_30_ktor_sax_feed_xxe_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-611",
+      "cwe_family": "xxe",
+      "target_file": "corpora/ironoak_kotlin/kt_30_ktor_sax_feed_xxe_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_30_ktor_sax_feed_xxe_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor SAXParserFactory XXE"
+    },
+    {
+      "id": "ironoak_kotlin/kt_31_jvm_saml_transformer_xxe_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-611",
+      "cwe_family": "xxe",
+      "target_file": "corpora/ironoak_kotlin/kt_31_jvm_saml_transformer_xxe_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_31_jvm_saml_transformer_xxe_tp.kt"
+      ],
+      "description": "Kotlin (tp): TransformerFactory XML stylesheet/DTD XXE"
+    },
+    {
+      "id": "ironoak_kotlin/kt_31_jvm_saml_transformer_xxe_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-611",
+      "cwe_family": "xxe",
+      "target_file": "corpora/ironoak_kotlin/kt_31_jvm_saml_transformer_xxe_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_31_jvm_saml_transformer_xxe_fp.kt"
+      ],
+      "description": "Kotlin (fp): TransformerFactory XML stylesheet/DTD XXE"
+    },
+    {
+      "id": "ironoak_kotlin/kt_32_jvm_aes_ecb_cipher_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-327",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_32_jvm_aes_ecb_cipher_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_32_jvm_aes_ecb_cipher_tp.kt"
+      ],
+      "description": "Kotlin (tp): AES/ECB mode encryption lacking IV and authentication"
+    },
+    {
+      "id": "ironoak_kotlin/kt_32_jvm_aes_ecb_cipher_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-327",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_32_jvm_aes_ecb_cipher_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_32_jvm_aes_ecb_cipher_fp.kt"
+      ],
+      "description": "Kotlin (fp): AES/ECB mode encryption lacking IV and authentication"
+    },
+    {
+      "id": "ironoak_kotlin/kt_33_android_des_vault_crypto_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-327",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_33_android_des_vault_crypto_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_33_android_des_vault_crypto_tp.kt"
+      ],
+      "description": "Kotlin (tp): Broken DES cipher in Android vault helper"
+    },
+    {
+      "id": "ironoak_kotlin/kt_33_android_des_vault_crypto_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-327",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_33_android_des_vault_crypto_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_33_android_des_vault_crypto_fp.kt"
+      ],
+      "description": "Kotlin (fp): Broken DES cipher in Android vault helper"
+    },
+    {
+      "id": "ironoak_kotlin/kt_34_android_trust_all_certs_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_34_android_trust_all_certs_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_34_android_trust_all_certs_tp.kt"
+      ],
+      "description": "Kotlin (tp): X509TrustManager accepting all TLS certificates"
+    },
+    {
+      "id": "ironoak_kotlin/kt_34_android_trust_all_certs_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_34_android_trust_all_certs_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_34_android_trust_all_certs_fp.kt"
+      ],
+      "description": "Kotlin (fp): X509TrustManager accepting all TLS certificates"
+    },
+    {
+      "id": "ironoak_kotlin/kt_35_android_hostname_verifier_bypass_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_35_android_hostname_verifier_bypass_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_35_android_hostname_verifier_bypass_tp.kt"
+      ],
+      "description": "Kotlin (tp): HostnameVerifier unconditionally returning true"
+    },
+    {
+      "id": "ironoak_kotlin/kt_35_android_hostname_verifier_bypass_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_35_android_hostname_verifier_bypass_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_35_android_hostname_verifier_bypass_fp.kt"
+      ],
+      "description": "Kotlin (fp): HostnameVerifier unconditionally returning true"
+    },
+    {
+      "id": "ironoak_kotlin/kt_36_android_webview_ssl_proceed_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_36_android_webview_ssl_proceed_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_36_android_webview_ssl_proceed_tp.kt"
+      ],
+      "description": "Kotlin (tp): Android WebViewClient ignoring TLS errors via handler.proceed()"
+    },
+    {
+      "id": "ironoak_kotlin/kt_36_android_webview_ssl_proceed_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_36_android_webview_ssl_proceed_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_36_android_webview_ssl_proceed_fp.kt"
+      ],
+      "description": "Kotlin (fp): Android WebViewClient ignoring TLS errors via handler.proceed()"
+    },
+    {
+      "id": "ironoak_kotlin/kt_37_spring_md5_password_hash_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-328",
+      "cwe_family": "hash",
+      "target_file": "corpora/ironoak_kotlin/kt_37_spring_md5_password_hash_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_37_spring_md5_password_hash_tp.kt"
+      ],
+      "description": "Kotlin (tp): MD5 unsalted password hashing"
+    },
+    {
+      "id": "ironoak_kotlin/kt_37_spring_md5_password_hash_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-328",
+      "cwe_family": "hash",
+      "target_file": "corpora/ironoak_kotlin/kt_37_spring_md5_password_hash_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_37_spring_md5_password_hash_fp.kt"
+      ],
+      "description": "Kotlin (fp): MD5 unsalted password hashing"
+    },
+    {
+      "id": "ironoak_kotlin/kt_38_ktor_sha1_token_digest_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-328",
+      "cwe_family": "hash",
+      "target_file": "corpora/ironoak_kotlin/kt_38_ktor_sha1_token_digest_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_38_ktor_sha1_token_digest_tp.kt"
+      ],
+      "description": "Kotlin (tp): SHA-1 digest used for API credential hashing"
+    },
+    {
+      "id": "ironoak_kotlin/kt_38_ktor_sha1_token_digest_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-328",
+      "cwe_family": "hash",
+      "target_file": "corpora/ironoak_kotlin/kt_38_ktor_sha1_token_digest_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_38_ktor_sha1_token_digest_fp.kt"
+      ],
+      "description": "Kotlin (fp): SHA-1 digest used for API credential hashing"
+    },
+    {
+      "id": "ironoak_kotlin/kt_39_jvm_insecure_random_token_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-338",
+      "cwe_family": "weakrand",
+      "target_file": "corpora/ironoak_kotlin/kt_39_jvm_insecure_random_token_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_39_jvm_insecure_random_token_tp.kt"
+      ],
+      "description": "Kotlin (tp): java.util.Random used for password reset token generation"
+    },
+    {
+      "id": "ironoak_kotlin/kt_39_jvm_insecure_random_token_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-338",
+      "cwe_family": "weakrand",
+      "target_file": "corpora/ironoak_kotlin/kt_39_jvm_insecure_random_token_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_39_jvm_insecure_random_token_fp.kt"
+      ],
+      "description": "Kotlin (fp): java.util.Random used for password reset token generation"
+    },
+    {
+      "id": "ironoak_kotlin/kt_40_ktor_login_open_redirect_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-601",
+      "cwe_family": "redirect",
+      "target_file": "corpora/ironoak_kotlin/kt_40_ktor_login_open_redirect_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_40_ktor_login_open_redirect_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor unvalidated post-login open redirect"
+    },
+    {
+      "id": "ironoak_kotlin/kt_40_ktor_login_open_redirect_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-601",
+      "cwe_family": "redirect",
+      "target_file": "corpora/ironoak_kotlin/kt_40_ktor_login_open_redirect_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_40_ktor_login_open_redirect_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor unvalidated post-login open redirect"
+    },
+    {
+      "id": "ironoak_kotlin/kt_41_spring_sso_open_redirect_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-601",
+      "cwe_family": "redirect",
+      "target_file": "corpora/ironoak_kotlin/kt_41_spring_sso_open_redirect_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_41_spring_sso_open_redirect_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring MVC redirect view injection"
+    },
+    {
+      "id": "ironoak_kotlin/kt_41_spring_sso_open_redirect_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-601",
+      "cwe_family": "redirect",
+      "target_file": "corpora/ironoak_kotlin/kt_41_spring_sso_open_redirect_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_41_spring_sso_open_redirect_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring MVC redirect view injection"
+    },
+    {
+      "id": "ironoak_kotlin/kt_42_ktor_jwt_hardcoded_secret_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_kotlin/kt_42_ktor_jwt_hardcoded_secret_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_42_ktor_jwt_hardcoded_secret_tp.kt"
+      ],
+      "description": "Kotlin (tp): Hardcoded JWT HMAC signing key"
+    },
+    {
+      "id": "ironoak_kotlin/kt_42_ktor_jwt_hardcoded_secret_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_kotlin/kt_42_ktor_jwt_hardcoded_secret_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_42_ktor_jwt_hardcoded_secret_fp.kt"
+      ],
+      "description": "Kotlin (fp): Hardcoded JWT HMAC signing key"
+    },
+    {
+      "id": "ironoak_kotlin/kt_43_spring_aws_hardcoded_creds_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_kotlin/kt_43_spring_aws_hardcoded_creds_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_43_spring_aws_hardcoded_creds_tp.kt"
+      ],
+      "description": "Kotlin (tp): Hardcoded AWS IAM access key and secret in Kotlin"
+    },
+    {
+      "id": "ironoak_kotlin/kt_43_spring_aws_hardcoded_creds_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_kotlin/kt_43_spring_aws_hardcoded_creds_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_43_spring_aws_hardcoded_creds_fp.kt"
+      ],
+      "description": "Kotlin (fp): Hardcoded AWS IAM access key and secret in Kotlin"
+    },
+    {
+      "id": "ironoak_kotlin/kt_44_android_hardcoded_db_password_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_kotlin/kt_44_android_hardcoded_db_password_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_44_android_hardcoded_db_password_tp.kt"
+      ],
+      "description": "Kotlin (tp): Hardcoded database and Stripe API credentials"
+    },
+    {
+      "id": "ironoak_kotlin/kt_44_android_hardcoded_db_password_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_kotlin/kt_44_android_hardcoded_db_password_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_44_android_hardcoded_db_password_fp.kt"
+      ],
+      "description": "Kotlin (fp): Hardcoded database and Stripe API credentials"
+    },
+    {
+      "id": "ironoak_kotlin/kt_45_android_world_readable_prefs_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-732",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_kotlin/kt_45_android_world_readable_prefs_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_45_android_world_readable_prefs_tp.kt"
+      ],
+      "description": "Kotlin (tp): Android MODE_WORLD_READABLE SharedPreferences for auth tokens"
+    },
+    {
+      "id": "ironoak_kotlin/kt_45_android_world_readable_prefs_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-732",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_kotlin/kt_45_android_world_readable_prefs_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_45_android_world_readable_prefs_fp.kt"
+      ],
+      "description": "Kotlin (fp): Android MODE_WORLD_READABLE SharedPreferences for auth tokens"
+    },
+    {
+      "id": "ironoak_kotlin/kt_46_android_webview_file_access_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-200",
+      "cwe_family": "infoleak",
+      "target_file": "corpora/ironoak_kotlin/kt_46_android_webview_file_access_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_46_android_webview_file_access_tp.kt"
+      ],
+      "description": "Kotlin (tp): Android WebView allowUniversalAccessFromFileURLs enabled"
+    },
+    {
+      "id": "ironoak_kotlin/kt_46_android_webview_file_access_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-200",
+      "cwe_family": "infoleak",
+      "target_file": "corpora/ironoak_kotlin/kt_46_android_webview_file_access_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_46_android_webview_file_access_fp.kt"
+      ],
+      "description": "Kotlin (fp): Android WebView allowUniversalAccessFromFileURLs enabled"
+    },
+    {
+      "id": "ironoak_kotlin/kt_47_android_log_sensitive_creds_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-532",
+      "cwe_family": "logging",
+      "target_file": "corpora/ironoak_kotlin/kt_47_android_log_sensitive_creds_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_47_android_log_sensitive_creds_tp.kt"
+      ],
+      "description": "Kotlin (tp): Android Log.d leaking plaintext password and bearer token"
+    },
+    {
+      "id": "ironoak_kotlin/kt_47_android_log_sensitive_creds_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-532",
+      "cwe_family": "logging",
+      "target_file": "corpora/ironoak_kotlin/kt_47_android_log_sensitive_creds_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_47_android_log_sensitive_creds_fp.kt"
+      ],
+      "description": "Kotlin (fp): Android Log.d leaking plaintext password and bearer token"
+    },
+    {
+      "id": "ironoak_kotlin/kt_48_spring_cors_wildcard_credentials_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-942",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_kotlin/kt_48_spring_cors_wildcard_credentials_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_48_spring_cors_wildcard_credentials_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring CORS wildcard origin combined with allowCredentials=true"
+    },
+    {
+      "id": "ironoak_kotlin/kt_48_spring_cors_wildcard_credentials_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-942",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_kotlin/kt_48_spring_cors_wildcard_credentials_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_48_spring_cors_wildcard_credentials_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring CORS wildcard origin combined with allowCredentials=true"
+    },
+    {
+      "id": "ironoak_kotlin/kt_49_jvm_script_engine_codei_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-94",
+      "cwe_family": "codei",
+      "target_file": "corpora/ironoak_kotlin/kt_49_jvm_script_engine_codei_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_49_jvm_script_engine_codei_tp.kt"
+      ],
+      "description": "Kotlin (tp): JVM ScriptEngine eval on user-controlled expression"
+    },
+    {
+      "id": "ironoak_kotlin/kt_49_jvm_script_engine_codei_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-94",
+      "cwe_family": "codei",
+      "target_file": "corpora/ironoak_kotlin/kt_49_jvm_script_engine_codei_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_49_jvm_script_engine_codei_fp.kt"
+      ],
+      "description": "Kotlin (fp): JVM ScriptEngine eval on user-controlled expression"
+    },
+    {
+      "id": "ironoak_kotlin/kt_50_ktor_regex_redos_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-1333",
+      "cwe_family": "redos",
+      "target_file": "corpora/ironoak_kotlin/kt_50_ktor_regex_redos_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_50_ktor_regex_redos_tp.kt"
+      ],
+      "description": "Kotlin (tp): Catastrophic backtracking ReDoS regex on request input"
+    },
+    {
+      "id": "ironoak_kotlin/kt_50_ktor_regex_redos_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-1333",
+      "cwe_family": "redos",
+      "target_file": "corpora/ironoak_kotlin/kt_50_ktor_regex_redos_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_50_ktor_regex_redos_fp.kt"
+      ],
+      "description": "Kotlin (fp): Catastrophic backtracking ReDoS regex on request input"
+    },
+    {
+      "id": "ironoak_kotlin/kt_51_ktor_cookie_missing_flags_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-614",
+      "cwe_family": "securecookie",
+      "target_file": "corpora/ironoak_kotlin/kt_51_ktor_cookie_missing_flags_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_51_ktor_cookie_missing_flags_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor session cookie missing Secure and HttpOnly flags"
+    },
+    {
+      "id": "ironoak_kotlin/kt_51_ktor_cookie_missing_flags_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-614",
+      "cwe_family": "securecookie",
+      "target_file": "corpora/ironoak_kotlin/kt_51_ktor_cookie_missing_flags_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_51_ktor_cookie_missing_flags_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor session cookie missing Secure and HttpOnly flags"
+    },
+    {
+      "id": "ironoak_kotlin/kt_52_spring_cookie_insecure_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-614",
+      "cwe_family": "securecookie",
+      "target_file": "corpora/ironoak_kotlin/kt_52_spring_cookie_insecure_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_52_spring_cookie_insecure_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring Servlet Cookie without secure and httpOnly flags"
+    },
+    {
+      "id": "ironoak_kotlin/kt_52_spring_cookie_insecure_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-614",
+      "cwe_family": "securecookie",
+      "target_file": "corpora/ironoak_kotlin/kt_52_spring_cookie_insecure_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_52_spring_cookie_insecure_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring Servlet Cookie without secure and httpOnly flags"
+    },
+    {
+      "id": "ironoak_kotlin/kt_53_spring_ldap_injection_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-90",
+      "cwe_family": "ldapi",
+      "target_file": "corpora/ironoak_kotlin/kt_53_spring_ldap_injection_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_53_spring_ldap_injection_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring LDAP filter concatenation injection"
+    },
+    {
+      "id": "ironoak_kotlin/kt_53_spring_ldap_injection_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-90",
+      "cwe_family": "ldapi",
+      "target_file": "corpora/ironoak_kotlin/kt_53_spring_ldap_injection_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_53_spring_ldap_injection_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring LDAP filter concatenation injection"
+    },
+    {
+      "id": "ironoak_kotlin/kt_54_jvm_xpath_injection_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-643",
+      "cwe_family": "xpathi",
+      "target_file": "corpora/ironoak_kotlin/kt_54_jvm_xpath_injection_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_54_jvm_xpath_injection_tp.kt"
+      ],
+      "description": "Kotlin (tp): XPath expression string interpolation injection"
+    },
+    {
+      "id": "ironoak_kotlin/kt_54_jvm_xpath_injection_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-643",
+      "cwe_family": "xpathi",
+      "target_file": "corpora/ironoak_kotlin/kt_54_jvm_xpath_injection_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_54_jvm_xpath_injection_fp.kt"
+      ],
+      "description": "Kotlin (fp): XPath expression string interpolation injection"
+    },
+    {
+      "id": "ironoak_kotlin/kt_55_spring_header_crlf_injection_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-113",
+      "cwe_family": "header",
+      "target_file": "corpora/ironoak_kotlin/kt_55_spring_header_crlf_injection_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_55_spring_header_crlf_injection_tp.kt"
+      ],
+      "description": "Kotlin (tp): HTTP response header CRLF injection"
+    },
+    {
+      "id": "ironoak_kotlin/kt_55_spring_header_crlf_injection_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-113",
+      "cwe_family": "header",
+      "target_file": "corpora/ironoak_kotlin/kt_55_spring_header_crlf_injection_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_55_spring_header_crlf_injection_fp.kt"
+      ],
+      "description": "Kotlin (fp): HTTP response header CRLF injection"
+    },
+    {
+      "id": "ironoak_kotlin/kt_56_spring_log_forging_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-117",
+      "cwe_family": "loginjection",
+      "target_file": "corpora/ironoak_kotlin/kt_56_spring_log_forging_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_56_spring_log_forging_tp.kt"
+      ],
+      "description": "Kotlin (tp): SLF4J log injection with unsanitized newlines"
+    },
+    {
+      "id": "ironoak_kotlin/kt_56_spring_log_forging_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-117",
+      "cwe_family": "loginjection",
+      "target_file": "corpora/ironoak_kotlin/kt_56_spring_log_forging_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_56_spring_log_forging_fp.kt"
+      ],
+      "description": "Kotlin (fp): SLF4J log injection with unsanitized newlines"
+    },
+    {
+      "id": "ironoak_kotlin/kt_57_spring_csrf_disabled_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-352",
+      "cwe_family": "csrf",
+      "target_file": "corpora/ironoak_kotlin/kt_57_spring_csrf_disabled_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_57_spring_csrf_disabled_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring Security CSRF protection explicitly disabled for browser app"
+    },
+    {
+      "id": "ironoak_kotlin/kt_57_spring_csrf_disabled_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-352",
+      "cwe_family": "csrf",
+      "target_file": "corpora/ironoak_kotlin/kt_57_spring_csrf_disabled_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_57_spring_csrf_disabled_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring Security CSRF protection explicitly disabled for browser app"
+    },
+    {
+      "id": "ironoak_kotlin/kt_58_jwt_none_algorithm_auth_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-347",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_58_jwt_none_algorithm_auth_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_58_jwt_none_algorithm_auth_tp.kt"
+      ],
+      "description": "Kotlin (tp): JWT decoded without cryptographic signature verification"
+    },
+    {
+      "id": "ironoak_kotlin/kt_58_jwt_none_algorithm_auth_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-347",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_58_jwt_none_algorithm_auth_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_58_jwt_none_algorithm_auth_fp.kt"
+      ],
+      "description": "Kotlin (fp): JWT decoded without cryptographic signature verification"
+    },
+    {
+      "id": "ironoak_kotlin/kt_59_android_pending_intent_mutable_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-927",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_kotlin/kt_59_android_pending_intent_mutable_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_59_android_pending_intent_mutable_tp.kt"
+      ],
+      "description": "Kotlin (tp): Android implicit PendingIntent created with FLAG_MUTABLE"
+    },
+    {
+      "id": "ironoak_kotlin/kt_59_android_pending_intent_mutable_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-927",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_kotlin/kt_59_android_pending_intent_mutable_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_59_android_pending_intent_mutable_fp.kt"
+      ],
+      "description": "Kotlin (fp): Android implicit PendingIntent created with FLAG_MUTABLE"
+    },
+    {
+      "id": "ironoak_kotlin/kt_60_android_external_storage_secret_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-312",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_60_android_external_storage_secret_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_60_android_external_storage_secret_tp.kt"
+      ],
+      "description": "Kotlin (tp): Writing sensitive OAuth refresh token to world-accessible external storage"
+    },
+    {
+      "id": "ironoak_kotlin/kt_60_android_external_storage_secret_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-312",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_60_android_external_storage_secret_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_60_android_external_storage_secret_fp.kt"
+      ],
+      "description": "Kotlin (fp): Writing sensitive OAuth refresh token to world-accessible external storage"
+    },
+    {
+      "id": "ironoak_kotlin/kt_61_jvm_temp_file_predictable_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-377",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_kotlin/kt_61_jvm_temp_file_predictable_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_61_jvm_temp_file_predictable_tp.kt"
+      ],
+      "description": "Kotlin (tp): Insecure predictable world-readable temp file creation in /tmp"
+    },
+    {
+      "id": "ironoak_kotlin/kt_61_jvm_temp_file_predictable_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-377",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_kotlin/kt_61_jvm_temp_file_predictable_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_61_jvm_temp_file_predictable_fp.kt"
+      ],
+      "description": "Kotlin (fp): Insecure predictable world-readable temp file creation in /tmp"
+    },
+    {
+      "id": "ironoak_kotlin/kt_62_spring_ssti_freemarker_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-1336",
+      "cwe_family": "ssti",
+      "target_file": "corpora/ironoak_kotlin/kt_62_spring_ssti_freemarker_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_62_spring_ssti_freemarker_tp.kt"
+      ],
+      "description": "Kotlin (tp): FreeMarker server-side template injection from raw request string"
+    },
+    {
+      "id": "ironoak_kotlin/kt_62_spring_ssti_freemarker_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-1336",
+      "cwe_family": "ssti",
+      "target_file": "corpora/ironoak_kotlin/kt_62_spring_ssti_freemarker_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_62_spring_ssti_freemarker_fp.kt"
+      ],
+      "description": "Kotlin (fp): FreeMarker server-side template injection from raw request string"
+    },
+    {
+      "id": "ironoak_kotlin/kt_63_spring_spel_codei_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-94",
+      "cwe_family": "codei",
+      "target_file": "corpora/ironoak_kotlin/kt_63_spring_spel_codei_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_63_spring_spel_codei_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring SpEL ExpressionParser evaluating untrusted input"
+    },
+    {
+      "id": "ironoak_kotlin/kt_63_spring_spel_codei_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-94",
+      "cwe_family": "codei",
+      "target_file": "corpora/ironoak_kotlin/kt_63_spring_spel_codei_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_63_spring_spel_codei_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring SpEL ExpressionParser evaluating untrusted input"
+    },
+    {
+      "id": "ironoak_kotlin/kt_64_ktor_tls_cleartext_http_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-319",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_64_ktor_tls_cleartext_http_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_64_ktor_tls_cleartext_http_tp.kt"
+      ],
+      "description": "Kotlin (tp): Sending bearer credentials over cleartext HTTP endpoint"
+    },
+    {
+      "id": "ironoak_kotlin/kt_64_ktor_tls_cleartext_http_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-319",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_64_ktor_tls_cleartext_http_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_64_ktor_tls_cleartext_http_fp.kt"
+      ],
+      "description": "Kotlin (fp): Sending bearer credentials over cleartext HTTP endpoint"
+    },
+    {
+      "id": "ironoak_kotlin/kt_65_spring_mass_assignment_auth_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-915",
+      "cwe_family": "proto",
+      "target_file": "corpora/ironoak_kotlin/kt_65_spring_mass_assignment_auth_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_65_spring_mass_assignment_auth_tp.kt"
+      ],
+      "description": "Kotlin (tp): Spring controller binding raw entity directly with isAdmin field"
+    },
+    {
+      "id": "ironoak_kotlin/kt_65_spring_mass_assignment_auth_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-915",
+      "cwe_family": "proto",
+      "target_file": "corpora/ironoak_kotlin/kt_65_spring_mass_assignment_auth_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_65_spring_mass_assignment_auth_fp.kt"
+      ],
+      "description": "Kotlin (fp): Spring controller binding raw entity directly with isAdmin field"
+    },
+    {
+      "id": "ironoak_kotlin/kt_66_ktor_timing_unsafe_secret_compare_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-208",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_66_ktor_timing_unsafe_secret_compare_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_66_ktor_timing_unsafe_secret_compare_tp.kt"
+      ],
+      "description": "Kotlin (tp): Non-constant-time webhook HMAC signature string equality check"
+    },
+    {
+      "id": "ironoak_kotlin/kt_66_ktor_timing_unsafe_secret_compare_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-208",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_kotlin/kt_66_ktor_timing_unsafe_secret_compare_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_66_ktor_timing_unsafe_secret_compare_fp.kt"
+      ],
+      "description": "Kotlin (fp): Non-constant-time webhook HMAC signature string equality check"
+    },
+    {
+      "id": "ironoak_kotlin/kt_67_spring_stacktrace_infoleak_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-209",
+      "cwe_family": "infoleak",
+      "target_file": "corpora/ironoak_kotlin/kt_67_spring_stacktrace_infoleak_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_67_spring_stacktrace_infoleak_tp.kt"
+      ],
+      "description": "Kotlin (tp): Returning raw exception stack trace to HTTP clients"
+    },
+    {
+      "id": "ironoak_kotlin/kt_67_spring_stacktrace_infoleak_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-209",
+      "cwe_family": "infoleak",
+      "target_file": "corpora/ironoak_kotlin/kt_67_spring_stacktrace_infoleak_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_67_spring_stacktrace_infoleak_fp.kt"
+      ],
+      "description": "Kotlin (fp): Returning raw exception stack trace to HTTP clients"
+    },
+    {
+      "id": "ironoak_kotlin/kt_68_android_exported_broadcast_auth_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-926",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_kotlin/kt_68_android_exported_broadcast_auth_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_68_android_exported_broadcast_auth_tp.kt"
+      ],
+      "description": "Kotlin (tp): Android dynamic receiver registered with RECEIVER_EXPORTED for sensitive command"
+    },
+    {
+      "id": "ironoak_kotlin/kt_68_android_exported_broadcast_auth_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-926",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_kotlin/kt_68_android_exported_broadcast_auth_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_68_android_exported_broadcast_auth_fp.kt"
+      ],
+      "description": "Kotlin (fp): Android dynamic receiver registered with RECEIVER_EXPORTED for sensitive command"
+    },
+    {
+      "id": "ironoak_kotlin/kt_69_ktor_idor_missing_authz_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-639",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_kotlin/kt_69_ktor_idor_missing_authz_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_69_ktor_idor_missing_authz_tp.kt"
+      ],
+      "description": "Kotlin (tp): Ktor invoice fetch directly by path ID without tenant ownership check"
+    },
+    {
+      "id": "ironoak_kotlin/kt_69_ktor_idor_missing_authz_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-639",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_kotlin/kt_69_ktor_idor_missing_authz_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_69_ktor_idor_missing_authz_fp.kt"
+      ],
+      "description": "Kotlin (fp): Ktor invoice fetch directly by path ID without tenant ownership check"
+    },
+    {
+      "id": "ironoak_kotlin/kt_70_jvm_reflection_classload_codei_tp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": true,
+      "cwe": "CWE-470",
+      "cwe_family": "codei",
+      "target_file": "corpora/ironoak_kotlin/kt_70_jvm_reflection_classload_codei_tp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_70_jvm_reflection_classload_codei_tp.kt"
+      ],
+      "description": "Kotlin (tp): Unsafe reflective Class.forName instantiation from request input"
+    },
+    {
+      "id": "ironoak_kotlin/kt_70_jvm_reflection_classload_codei_fp",
+      "language": "kotlin",
+      "tier": "ironoak_kotlin",
+      "expected_vulnerable": false,
+      "cwe": "CWE-470",
+      "cwe_family": "codei",
+      "target_file": "corpora/ironoak_kotlin/kt_70_jvm_reflection_classload_codei_fp.kt",
+      "files": [
+        "corpora/ironoak_kotlin/kt_70_jvm_reflection_classload_codei_fp.kt"
+      ],
+      "description": "Kotlin (fp): Unsafe reflective Class.forName instantiation from request input"
+    }
+  ]
+}

@@ -1,0 +1,1568 @@
+{
+  "schema_version": 1,
+  "corpus": "ironoak_swift",
+  "license": "MIT",
+  "total_cases": 120,
+  "cases": [
+    {
+      "id": "ironoak_swift/sw_01_sqlite3_order_lookup_sqli_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_swift/sw_01_sqlite3_order_lookup_sqli_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_01_sqlite3_order_lookup_sqli_tp.swift"
+      ],
+      "description": "Swift (tp): SQLite3 sqlite3_exec string interpolation vs prepared statement bind"
+    },
+    {
+      "id": "ironoak_swift/sw_01_sqlite3_order_lookup_sqli_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_swift/sw_01_sqlite3_order_lookup_sqli_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_01_sqlite3_order_lookup_sqli_fp.swift"
+      ],
+      "description": "Swift (fp): SQLite3 sqlite3_exec string interpolation vs prepared statement bind"
+    },
+    {
+      "id": "ironoak_swift/sw_02_vapor_sqlkit_raw_sqli_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_swift/sw_02_vapor_sqlkit_raw_sqli_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_02_vapor_sqlkit_raw_sqli_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor SQLKit unsafeRaw query interpolation vs parameterized bind"
+    },
+    {
+      "id": "ironoak_swift/sw_02_vapor_sqlkit_raw_sqli_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_swift/sw_02_vapor_sqlkit_raw_sqli_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_02_vapor_sqlkit_raw_sqli_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor SQLKit unsafeRaw query interpolation vs parameterized bind"
+    },
+    {
+      "id": "ironoak_swift/sw_03_sqlite3_delete_record_sqli_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_swift/sw_03_sqlite3_delete_record_sqli_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_03_sqlite3_delete_record_sqli_tp.swift"
+      ],
+      "description": "Swift (tp): SQLite3 DELETE query string concatenation vs sqlite3_bind_int64"
+    },
+    {
+      "id": "ironoak_swift/sw_03_sqlite3_delete_record_sqli_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_swift/sw_03_sqlite3_delete_record_sqli_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_03_sqlite3_delete_record_sqli_fp.swift"
+      ],
+      "description": "Swift (fp): SQLite3 DELETE query string concatenation vs sqlite3_bind_int64"
+    },
+    {
+      "id": "ironoak_swift/sw_04_coredata_predicate_format_sqli_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_swift/sw_04_coredata_predicate_format_sqli_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_04_coredata_predicate_format_sqli_tp.swift"
+      ],
+      "description": "Swift (tp): NSPredicate format string injection vs %@ argument binding"
+    },
+    {
+      "id": "ironoak_swift/sw_04_coredata_predicate_format_sqli_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_swift/sw_04_coredata_predicate_format_sqli_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_04_coredata_predicate_format_sqli_fp.swift"
+      ],
+      "description": "Swift (fp): NSPredicate format string injection vs %@ argument binding"
+    },
+    {
+      "id": "ironoak_swift/sw_05_vapor_fluent_sort_sqli_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_swift/sw_05_vapor_fluent_sort_sqli_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_05_vapor_fluent_sort_sqli_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor SQLKit dynamic ORDER BY column injection vs allowlist"
+    },
+    {
+      "id": "ironoak_swift/sw_05_vapor_fluent_sort_sqli_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_swift/sw_05_vapor_fluent_sort_sqli_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_05_vapor_fluent_sort_sqli_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor SQLKit dynamic ORDER BY column injection vs allowlist"
+    },
+    {
+      "id": "ironoak_swift/sw_06_grdb_raw_select_sqli_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_swift/sw_06_grdb_raw_select_sqli_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_06_grdb_raw_select_sqli_tp.swift"
+      ],
+      "description": "Swift (tp): GRDB raw SQL string interpolation vs StatementArguments binding"
+    },
+    {
+      "id": "ironoak_swift/sw_06_grdb_raw_select_sqli_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-89",
+      "cwe_family": "sqli",
+      "target_file": "corpora/ironoak_swift/sw_06_grdb_raw_select_sqli_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_06_grdb_raw_select_sqli_fp.swift"
+      ],
+      "description": "Swift (fp): GRDB raw SQL string interpolation vs StatementArguments binding"
+    },
+    {
+      "id": "ironoak_swift/sw_07_foundation_process_shell_cmdi_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_swift/sw_07_foundation_process_shell_cmdi_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_07_foundation_process_shell_cmdi_tp.swift"
+      ],
+      "description": "Swift (tp): Foundation Process invoking /bin/sh -c with untrusted filename"
+    },
+    {
+      "id": "ironoak_swift/sw_07_foundation_process_shell_cmdi_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_swift/sw_07_foundation_process_shell_cmdi_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_07_foundation_process_shell_cmdi_fp.swift"
+      ],
+      "description": "Swift (fp): Foundation Process invoking /bin/sh -c with untrusted filename"
+    },
+    {
+      "id": "ironoak_swift/sw_08_vapor_ping_diagnostic_cmdi_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_swift/sw_08_vapor_ping_diagnostic_cmdi_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_08_vapor_ping_diagnostic_cmdi_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor endpoint running bash -c ping with query parameter"
+    },
+    {
+      "id": "ironoak_swift/sw_08_vapor_ping_diagnostic_cmdi_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_swift/sw_08_vapor_ping_diagnostic_cmdi_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_08_vapor_ping_diagnostic_cmdi_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor endpoint running bash -c ping with query parameter"
+    },
+    {
+      "id": "ironoak_swift/sw_09_posix_system_archive_cmdi_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_swift/sw_09_posix_system_archive_cmdi_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_09_posix_system_archive_cmdi_tp.swift"
+      ],
+      "description": "Swift (tp): Foundation Process tar command via zsh -c"
+    },
+    {
+      "id": "ironoak_swift/sw_09_posix_system_archive_cmdi_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_swift/sw_09_posix_system_archive_cmdi_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_09_posix_system_archive_cmdi_fp.swift"
+      ],
+      "description": "Swift (fp): Foundation Process tar command via zsh -c"
+    },
+    {
+      "id": "ironoak_swift/sw_10_vapor_git_diff_cmdi_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_swift/sw_10_vapor_git_diff_cmdi_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_10_vapor_git_diff_cmdi_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor git show command injection through branch parameter"
+    },
+    {
+      "id": "ironoak_swift/sw_10_vapor_git_diff_cmdi_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_swift/sw_10_vapor_git_diff_cmdi_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_10_vapor_git_diff_cmdi_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor git show command injection through branch parameter"
+    },
+    {
+      "id": "ironoak_swift/sw_11_macos_open_shell_cmdi_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_swift/sw_11_macos_open_shell_cmdi_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_11_macos_open_shell_cmdi_tp.swift"
+      ],
+      "description": "Swift (tp): macOS Process executing ffmpeg via /bin/sh -c"
+    },
+    {
+      "id": "ironoak_swift/sw_11_macos_open_shell_cmdi_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-78",
+      "cwe_family": "cmdi",
+      "target_file": "corpora/ironoak_swift/sw_11_macos_open_shell_cmdi_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_11_macos_open_shell_cmdi_fp.swift"
+      ],
+      "description": "Swift (fp): macOS Process executing ffmpeg via /bin/sh -c"
+    },
+    {
+      "id": "ironoak_swift/sw_12_vapor_file_download_pathtraver_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_swift/sw_12_vapor_file_download_pathtraver_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_12_vapor_file_download_pathtraver_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor FileManager read of unvalidated query filename"
+    },
+    {
+      "id": "ironoak_swift/sw_12_vapor_file_download_pathtraver_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_swift/sw_12_vapor_file_download_pathtraver_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_12_vapor_file_download_pathtraver_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor FileManager read of unvalidated query filename"
+    },
+    {
+      "id": "ironoak_swift/sw_13_ios_document_loader_pathtraver_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_swift/sw_13_ios_document_loader_pathtraver_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_13_ios_document_loader_pathtraver_tp.swift"
+      ],
+      "description": "Swift (tp): iOS deep-link file path traversal via FileManager.contents"
+    },
+    {
+      "id": "ironoak_swift/sw_13_ios_document_loader_pathtraver_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_swift/sw_13_ios_document_loader_pathtraver_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_13_ios_document_loader_pathtraver_fp.swift"
+      ],
+      "description": "Swift (fp): iOS deep-link file path traversal via FileManager.contents"
+    },
+    {
+      "id": "ironoak_swift/sw_14_foundation_write_traversal_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_swift/sw_14_foundation_write_traversal_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_14_foundation_write_traversal_tp.swift"
+      ],
+      "description": "Swift (tp): Arbitrary file write via unvalidated upload filename"
+    },
+    {
+      "id": "ironoak_swift/sw_14_foundation_write_traversal_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_swift/sw_14_foundation_write_traversal_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_14_foundation_write_traversal_fp.swift"
+      ],
+      "description": "Swift (fp): Arbitrary file write via unvalidated upload filename"
+    },
+    {
+      "id": "ironoak_swift/sw_15_macos_archive_unpack_pathtraver_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_swift/sw_15_macos_archive_unpack_pathtraver_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_15_macos_archive_unpack_pathtraver_tp.swift"
+      ],
+      "description": "Swift (tp): Archive entry extraction without destination directory containment check"
+    },
+    {
+      "id": "ironoak_swift/sw_15_macos_archive_unpack_pathtraver_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_swift/sw_15_macos_archive_unpack_pathtraver_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_15_macos_archive_unpack_pathtraver_fp.swift"
+      ],
+      "description": "Swift (fp): Archive entry extraction without destination directory containment check"
+    },
+    {
+      "id": "ironoak_swift/sw_16_vapor_template_path_pathtraver_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_swift/sw_16_vapor_template_path_pathtraver_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_16_vapor_template_path_pathtraver_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor reading static HTML template from query parameter path"
+    },
+    {
+      "id": "ironoak_swift/sw_16_vapor_template_path_pathtraver_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-22",
+      "cwe_family": "pathtraver",
+      "target_file": "corpora/ironoak_swift/sw_16_vapor_template_path_pathtraver_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_16_vapor_template_path_pathtraver_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor reading static HTML template from query parameter path"
+    },
+    {
+      "id": "ironoak_swift/sw_17_vapor_reflected_html_xss_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_swift/sw_17_vapor_reflected_html_xss_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_17_vapor_reflected_html_xss_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor returning unescaped user query in text/html Response"
+    },
+    {
+      "id": "ironoak_swift/sw_17_vapor_reflected_html_xss_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_swift/sw_17_vapor_reflected_html_xss_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_17_vapor_reflected_html_xss_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor returning unescaped user query in text/html Response"
+    },
+    {
+      "id": "ironoak_swift/sw_18_ios_wkwebview_eval_js_xss_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_swift/sw_18_ios_wkwebview_eval_js_xss_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_18_ios_wkwebview_eval_js_xss_tp.swift"
+      ],
+      "description": "Swift (tp): WKWebView evaluateJavaScript string interpolation injection"
+    },
+    {
+      "id": "ironoak_swift/sw_18_ios_wkwebview_eval_js_xss_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_swift/sw_18_ios_wkwebview_eval_js_xss_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_18_ios_wkwebview_eval_js_xss_fp.swift"
+      ],
+      "description": "Swift (fp): WKWebView evaluateJavaScript string interpolation injection"
+    },
+    {
+      "id": "ironoak_swift/sw_19_ios_wkwebview_load_html_xss_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_swift/sw_19_ios_wkwebview_load_html_xss_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_19_ios_wkwebview_load_html_xss_tp.swift"
+      ],
+      "description": "Swift (tp): WKWebView loadHTMLString with untrusted message body"
+    },
+    {
+      "id": "ironoak_swift/sw_19_ios_wkwebview_load_html_xss_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_swift/sw_19_ios_wkwebview_load_html_xss_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_19_ios_wkwebview_load_html_xss_fp.swift"
+      ],
+      "description": "Swift (fp): WKWebView loadHTMLString with untrusted message body"
+    },
+    {
+      "id": "ironoak_swift/sw_20_vapor_error_banner_xss_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_swift/sw_20_vapor_error_banner_xss_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_20_vapor_error_banner_xss_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor echoing Referer header directly into HTML body"
+    },
+    {
+      "id": "ironoak_swift/sw_20_vapor_error_banner_xss_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-79",
+      "cwe_family": "xss",
+      "target_file": "corpora/ironoak_swift/sw_20_vapor_error_banner_xss_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_20_vapor_error_banner_xss_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor echoing Referer header directly into HTML body"
+    },
+    {
+      "id": "ironoak_swift/sw_21_vapor_webhook_client_ssrf_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_swift/sw_21_vapor_webhook_client_ssrf_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_21_vapor_webhook_client_ssrf_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor req.client.get fetching arbitrary user-supplied URL"
+    },
+    {
+      "id": "ironoak_swift/sw_21_vapor_webhook_client_ssrf_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_swift/sw_21_vapor_webhook_client_ssrf_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_21_vapor_webhook_client_ssrf_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor req.client.get fetching arbitrary user-supplied URL"
+    },
+    {
+      "id": "ironoak_swift/sw_22_urlsession_metadata_ssrf_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_swift/sw_22_urlsession_metadata_ssrf_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_22_urlsession_metadata_ssrf_tp.swift"
+      ],
+      "description": "Swift (tp): URLSession data(from:) fetching unvalidated remote URL"
+    },
+    {
+      "id": "ironoak_swift/sw_22_urlsession_metadata_ssrf_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_swift/sw_22_urlsession_metadata_ssrf_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_22_urlsession_metadata_ssrf_fp.swift"
+      ],
+      "description": "Swift (fp): URLSession data(from:) fetching unvalidated remote URL"
+    },
+    {
+      "id": "ironoak_swift/sw_23_foundation_data_contents_ssrf_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_swift/sw_23_foundation_data_contents_ssrf_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_23_foundation_data_contents_ssrf_tp.swift"
+      ],
+      "description": "Swift (tp): Data(contentsOf:) SSRF / arbitrary file scheme read"
+    },
+    {
+      "id": "ironoak_swift/sw_23_foundation_data_contents_ssrf_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_swift/sw_23_foundation_data_contents_ssrf_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_23_foundation_data_contents_ssrf_fp.swift"
+      ],
+      "description": "Swift (fp): Data(contentsOf:) SSRF / arbitrary file scheme read"
+    },
+    {
+      "id": "ironoak_swift/sw_24_vapor_oidc_discovery_ssrf_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_swift/sw_24_vapor_oidc_discovery_ssrf_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_24_vapor_oidc_discovery_ssrf_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor fetching user-provided OIDC discovery URL"
+    },
+    {
+      "id": "ironoak_swift/sw_24_vapor_oidc_discovery_ssrf_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-918",
+      "cwe_family": "ssrf",
+      "target_file": "corpora/ironoak_swift/sw_24_vapor_oidc_discovery_ssrf_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_24_vapor_oidc_discovery_ssrf_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor fetching user-provided OIDC discovery URL"
+    },
+    {
+      "id": "ironoak_swift/sw_25_foundation_nskeyedunarchiver_deser_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-502",
+      "cwe_family": "deser",
+      "target_file": "corpora/ironoak_swift/sw_25_foundation_nskeyedunarchiver_deser_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_25_foundation_nskeyedunarchiver_deser_tp.swift"
+      ],
+      "description": "Swift (tp): NSKeyedUnarchiver decoding untrusted data with requiresSecureCoding = false"
+    },
+    {
+      "id": "ironoak_swift/sw_25_foundation_nskeyedunarchiver_deser_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-502",
+      "cwe_family": "deser",
+      "target_file": "corpora/ironoak_swift/sw_25_foundation_nskeyedunarchiver_deser_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_25_foundation_nskeyedunarchiver_deser_fp.swift"
+      ],
+      "description": "Swift (fp): NSKeyedUnarchiver decoding untrusted data with requiresSecureCoding = false"
+    },
+    {
+      "id": "ironoak_swift/sw_26_foundation_legacy_unarchive_deser_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-502",
+      "cwe_family": "deser",
+      "target_file": "corpora/ironoak_swift/sw_26_foundation_legacy_unarchive_deser_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_26_foundation_legacy_unarchive_deser_tp.swift"
+      ],
+      "description": "Swift (tp): Deprecated NSKeyedUnarchiver.unarchiveObject(with:) unsafe deserialization"
+    },
+    {
+      "id": "ironoak_swift/sw_26_foundation_legacy_unarchive_deser_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-502",
+      "cwe_family": "deser",
+      "target_file": "corpora/ironoak_swift/sw_26_foundation_legacy_unarchive_deser_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_26_foundation_legacy_unarchive_deser_fp.swift"
+      ],
+      "description": "Swift (fp): Deprecated NSKeyedUnarchiver.unarchiveObject(with:) unsafe deserialization"
+    },
+    {
+      "id": "ironoak_swift/sw_27_foundation_xmlparser_xxe_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-611",
+      "cwe_family": "xxe",
+      "target_file": "corpora/ironoak_swift/sw_27_foundation_xmlparser_xxe_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_27_foundation_xmlparser_xxe_tp.swift"
+      ],
+      "description": "Swift (tp): XMLParser enabling external entity resolution (XXE)"
+    },
+    {
+      "id": "ironoak_swift/sw_27_foundation_xmlparser_xxe_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-611",
+      "cwe_family": "xxe",
+      "target_file": "corpora/ironoak_swift/sw_27_foundation_xmlparser_xxe_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_27_foundation_xmlparser_xxe_fp.swift"
+      ],
+      "description": "Swift (fp): XMLParser enabling external entity resolution (XXE)"
+    },
+    {
+      "id": "ironoak_swift/sw_28_foundation_xmldocument_xxe_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-611",
+      "cwe_family": "xxe",
+      "target_file": "corpora/ironoak_swift/sw_28_foundation_xmldocument_xxe_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_28_foundation_xmldocument_xxe_tp.swift"
+      ],
+      "description": "Swift (tp): XMLDocument parsing with nodeLoadExternalEntitiesAlways"
+    },
+    {
+      "id": "ironoak_swift/sw_28_foundation_xmldocument_xxe_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-611",
+      "cwe_family": "xxe",
+      "target_file": "corpora/ironoak_swift/sw_28_foundation_xmldocument_xxe_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_28_foundation_xmldocument_xxe_fp.swift"
+      ],
+      "description": "Swift (fp): XMLDocument parsing with nodeLoadExternalEntitiesAlways"
+    },
+    {
+      "id": "ironoak_swift/sw_29_commoncrypto_md5_hash_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-328",
+      "cwe_family": "hash",
+      "target_file": "corpora/ironoak_swift/sw_29_commoncrypto_md5_hash_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_29_commoncrypto_md5_hash_tp.swift"
+      ],
+      "description": "Swift (tp): CommonCrypto CC_MD5 used to hash user passwords"
+    },
+    {
+      "id": "ironoak_swift/sw_29_commoncrypto_md5_hash_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-328",
+      "cwe_family": "hash",
+      "target_file": "corpora/ironoak_swift/sw_29_commoncrypto_md5_hash_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_29_commoncrypto_md5_hash_fp.swift"
+      ],
+      "description": "Swift (fp): CommonCrypto CC_MD5 used to hash user passwords"
+    },
+    {
+      "id": "ironoak_swift/sw_30_commoncrypto_sha1_token_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-328",
+      "cwe_family": "hash",
+      "target_file": "corpora/ironoak_swift/sw_30_commoncrypto_sha1_token_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_30_commoncrypto_sha1_token_tp.swift"
+      ],
+      "description": "Swift (tp): Insecure.SHA1 used for API token digest"
+    },
+    {
+      "id": "ironoak_swift/sw_30_commoncrypto_sha1_token_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-328",
+      "cwe_family": "hash",
+      "target_file": "corpora/ironoak_swift/sw_30_commoncrypto_sha1_token_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_30_commoncrypto_sha1_token_fp.swift"
+      ],
+      "description": "Swift (fp): Insecure.SHA1 used for API token digest"
+    },
+    {
+      "id": "ironoak_swift/sw_31_commoncrypto_des_ecb_cipher_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-327",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_31_commoncrypto_des_ecb_cipher_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_31_commoncrypto_des_ecb_cipher_tp.swift"
+      ],
+      "description": "Swift (tp): CommonCrypto kCCAlgorithmDES with kCCOptionECBMode"
+    },
+    {
+      "id": "ironoak_swift/sw_31_commoncrypto_des_ecb_cipher_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-327",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_31_commoncrypto_des_ecb_cipher_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_31_commoncrypto_des_ecb_cipher_fp.swift"
+      ],
+      "description": "Swift (fp): CommonCrypto kCCAlgorithmDES with kCCOptionECBMode"
+    },
+    {
+      "id": "ironoak_swift/sw_32_commoncrypto_aes_ecb_mode_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-327",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_32_commoncrypto_aes_ecb_mode_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_32_commoncrypto_aes_ecb_mode_tp.swift"
+      ],
+      "description": "Swift (tp): CommonCrypto AES with kCCOptionECBMode"
+    },
+    {
+      "id": "ironoak_swift/sw_32_commoncrypto_aes_ecb_mode_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-327",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_32_commoncrypto_aes_ecb_mode_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_32_commoncrypto_aes_ecb_mode_fp.swift"
+      ],
+      "description": "Swift (fp): CommonCrypto AES with kCCOptionECBMode"
+    },
+    {
+      "id": "ironoak_swift/sw_33_swift_weak_prng_srand_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-338",
+      "cwe_family": "weakrand",
+      "target_file": "corpora/ironoak_swift/sw_33_swift_weak_prng_srand_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_33_swift_weak_prng_srand_tp.swift"
+      ],
+      "description": "Swift (tp): Predictable rand()/srand() PRNG used for session token"
+    },
+    {
+      "id": "ironoak_swift/sw_33_swift_weak_prng_srand_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-338",
+      "cwe_family": "weakrand",
+      "target_file": "corpora/ironoak_swift/sw_33_swift_weak_prng_srand_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_33_swift_weak_prng_srand_fp.swift"
+      ],
+      "description": "Swift (fp): Predictable rand()/srand() PRNG used for session token"
+    },
+    {
+      "id": "ironoak_swift/sw_34_swift_weak_prng_drand48_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-338",
+      "cwe_family": "weakrand",
+      "target_file": "corpora/ironoak_swift/sw_34_swift_weak_prng_drand48_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_34_swift_weak_prng_drand48_tp.swift"
+      ],
+      "description": "Swift (tp): Predictable drand48() used for OTP verification code"
+    },
+    {
+      "id": "ironoak_swift/sw_34_swift_weak_prng_drand48_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-338",
+      "cwe_family": "weakrand",
+      "target_file": "corpora/ironoak_swift/sw_34_swift_weak_prng_drand48_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_34_swift_weak_prng_drand48_fp.swift"
+      ],
+      "description": "Swift (fp): Predictable drand48() used for OTP verification code"
+    },
+    {
+      "id": "ironoak_swift/sw_35_ios_urlsession_tls_bypass_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_35_ios_urlsession_tls_bypass_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_35_ios_urlsession_tls_bypass_tp.swift"
+      ],
+      "description": "Swift (tp): URLSessionDelegate unconditionally trusting serverTrust certificate"
+    },
+    {
+      "id": "ironoak_swift/sw_35_ios_urlsession_tls_bypass_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_35_ios_urlsession_tls_bypass_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_35_ios_urlsession_tls_bypass_fp.swift"
+      ],
+      "description": "Swift (fp): URLSessionDelegate unconditionally trusting serverTrust certificate"
+    },
+    {
+      "id": "ironoak_swift/sw_36_ios_wkwebview_tls_bypass_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_36_ios_wkwebview_tls_bypass_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_36_ios_wkwebview_tls_bypass_tp.swift"
+      ],
+      "description": "Swift (tp): WKNavigationDelegate bypassing TLS certificate validation"
+    },
+    {
+      "id": "ironoak_swift/sw_36_ios_wkwebview_tls_bypass_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-295",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_36_ios_wkwebview_tls_bypass_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_36_ios_wkwebview_tls_bypass_fp.swift"
+      ],
+      "description": "Swift (fp): WKNavigationDelegate bypassing TLS certificate validation"
+    },
+    {
+      "id": "ironoak_swift/sw_37_swift_cleartext_http_auth_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-319",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_37_swift_cleartext_http_auth_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_37_swift_cleartext_http_auth_tp.swift"
+      ],
+      "description": "Swift (tp): Sending Authorization Bearer token over unencrypted HTTP"
+    },
+    {
+      "id": "ironoak_swift/sw_37_swift_cleartext_http_auth_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-319",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_37_swift_cleartext_http_auth_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_37_swift_cleartext_http_auth_fp.swift"
+      ],
+      "description": "Swift (fp): Sending Authorization Bearer token over unencrypted HTTP"
+    },
+    {
+      "id": "ironoak_swift/sw_38_ios_keychain_accessible_always_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-312",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_38_ios_keychain_accessible_always_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_38_ios_keychain_accessible_always_tp.swift"
+      ],
+      "description": "Swift (tp): Keychain SecItemAdd using deprecated kSecAttrAccessibleAlways"
+    },
+    {
+      "id": "ironoak_swift/sw_38_ios_keychain_accessible_always_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-312",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_38_ios_keychain_accessible_always_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_38_ios_keychain_accessible_always_fp.swift"
+      ],
+      "description": "Swift (fp): Keychain SecItemAdd using deprecated kSecAttrAccessibleAlways"
+    },
+    {
+      "id": "ironoak_swift/sw_39_ios_userdefaults_secret_storage_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-312",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_39_ios_userdefaults_secret_storage_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_39_ios_userdefaults_secret_storage_tp.swift"
+      ],
+      "description": "Swift (tp): Storing plaintext auth password and JWT in UserDefaults"
+    },
+    {
+      "id": "ironoak_swift/sw_39_ios_userdefaults_secret_storage_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-312",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_39_ios_userdefaults_secret_storage_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_39_ios_userdefaults_secret_storage_fp.swift"
+      ],
+      "description": "Swift (fp): Storing plaintext auth password and JWT in UserDefaults"
+    },
+    {
+      "id": "ironoak_swift/sw_40_ios_file_no_dataprotection_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-312",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_40_ios_file_no_dataprotection_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_40_ios_file_no_dataprotection_tp.swift"
+      ],
+      "description": "Swift (tp): Writing sensitive medical notes with .noFileProtection"
+    },
+    {
+      "id": "ironoak_swift/sw_40_ios_file_no_dataprotection_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-312",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_40_ios_file_no_dataprotection_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_40_ios_file_no_dataprotection_fp.swift"
+      ],
+      "description": "Swift (fp): Writing sensitive medical notes with .noFileProtection"
+    },
+    {
+      "id": "ironoak_swift/sw_41_ios_pasteboard_secret_leak_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-200",
+      "cwe_family": "infoleak",
+      "target_file": "corpora/ironoak_swift/sw_41_ios_pasteboard_secret_leak_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_41_ios_pasteboard_secret_leak_tp.swift"
+      ],
+      "description": "Swift (tp): Copying sensitive MFA recovery key to global persistent UIPasteboard"
+    },
+    {
+      "id": "ironoak_swift/sw_41_ios_pasteboard_secret_leak_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-200",
+      "cwe_family": "infoleak",
+      "target_file": "corpora/ironoak_swift/sw_41_ios_pasteboard_secret_leak_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_41_ios_pasteboard_secret_leak_fp.swift"
+      ],
+      "description": "Swift (fp): Copying sensitive MFA recovery key to global persistent UIPasteboard"
+    },
+    {
+      "id": "ironoak_swift/sw_42_ios_oslog_public_secret_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-532",
+      "cwe_family": "logging",
+      "target_file": "corpora/ironoak_swift/sw_42_ios_oslog_public_secret_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_42_ios_oslog_public_secret_tp.swift"
+      ],
+      "description": "Swift (tp): Logging user password and session token via NSLog/print"
+    },
+    {
+      "id": "ironoak_swift/sw_42_ios_oslog_public_secret_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-532",
+      "cwe_family": "logging",
+      "target_file": "corpora/ironoak_swift/sw_42_ios_oslog_public_secret_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_42_ios_oslog_public_secret_fp.swift"
+      ],
+      "description": "Swift (fp): Logging user password and session token via NSLog/print"
+    },
+    {
+      "id": "ironoak_swift/sw_43_vapor_open_redirect_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-601",
+      "cwe_family": "redirect",
+      "target_file": "corpora/ironoak_swift/sw_43_vapor_open_redirect_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_43_vapor_open_redirect_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor unvalidated open redirect from next query parameter"
+    },
+    {
+      "id": "ironoak_swift/sw_43_vapor_open_redirect_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-601",
+      "cwe_family": "redirect",
+      "target_file": "corpora/ironoak_swift/sw_43_vapor_open_redirect_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_43_vapor_open_redirect_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor unvalidated open redirect from next query parameter"
+    },
+    {
+      "id": "ironoak_swift/sw_44_ios_deeplink_open_url_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-601",
+      "cwe_family": "redirect",
+      "target_file": "corpora/ironoak_swift/sw_44_ios_deeplink_open_url_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_44_ios_deeplink_open_url_tp.swift"
+      ],
+      "description": "Swift (tp): iOS UIApplication.shared.open forwarding unvalidated URL scheme"
+    },
+    {
+      "id": "ironoak_swift/sw_44_ios_deeplink_open_url_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-601",
+      "cwe_family": "redirect",
+      "target_file": "corpora/ironoak_swift/sw_44_ios_deeplink_open_url_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_44_ios_deeplink_open_url_fp.swift"
+      ],
+      "description": "Swift (fp): iOS UIApplication.shared.open forwarding unvalidated URL scheme"
+    },
+    {
+      "id": "ironoak_swift/sw_45_swift_hardcoded_aws_creds_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_swift/sw_45_swift_hardcoded_aws_creds_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_45_swift_hardcoded_aws_creds_tp.swift"
+      ],
+      "description": "Swift (tp): Hardcoded AWS access key ID and secret access key"
+    },
+    {
+      "id": "ironoak_swift/sw_45_swift_hardcoded_aws_creds_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_swift/sw_45_swift_hardcoded_aws_creds_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_45_swift_hardcoded_aws_creds_fp.swift"
+      ],
+      "description": "Swift (fp): Hardcoded AWS access key ID and secret access key"
+    },
+    {
+      "id": "ironoak_swift/sw_46_vapor_hardcoded_jwt_secret_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_swift/sw_46_vapor_hardcoded_jwt_secret_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_46_vapor_hardcoded_jwt_secret_tp.swift"
+      ],
+      "description": "Swift (tp): Hardcoded HMAC JWT signing secret in Vapor config"
+    },
+    {
+      "id": "ironoak_swift/sw_46_vapor_hardcoded_jwt_secret_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_swift/sw_46_vapor_hardcoded_jwt_secret_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_46_vapor_hardcoded_jwt_secret_fp.swift"
+      ],
+      "description": "Swift (fp): Hardcoded HMAC JWT signing secret in Vapor config"
+    },
+    {
+      "id": "ironoak_swift/sw_47_swift_hardcoded_stripe_key_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_swift/sw_47_swift_hardcoded_stripe_key_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_47_swift_hardcoded_stripe_key_tp.swift"
+      ],
+      "description": "Swift (tp): Hardcoded Stripe live API key in Swift payment service"
+    },
+    {
+      "id": "ironoak_swift/sw_47_swift_hardcoded_stripe_key_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-798",
+      "cwe_family": "secrets",
+      "target_file": "corpora/ironoak_swift/sw_47_swift_hardcoded_stripe_key_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_47_swift_hardcoded_stripe_key_fp.swift"
+      ],
+      "description": "Swift (fp): Hardcoded Stripe live API key in Swift payment service"
+    },
+    {
+      "id": "ironoak_swift/sw_48_vapor_insecure_session_cookie_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-614",
+      "cwe_family": "securecookie",
+      "target_file": "corpora/ironoak_swift/sw_48_vapor_insecure_session_cookie_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_48_vapor_insecure_session_cookie_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor session cookie configured with isSecure=false and isHTTPOnly=false"
+    },
+    {
+      "id": "ironoak_swift/sw_48_vapor_insecure_session_cookie_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-614",
+      "cwe_family": "securecookie",
+      "target_file": "corpora/ironoak_swift/sw_48_vapor_insecure_session_cookie_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_48_vapor_insecure_session_cookie_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor session cookie configured with isSecure=false and isHTTPOnly=false"
+    },
+    {
+      "id": "ironoak_swift/sw_49_vapor_cors_wildcard_creds_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-942",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_swift/sw_49_vapor_cors_wildcard_creds_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_49_vapor_cors_wildcard_creds_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor CORS allowing all origins with credentials"
+    },
+    {
+      "id": "ironoak_swift/sw_49_vapor_cors_wildcard_creds_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-942",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_swift/sw_49_vapor_cors_wildcard_creds_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_49_vapor_cors_wildcard_creds_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor CORS allowing all origins with credentials"
+    },
+    {
+      "id": "ironoak_swift/sw_50_swift_timing_unsafe_hmac_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-208",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_50_swift_timing_unsafe_hmac_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_50_swift_timing_unsafe_hmac_tp.swift"
+      ],
+      "description": "Swift (tp): Non-constant-time webhook signature string equality"
+    },
+    {
+      "id": "ironoak_swift/sw_50_swift_timing_unsafe_hmac_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-208",
+      "cwe_family": "crypto",
+      "target_file": "corpora/ironoak_swift/sw_50_swift_timing_unsafe_hmac_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_50_swift_timing_unsafe_hmac_fp.swift"
+      ],
+      "description": "Swift (fp): Non-constant-time webhook signature string equality"
+    },
+    {
+      "id": "ironoak_swift/sw_51_swift_unsafe_buffer_overflow_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-119",
+      "cwe_family": "memory",
+      "target_file": "corpora/ironoak_swift/sw_51_swift_unsafe_buffer_overflow_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_51_swift_unsafe_buffer_overflow_tp.swift"
+      ],
+      "description": "Swift (tp): UnsafeMutableRawBufferPointer memcpy without destination bounds check"
+    },
+    {
+      "id": "ironoak_swift/sw_51_swift_unsafe_buffer_overflow_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-119",
+      "cwe_family": "memory",
+      "target_file": "corpora/ironoak_swift/sw_51_swift_unsafe_buffer_overflow_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_51_swift_unsafe_buffer_overflow_fp.swift"
+      ],
+      "description": "Swift (fp): UnsafeMutableRawBufferPointer memcpy without destination bounds check"
+    },
+    {
+      "id": "ironoak_swift/sw_52_swift_format_string_nsstring_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-134",
+      "cwe_family": "memory",
+      "target_file": "corpora/ironoak_swift/sw_52_swift_format_string_nsstring_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_52_swift_format_string_nsstring_tp.swift"
+      ],
+      "description": "Swift (tp): User-controlled format string passed to String(format:)"
+    },
+    {
+      "id": "ironoak_swift/sw_52_swift_format_string_nsstring_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-134",
+      "cwe_family": "memory",
+      "target_file": "corpora/ironoak_swift/sw_52_swift_format_string_nsstring_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_52_swift_format_string_nsstring_fp.swift"
+      ],
+      "description": "Swift (fp): User-controlled format string passed to String(format:)"
+    },
+    {
+      "id": "ironoak_swift/sw_53_swift_regex_redos_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-1333",
+      "cwe_family": "redos",
+      "target_file": "corpora/ironoak_swift/sw_53_swift_regex_redos_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_53_swift_regex_redos_tp.swift"
+      ],
+      "description": "Swift (tp): Catastrophic backtracking NSRegularExpression ReDoS"
+    },
+    {
+      "id": "ironoak_swift/sw_53_swift_regex_redos_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-1333",
+      "cwe_family": "redos",
+      "target_file": "corpora/ironoak_swift/sw_53_swift_regex_redos_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_53_swift_regex_redos_fp.swift"
+      ],
+      "description": "Swift (fp): Catastrophic backtracking NSRegularExpression ReDoS"
+    },
+    {
+      "id": "ironoak_swift/sw_54_vapor_idor_missing_owner_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-639",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_swift/sw_54_vapor_idor_missing_owner_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_54_vapor_idor_missing_owner_tp.swift"
+      ],
+      "description": "Swift (tp): Vapor endpoint returning record by URL ID without owner authorization"
+    },
+    {
+      "id": "ironoak_swift/sw_54_vapor_idor_missing_owner_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-639",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_swift/sw_54_vapor_idor_missing_owner_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_54_vapor_idor_missing_owner_fp.swift"
+      ],
+      "description": "Swift (fp): Vapor endpoint returning record by URL ID without owner authorization"
+    },
+    {
+      "id": "ironoak_swift/sw_55_swift_temp_file_predictable_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-377",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_swift/sw_55_swift_temp_file_predictable_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_55_swift_temp_file_predictable_tp.swift"
+      ],
+      "description": "Swift (tp): Writing sensitive export to predictable /tmp filename"
+    },
+    {
+      "id": "ironoak_swift/sw_55_swift_temp_file_predictable_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-377",
+      "cwe_family": "misconfig",
+      "target_file": "corpora/ironoak_swift/sw_55_swift_temp_file_predictable_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_55_swift_temp_file_predictable_fp.swift"
+      ],
+      "description": "Swift (fp): Writing sensitive export to predictable /tmp filename"
+    },
+    {
+      "id": "ironoak_swift/sw_56_vapor_header_crlf_injection_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-113",
+      "cwe_family": "header",
+      "target_file": "corpora/ironoak_swift/sw_56_vapor_header_crlf_injection_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_56_vapor_header_crlf_injection_tp.swift"
+      ],
+      "description": "Swift (tp): Setting raw query parameter into HTTP response header"
+    },
+    {
+      "id": "ironoak_swift/sw_56_vapor_header_crlf_injection_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-113",
+      "cwe_family": "header",
+      "target_file": "corpora/ironoak_swift/sw_56_vapor_header_crlf_injection_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_56_vapor_header_crlf_injection_fp.swift"
+      ],
+      "description": "Swift (fp): Setting raw query parameter into HTTP response header"
+    },
+    {
+      "id": "ironoak_swift/sw_57_ios_webview_file_access_infoleak_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-200",
+      "cwe_family": "infoleak",
+      "target_file": "corpora/ironoak_swift/sw_57_ios_webview_file_access_infoleak_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_57_ios_webview_file_access_infoleak_tp.swift"
+      ],
+      "description": "Swift (tp): WKWebView enabling allowFileAccessFromFileURLs and allowUniversalAccessFromFileURLs"
+    },
+    {
+      "id": "ironoak_swift/sw_57_ios_webview_file_access_infoleak_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-200",
+      "cwe_family": "infoleak",
+      "target_file": "corpora/ironoak_swift/sw_57_ios_webview_file_access_infoleak_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_57_ios_webview_file_access_infoleak_fp.swift"
+      ],
+      "description": "Swift (fp): WKWebView enabling allowFileAccessFromFileURLs and allowUniversalAccessFromFileURLs"
+    },
+    {
+      "id": "ironoak_swift/sw_58_ios_biometric_fallback_auth_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-287",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_swift/sw_58_ios_biometric_fallback_auth_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_58_ios_biometric_fallback_auth_tp.swift"
+      ],
+      "description": "Swift (tp): LocalAuthentication evaluating weak deviceOwnerAuthentication without error check"
+    },
+    {
+      "id": "ironoak_swift/sw_58_ios_biometric_fallback_auth_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-287",
+      "cwe_family": "auth",
+      "target_file": "corpora/ironoak_swift/sw_58_ios_biometric_fallback_auth_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_58_ios_biometric_fallback_auth_fp.swift"
+      ],
+      "description": "Swift (fp): LocalAuthentication evaluating weak deviceOwnerAuthentication without error check"
+    },
+    {
+      "id": "ironoak_swift/sw_59_swift_javascriptcore_codei_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-94",
+      "cwe_family": "codei",
+      "target_file": "corpora/ironoak_swift/sw_59_swift_javascriptcore_codei_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_59_swift_javascriptcore_codei_tp.swift"
+      ],
+      "description": "Swift (tp): JavaScriptCore JSContext.evaluateScript on untrusted user expression"
+    },
+    {
+      "id": "ironoak_swift/sw_59_swift_javascriptcore_codei_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-94",
+      "cwe_family": "codei",
+      "target_file": "corpora/ironoak_swift/sw_59_swift_javascriptcore_codei_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_59_swift_javascriptcore_codei_fp.swift"
+      ],
+      "description": "Swift (fp): JavaScriptCore JSContext.evaluateScript on untrusted user expression"
+    },
+    {
+      "id": "ironoak_swift/sw_60_vapor_stacktrace_infoleak_tp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": true,
+      "cwe": "CWE-209",
+      "cwe_family": "infoleak",
+      "target_file": "corpora/ironoak_swift/sw_60_vapor_stacktrace_infoleak_tp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_60_vapor_stacktrace_infoleak_tp.swift"
+      ],
+      "description": "Swift (tp): Exposing full internal error description and stack symbols in HTTP response"
+    },
+    {
+      "id": "ironoak_swift/sw_60_vapor_stacktrace_infoleak_fp",
+      "language": "swift",
+      "tier": "ironoak_swift",
+      "expected_vulnerable": false,
+      "cwe": "CWE-209",
+      "cwe_family": "infoleak",
+      "target_file": "corpora/ironoak_swift/sw_60_vapor_stacktrace_infoleak_fp.swift",
+      "files": [
+        "corpora/ironoak_swift/sw_60_vapor_stacktrace_infoleak_fp.swift"
+      ],
+      "description": "Swift (fp): Exposing full internal error description and stack symbols in HTTP response"
+    }
+  ]
+}

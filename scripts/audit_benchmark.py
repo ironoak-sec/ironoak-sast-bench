@@ -47,7 +47,7 @@ def audit() -> int:
     print(f"[PASS] 1. Corpus integrity: unique IDs, all files exist, all {len(by_lang)} languages have TP & TN")
 
     # 2. Structural Uniqueness Gate on authored suites
-    for track in ("ironoak_polyglot", "ironoak_challenge"):
+    for track in ("ironoak_polyglot", "ironoak_challenge", "ironoak_kotlin", "ironoak_swift", "ironoak_dockerfile"):
         t_cases = [c for c in cases if c["track"] == track]
         per_lang_raw: dict[str, int] = Counter()
         per_lang_norm: dict[str, set[str]] = defaultdict(set)
@@ -144,11 +144,11 @@ def audit() -> int:
                 for k in by_f
                 if "benchproctor/Benchmarks/standalone/" in k
             }
-            expected_bp = {"bash", "c", "cpp", "go", "java", "javascript", "php", "python", "rust", "typescript"}
+            expected_bp = {"bash", "c", "cpp", "go", "java", "javascript", "php", "python", "ruby", "rust", "typescript"}
             if expected_bp - langs_hit:
                 failures.append(f"Batou missed BenchProctor languages: {sorted(expected_bp - langs_hit)}")
             else:
-                print("[PASS] 5c. Batou covered all 10/10 BenchProctor languages")
+                print("[PASS] 5c. Batou covered all 11/11 BenchProctor languages")
 
         sg = raw_dir / "semgrep_default.sarif"
         if sg.exists():
@@ -157,12 +157,13 @@ def audit() -> int:
             has_kics_hcl = any("prepared/kics_hcl/" in k for k in by_f)
             has_kics_json = any("prepared/kics_json/" in k for k in by_f)
             has_kics_yaml = any("prepared/kics_yaml/" in k for k in by_f)
-            if not (has_juliet and has_kics_hcl and has_kics_json and has_kics_yaml):
+            has_kics_df = any("prepared/kics_dockerfile/" in k for k in by_f)
+            if not (has_juliet and has_kics_hcl and has_kics_json and has_kics_yaml and has_kics_df):
                 failures.append(
-                    f"Semgrep missed gitignored external suites (juliet={has_juliet}, kics_hcl={has_kics_hcl}, kics_json={has_kics_json}, kics_yaml={has_kics_yaml})"
+                    f"Semgrep missed gitignored external suites (juliet={has_juliet}, kics_hcl={has_kics_hcl}, kics_json={has_kics_json}, kics_yaml={has_kics_yaml}, kics_df={has_kics_df})"
                 )
             else:
-                print("[PASS] 5d. Semgrep scanned gitignored external suites (juliet_csharp, kics_hcl, kics_json, kics_yaml verified)")
+                print("[PASS] 5d. Semgrep scanned gitignored external suites (juliet_csharp, kics_hcl, kics_json, kics_yaml, kics_dockerfile verified)")
 
     if failures:
         print("\n=== ANTI-CHEAT AUDIT FAILED ===")

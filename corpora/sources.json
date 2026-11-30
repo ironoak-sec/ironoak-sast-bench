@@ -13,7 +13,28 @@
       "kind": "in_repo",
       "license": "MIT",
       "path": "corpora/ironoak_polyglot",
-      "description": "Large balanced TP/FP SAST corpora ensuring deep coverage across all 18 built-in Ironoak languages (TypeScript, Go, JS, Rust, PHP-only, Bash, HCL, SQL, HTML, JSON, TOML, Assembly)."
+      "description": "Large balanced TP/FP SAST corpora ensuring deep coverage across non-Java/Py/C Ironoak languages (TypeScript, Go, PHP-only, Bash, HCL, SQL, HTML, JSON, TOML, Assembly)."
+    },
+    {
+      "id": "ironoak-kotlin",
+      "kind": "in_repo",
+      "license": "MIT",
+      "path": "corpora/ironoak_kotlin",
+      "description": "140 strictly unique Kotlin TP/FP cases (70/70) across Ktor, Spring Boot, JDBC/Exposed, Android, and Core JVM, syntax-verified by kotlinc and Ironoak."
+    },
+    {
+      "id": "ironoak-swift",
+      "kind": "in_repo",
+      "license": "MIT",
+      "path": "corpora/ironoak_swift",
+      "description": "120 strictly unique Swift TP/FP cases (60/60) across Vapor/SQLKit, Foundation/POSIX, iOS UIKit/WebKit/Keychain, and CryptoKit/CommonCrypto, syntax-verified by swiftc -parse and Ironoak."
+    },
+    {
+      "id": "ironoak-dockerfile",
+      "kind": "in_repo",
+      "license": "MIT",
+      "path": "corpora/ironoak_dockerfile",
+      "description": "24 strictly unique Dockerfile TP/FP cases (12/12) covering container secrets, TLS bypass, curl|sh supply-chain risks, sudo NOPASSWD, chmod 777, and multi-stage secret leaks."
     },
     {
       "id": "castle-c250",
@@ -40,7 +61,7 @@
       "commit": "0887c7d1e8807e849c24dd6af8fd7210b6c16a2f",
       "license": "Apache-2.0",
       "path": "corpora/external/benchproctor",
-      "description": "BenchProctor 2026.11.22.1 curated multi-framework SAST benchmark (14,012 standalone cases across 10 Ironoak languages and 21 framework targets: Spring, Jakarta, Django, FastAPI, Flask, Express, Koa, NestJS, Gin, net/http, Axum, Actix-web, Laravel, Symfony, C++ httplib, C, Bash)."
+      "description": "BenchProctor 2026.11.22.1 curated multi-framework SAST benchmark (15,372 standalone cases across 11 Ironoak languages and 25 framework targets: Spring, Jakarta, Django, FastAPI, Flask, Express, Koa, NestJS, Gin, net/http, Axum, Actix-web, Laravel, Symfony, Rails, Sinatra, C++ httplib, C, Bash)."
     },
     {
       "id": "owasp-benchmark-python",
@@ -95,7 +116,7 @@
       "license": "Apache-2.0",
       "path": "corpora/external/kics",
       "sparse_paths": ["assets/queries"],
-      "description": "Checkmarx KICS IaC security query test suite: real positive/negative Terraform/HCL (AWS/GCP/Azure/K8s/Alicloud/GitHub) and JSON (CloudFormation/ARM/OpenAPI/K8s) pairs with CWE metadata."
+      "description": "Checkmarx KICS IaC security query test suite: real positive/negative Terraform/HCL, JSON (CloudFormation/ARM/OpenAPI/K8s), YAML (CloudFormation/K8s/Ansible/Compose/CI), and Dockerfile pairs with CWE metadata."
     },
     {
       "id": "rustsec-advisory-db",

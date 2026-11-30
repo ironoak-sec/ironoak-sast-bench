@@ -592,7 +592,8 @@ def build_kics_suites() -> None:
     hcl_out = PREP / "kics_hcl"
     json_out = PREP / "kics_json"
     yaml_out = PREP / "kics_yaml"
-    for d in (hcl_out, json_out, yaml_out):
+    docker_out = PREP / "kics_dockerfile"
+    for d in (hcl_out, json_out, yaml_out, docker_out):
         if d.exists():
             shutil.rmtree(d)
         d.mkdir(parents=True, exist_ok=True)
@@ -600,6 +601,7 @@ def build_kics_suites() -> None:
     hcl_cases: list[dict[str, Any]] = []
     json_cases: list[dict[str, Any]] = []
     yaml_cases: list[dict[str, Any]] = []
+    docker_cases: list[dict[str, Any]] = []
 
     for meta_p in sorted(kics_q.rglob("metadata.json")):
         qdir = meta_p.parent
@@ -694,12 +696,44 @@ def build_kics_suites() -> None:
                     "description": f"KICS YAML {platform}/{provider} ({tag}): {qname}",
                 })
 
+        # 9. Dockerfile (named `<case_dir>/Dockerfile` for universal scanner discovery)
+        if platform == "dockerfile":
+            pos_d = sorted(
+                p for p in tdir.iterdir()
+                if p.is_file() and p.name.startswith("positive") and not p.name.endswith(".json")
+            )
+            neg_d = sorted(
+                p for p in tdir.iterdir()
+                if p.is_file() and p.name.startswith("negative") and not p.name.endswith(".json")
+            )
+            dk = min(len(pos_d), len(neg_d))
+            for idx in range(dk):
+                for src, is_vuln, tag in ((pos_d[idx], True, "tp"), (neg_d[idx], False, "fp")):
+                    case_slug = f"{slug_base}_{idx+1:02d}_{tag}"
+                    dst = docker_out / case_slug / "Dockerfile"
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy2(src, dst)
+                    rel = dst.relative_to(ROOT).as_posix()
+                    docker_cases.append({
+                        "id": f"kics_dockerfile/{case_slug}",
+                        "language": "dockerfile",
+                        "tier": "kics_dockerfile",
+                        "expected_vulnerable": is_vuln,
+                        "cwe": f"CWE-{cwe_num}",
+                        "cwe_family": "",
+                        "target_file": rel,
+                        "files": [rel],
+                        "description": f"KICS Dockerfile ({tag}): {qname}",
+                    })
+
     write_manifest(hcl_out, "kics_hcl", "Apache-2.0", hcl_cases)
     write_manifest(json_out, "kics_json", "Apache-2.0", json_cases)
     write_manifest(yaml_out, "kics_yaml", "Apache-2.0", yaml_cases)
+    write_manifest(docker_out, "kics_dockerfile", "Apache-2.0", docker_cases)
     print(f"[ok] kics_hcl: {len(hcl_cases)} balanced real Terraform HCL cases ({len(hcl_cases)//2} vuln / {len(hcl_cases)//2} safe)")
     print(f"[ok] kics_json: {len(json_cases)} balanced real KICS JSON cases ({len(json_cases)//2} vuln / {len(json_cases)//2} safe)")
     print(f"[ok] kics_yaml: {len(yaml_cases)} balanced real KICS YAML cases ({len(yaml_cases)//2} vuln / {len(yaml_cases)//2} safe)")
+    print(f"[ok] kics_dockerfile: {len(docker_cases)} balanced real KICS Dockerfile cases ({len(docker_cases)//2} vuln / {len(docker_cases)//2} safe)")
 
 
 def main() -> None:

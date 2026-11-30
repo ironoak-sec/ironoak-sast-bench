@@ -25,6 +25,7 @@ PALETTE = {
     "slate": "#64748b",
     "emerald": "#059669",
     "violet": "#7c3aed",
+    "indigo": "#4f46e5",
 }
 
 FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
@@ -48,37 +49,44 @@ def svg_footer(parts: list[str], w: int, h: int, footnote: str) -> str:
     return "\n".join(parts)
 
 
-def chart_owasp_roc_quadrant(sg_def: dict, sg_sec: dict) -> None:
-    """Official OWASP Benchmark style TPR vs FPR quadrant plot across tracks."""
-    w, h = 980, 520
+def chart_owasp_roc_quadrant(tools: dict[str, dict]) -> None:
+    """Multi-tool OWASP-style TPR vs FPR quadrant plot + live leaderboard card."""
+    w, h = 1040, 560
     parts = svg_header(
         w,
         h,
-        "OWASP-Style SAST Accuracy Quadrant (True Positive Rate vs. False Positive Rate)",
-        "Upper-left corner (FPR 0%, TPR 100%) is ideal · Diagonal = random guessing (Youden J = 0%) · Strict CWE scoring",
+        "Multi-Tool SAST Accuracy Quadrant (True Positive Rate vs. False Positive Rate)",
+        "Upper-left corner (FPR 0%, TPR 100%) is ideal · Strict CWE-aware SARIF 2.1.0 scoring across each tool's supported scope",
     )
 
-    # Dedicated legend row
+    # Legend row
     ly = 78
-    parts.append(f'<circle cx="35" cy="{ly - 4}" r="6" fill="{PALETTE["amber"]}" stroke="#ffffff" stroke-width="1.5"/>')
-    parts.append(f'<text x="48" y="{ly}" font-family="{FONT}" font-size="12" font-weight="600" fill="{PALETTE["text"]}">Semgrep OSS 1.165 (p/default)</text>')
-    parts.append(f'<polygon points="274,{ly - 10} 280,{ly - 4} 274,{ly + 2} 268,{ly - 4}" fill="{PALETTE["sky"]}" stroke="#ffffff" stroke-width="1.3"/>')
-    parts.append(f'<text x="288" y="{ly}" font-family="{FONT}" font-size="12" font-weight="600" fill="{PALETTE["text"]}">Semgrep OSS 1.165 (security-audit+owasp+cwe25)</text>')
-    parts.append(f'<rect x="615" y="{ly - 10}" width="12" height="12" rx="3" fill="#f0fdfa" stroke="#0f766e" stroke-dasharray="3 2"/>')
-    parts.append(f'<text x="633" y="{ly}" font-family="{FONT}" font-size="11.5" fill="{PALETTE["teal"]}">Target Zone (Ironoak SAST goal: J &gt; 75%)</text>')
+    legend_items = [
+        ("Batou (default)", PALETTE["teal"], "circle"),
+        ("Batou (--with-regex)", PALETTE["emerald"], "diamond"),
+        ("Semgrep OSS", PALETTE["amber"], "circle"),
+        ("CodeQL 2.27", PALETTE["violet"], "diamond"),
+        ("Bandit (Py)", PALETTE["sky"], "square"),
+        ("Gosec (Go)", PALETTE["rose"], "square"),
+    ]
+    lx = 28
+    for lbl, col, shape in legend_items:
+        if shape == "circle":
+            parts.append(f'<circle cx="{lx + 6}" cy="{ly - 4}" r="5.5" fill="{col}"/>')
+        elif shape == "diamond":
+            parts.append(f'<polygon points="{lx + 6},{ly - 10} {lx + 12},{ly - 4} {lx + 6},{ly + 2} {lx},{ly - 4}" fill="{col}"/>')
+        else:
+            parts.append(f'<rect x="{lx + 1}" y="{ly - 9}" width="10" height="10" rx="2" fill="{col}"/>')
+        parts.append(f'<text x="{lx + 17}" y="{ly}" font-family="{FONT}" font-size="11.5" font-weight="600" fill="{PALETTE["text"]}">{escape(lbl)}</text>')
+        lx += 16 + len(lbl) * 6.8 + 18
 
-    px, py, pw, ph = 82, 108, 430, 336
+    px, py, pw, ph = 82, 108, 430, 368
     parts.append(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="6" fill="{PALETTE["panel"]}"/>')
 
     # Target ideal zone in upper-left (FPR <= 15%, TPR >= 80%)
-    tx = px
-    ty = py
-    tw = pw * 0.15
-    th = ph * 0.20
-    parts.append(f'<rect x="{tx}" y="{ty}" width="{tw:.1f}" height="{th:.1f}" rx="4" fill="#ccfbf1" opacity="0.55" stroke="#0f766e" stroke-dasharray="4 3" stroke-width="1.4"/>')
-    parts.append(f'<text x="{tx + tw / 2:.1f}" y="{ty + 18}" text-anchor="middle" font-family="{FONT}" font-size="9.5" font-weight="700" fill="#115e59">IDEAL</text>')
+    parts.append(f'<rect x="{px}" y="{py}" width="{pw * 0.15:.1f}" height="{ph * 0.20:.1f}" rx="4" fill="#ccfbf1" opacity="0.55" stroke="#0f766e" stroke-dasharray="4 3" stroke-width="1.4"/>')
+    parts.append(f'<text x="{px + pw * 0.075:.1f}" y="{py + ph * 0.20 - 8:.1f}" text-anchor="middle" font-family="{FONT}" font-size="9.5" font-weight="700" fill="#115e59">IDEAL</text>')
 
-    # Gridlines 0..100%
     for pct in range(0, 101, 20):
         gx = px + (pct / 100.0) * pw
         gy = py + ph - (pct / 100.0) * ph
@@ -90,146 +98,150 @@ def chart_owasp_roc_quadrant(sg_def: dict, sg_sec: dict) -> None:
     parts.append(f'<text x="{px + pw / 2:.1f}" y="{py + ph + 38}" text-anchor="middle" font-family="{FONT}" font-size="11.5" font-weight="600" fill="{PALETTE["muted"]}">False Positive Rate (FPR — lower is better)</text>')
     parts.append(f'<text x="22" y="{py + ph / 2:.1f}" transform="rotate(-90 22 {py + ph / 2:.1f})" text-anchor="middle" font-family="{FONT}" font-size="11.5" font-weight="600" fill="{PALETTE["muted"]}">True Positive Rate (TPR / Recall)</text>')
 
-    # Random guess diagonal (TPR == FPR)
+    # Diagonal J = 0
     parts.append(f'<line x1="{px}" y1="{py + ph}" x2="{px + pw}" y2="{py}" stroke="#94a3b8" stroke-dasharray="6 4" stroke-width="1.5"/>')
-    parts.append(f'<text x="{px + pw - 92}" y="{py + 96}" transform="rotate(-38 {px + pw - 92} {py + 96})" font-family="{MONO}" font-size="10" fill="{PALETTE["subtle"]}">Guessing (J = 0%)</text>')
+    parts.append(f'<text x="{px + pw - 96}" y="{py + 104}" transform="rotate(-40 {px + pw - 96} {py + 104})" font-family="{MONO}" font-size="10" fill="{PALETTE["subtle"]}">Guessing (J = 0%)</text>')
 
-    # Plot each track for both Semgrep configs
-    track_labels = [
-        ("overall", "Overall (2,362)", -10, 14),
-        ("owasp_python", "OWASP Python", 10, 4),
-        ("batou_bench", "Batou Polyglot", 10, -8),
-        ("batou_cve", "Batou CVEs", 10, 4),
-        ("ironoak_challenge", "Ironoak Challenge", 10, -6),
+    # Plot points (overall strict for each tool)
+    plot_specs = [
+        ("batou_with_regex", "Batou (--with-regex)*", PALETTE["emerald"], "diamond", 10, 4),
+        ("batou_default", "Batou (default)*", PALETTE["teal"], "circle", 10, 4),
+        ("gosec_go", "Gosec (Go)", PALETTE["rose"], "square", 10, 4),
+        ("bandit_python", "Bandit (Py)", PALETTE["sky"], "square", 10, 4),
+        ("semgrep_security_audit", "Semgrep (sec-audit)", PALETTE["amber"], "circle", 10, -8),
+        ("codeql_js_ts", "CodeQL (JS/TS)", PALETTE["violet"], "diamond", 10, 12),
+        ("codeql_python", "CodeQL (Py)", PALETTE["violet"], "diamond", 10, 14),
     ]
+    for key, label, col, shape, dx, dy in plot_specs:
+        m = tools[key]["overall"]["strict"]
+        x = px + m["fpr"] * pw
+        y = py + ph - m["tpr"] * ph
+        if shape == "circle":
+            parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{col}" stroke="#ffffff" stroke-width="1.5"/>')
+        elif shape == "diamond":
+            parts.append(f'<polygon points="{x:.1f},{y - 6.5:.1f} {x + 6.5:.1f},{y:.1f} {x:.1f},{y + 6.5:.1f} {x - 6.5:.1f},{y:.1f}" fill="{col}" stroke="#ffffff" stroke-width="1.4"/>')
+        else:
+            parts.append(f'<rect x="{x - 5.5:.1f}" y="{y - 5.5:.1f}" width="11" height="11" rx="2" fill="{col}" stroke="#ffffff" stroke-width="1.4"/>')
+        parts.append(f'<text x="{x + dx:.1f}" y="{y + dy:.1f}" font-family="{FONT}" font-size="10.2" font-weight="700" fill="{PALETTE["text"]}">{escape(label)}</text>')
 
-    def get_metric(rep: dict, key: str) -> dict:
-        return rep["overall"]["strict"] if key == "overall" else rep["by_track"][key]["strict"]
-
-    for key, label, dx, dy in track_labels:
-        m1 = get_metric(sg_def, key)
-        m2 = get_metric(sg_sec, key)
-        x1, y1 = px + m1["fpr"] * pw, py + ph - m1["tpr"] * ph
-        x2, y2 = px + m2["fpr"] * pw, py + ph - m2["tpr"] * ph
-
-        # Connector segment showing shift between Semgrep rule packs
-        parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#cbd5e1" stroke-width="1.5"/>')
-        parts.append(f'<circle cx="{x1:.1f}" cy="{y1:.1f}" r="5.5" fill="{PALETTE["amber"]}" stroke="#ffffff" stroke-width="1.5"/>')
-        parts.append(f'<polygon points="{x2:.1f},{y2 - 6:.1f} {x2 + 6:.1f},{y2:.1f} {x2:.1f},{y2 + 6:.1f} {x2 - 6:.1f},{y2:.1f}" fill="{PALETTE["sky"]}" stroke="#ffffff" stroke-width="1.4"/>')
-
-        if key in ("ironoak_challenge", "batou_cve", "owasp_python"):
-            parts.append(f'<text x="{x1 + dx:.1f}" y="{y1 + dy:.1f}" font-family="{FONT}" font-size="10.5" font-weight="600" fill="{PALETTE["text"]}">{escape(label)}</text>')
-
-    # Right-hand Scorecard Summary Table Card
-    cx, cy, cw, ch = 544, 108, 408, 336
+    # Right-hand Multi-Tool Leaderboard Table Card
+    cx, cy, cw, ch = 540, 108, 472, 368
     parts.append(f'<rect x="{cx}" y="{cy}" width="{cw}" height="{ch}" rx="8" fill="{PALETTE["panel"]}" stroke="{PALETTE["border"]}"/>')
-    parts.append(f'<text x="{cx + 16}" y="{cy + 26}" font-family="{FONT}" font-size="13" font-weight="700" fill="{PALETTE["text"]}">Day-1 Baseline Scorecard (Strict CWE)</text>')
+    parts.append(f'<text x="{cx + 16}" y="{cy + 26}" font-family="{FONT}" font-size="13" font-weight="700" fill="{PALETTE["text"]}">Baseline Leaderboard (Strict CWE Scoring)</text>')
     parts.append(f'<line x1="{cx + 16}" y1="{cy + 36}" x2="{cx + cw - 16}" y2="{cy + 36}" stroke="{PALETTE["border"]}"/>')
 
-    headers = [("Track", cx + 16, "start"), ("p/default J", cx + 258, "end"), ("sec-audit J", cx + 388, "end")]
-    for htxt, hx, anc in headers:
-        parts.append(f'<text x="{hx}" y="{cy + 54}" text-anchor="{anc}" font-family="{FONT}" font-size="10.5" font-weight="700" fill="{PALETTE["subtle"]}">{htxt}</text>')
+    for htxt, hx, anc in [
+        ("Tool (Scope)", cx + 16, "start"),
+        ("Time", cx + 278, "end"),
+        ("Overall J", cx + 366, "end"),
+        ("Unseen J", cx + 456, "end"),
+    ]:
+        parts.append(f'<text x="{hx}" y="{cy + 54}" text-anchor="{anc}" font-family="{FONT}" font-size="10.2" font-weight="700" fill="{PALETTE["subtle"]}">{htxt}</text>')
 
-    rows = [
-        ("Overall (2,362 cases)", "overall"),
-        ("OWASP BenchmarkPython (1,230)", "owasp_python"),
-        ("Batou Polyglot Bench (996)", "batou_bench"),
-        ("Batou Real CVEs (94)", "batou_cve"),
-        ("Ironoak Challenge (42)", "ironoak_challenge"),
+    table_rows = [
+        ("Batou (--with-regex)*", "2,362", "batou_with_regex", PALETTE["emerald"]),
+        ("Batou (default)*", "2,362", "batou_default", PALETTE["teal"]),
+        ("Semgrep (sec-audit)", "2,362", "semgrep_security_audit", PALETTE["amber"]),
+        ("Semgrep (p/default)", "2,362", "semgrep_default", PALETTE["amber"]),
+        ("Gosec 2.30 (Go)", "198", "gosec_go", PALETTE["rose"]),
+        ("Bandit 1.9 (Python)", "1,268", "bandit_python", PALETTE["sky"]),
+        ("CodeQL 2.27 (JS/TS)", "204", "codeql_js_ts", PALETTE["violet"]),
+        ("CodeQL 2.27 (Python)", "1,268", "codeql_python", PALETTE["violet"]),
     ]
-    for idx, (lbl, key) in enumerate(rows):
-        ry = cy + 80 + idx * 34
-        if idx == 0:
-            parts.append(f'<rect x="{cx + 10}" y="{ry - 15}" width="{cw - 20}" height="26" rx="5" fill="#fef3c7" opacity="0.7"/>')
-        m1 = get_metric(sg_def, key)
-        m2 = get_metric(sg_sec, key)
-        fw = "700" if idx == 0 else "600"
-        parts.append(f'<text x="{cx + 16}" y="{ry + 2}" font-family="{FONT}" font-size="11.2" font-weight="{fw}" fill="{PALETTE["text"]}">{escape(lbl)}</text>')
-        parts.append(f'<text x="{cx + 258}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="11" font-weight="700" fill="{PALETTE["amber"]}">{m1["youden"]*100:+5.1f}%</text>')
-        parts.append(f'<text x="{cx + 388}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="11" font-weight="700" fill="{PALETTE["sky"]}">{m2["youden"]*100:+5.1f}%</text>')
+    for idx, (lbl, scope, key, col) in enumerate(table_rows):
+        ry = cy + 78 + idx * 32
+        if idx % 2 == 1:
+            parts.append(f'<rect x="{cx + 8}" y="{ry - 14}" width="{cw - 16}" height="26" rx="4" fill="#f1f5f9" opacity="0.7"/>')
+        rep = tools[key]
+        ov_j = rep["overall"]["strict"]["youden"] * 100.0
+        ch_j = rep["by_track"]["ironoak_challenge"]["strict"]["youden"] * 100.0
+        secs = rep["performance"]["elapsed_sec"]
+        parts.append(f'<circle cx="{cx + 22}" cy="{ry - 2}" r="4" fill="{col}"/>')
+        parts.append(f'<text x="{cx + 32}" y="{ry + 2}" font-family="{FONT}" font-size="11" font-weight="600" fill="{PALETTE["text"]}">{escape(lbl)}</text>')
+        parts.append(f'<text x="{cx + 278}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{PALETTE["muted"]}">{secs:.2f}s</text>')
+        parts.append(f'<text x="{cx + 366}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="10.8" font-weight="700" fill="{col}">{ov_j:+5.1f}%</text>')
+        parts.append(f'<text x="{cx + 456}" y="{ry + 2}" text-anchor="end" font-family="{MONO}" font-size="10.8" font-weight="700" fill="{PALETTE["text"]}">{ch_j:+5.1f}%</text>')
 
-    # Scan speed callout inside card
-    sy = cy + 260
-    parts.append(f'<line x1="{cx + 16}" y1="{sy - 12}" x2="{cx + cw - 16}" y2="{sy - 12}" stroke="{PALETTE["border"]}"/>')
-    parts.append(f'<text x="{cx + 16}" y="{sy + 6}" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{PALETTE["text"]}">Scan Speed Baseline (2,386 files · 2.67 MB)</text>')
-    parts.append(f'<text x="{cx + 16}" y="{sy + 26}" font-family="{MONO}" font-size="10.8" fill="{PALETTE["muted"]}">Semgrep p/default:  {sg_def["performance"]["elapsed_sec"]:.2f}s  ({sg_def["performance"]["mb_per_sec"]:.2f} MB/s)</text>')
-    parts.append(f'<text x="{cx + 16}" y="{sy + 44}" font-family="{MONO}" font-size="10.8" fill="{PALETTE["muted"]}">Semgrep sec-audit:  {sg_sec["performance"]["elapsed_sec"]:.2f}s  ({sg_sec["performance"]["mb_per_sec"]:.2f} MB/s)</text>')
-    parts.append(f'<text x="{cx + 16}" y="{sy + 62}" font-family="{MONO}" font-size="10.8" font-weight="700" fill="{PALETTE["teal"]}">Ironoak-IR parse+CFG: 1.21s  (4.31 MB/s, 3,712 files)</text>')
+    parts.append(f'<line x1="{cx + 16}" y1="{cy + 332}" x2="{cx + cw - 16}" y2="{cy + 332}" stroke="{PALETTE["border"]}"/>')
+    parts.append(f'<text x="{cx + 16}" y="{cy + 350}" font-family="{FONT}" font-size="10" fill="{PALETTE["subtle"]}">*Batou overall includes its own testdata; "Unseen J" is held-out ironoak_challenge (42 cases).</text>')
 
-    footnote = "Youden's Index J = TPR - FPR (official OWASP Benchmark metric) · Evaluated via universal SARIF 2.1.0 scorer (scripts/evaluate.py)"
+    footnote = "Youden J = TPR - FPR · No existing tool exceeds +50% Youden on the held-out ironoak_challenge suite · Evaluated via SARIF 2.1.0"
     (CHARTS_DIR / "owasp_roc_quadrant.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
-def chart_challenge_tiers(sg_def: dict, sg_sec: dict) -> None:
-    """Breakdown of Semgrep OSS TPR vs FPR across all 8 difficulty tiers."""
+def chart_challenge_comparison(tools: dict[str, dict]) -> None:
+    """Multi-tool comparison on the unseen ironoak_challenge tiers (Youden J %)."""
     tiers = [
-        ("secondary_parse_sink", "Secondary-Parse\nUnknown Wrappers (10)"),
-        ("cfg_allowlist_guard", "CFG Allowlist\nGuards (6)"),
-        ("bitmask_sanitizer", "Bitmask Sanitizer\nTraps (8)"),
         ("cross_file_wrapper", "3-File Cross-Module\nWrappers (12)"),
+        ("secondary_parse_sink", "Secondary-Parse\nUnknown Wrappers (10)"),
+        ("bitmask_sanitizer", "Bitmask Sanitizer\nTraps (8)"),
+        ("cfg_allowlist_guard", "CFG Allowlist\nGuards (6)"),
         ("polyglot_infra_cli", "Polyglot CLI / HCL /\nC# (6)"),
-        ("real_cve", "Batou Real-World\nCVEs (94)"),
-        ("owasp_polyglot", "Batou OWASP\nPolyglot (996)"),
-        ("owasp_official", "OWASP Official\nPython (1,230)"),
     ]
-    w = 1000
-    top = 114
-    row_h = 42
-    bottom = 54
-    h = top + len(tiers) * row_h + bottom
-    left = 200
-    right = 128
+    series = [
+        ("Semgrep p/default (all)", "semgrep_default", PALETTE["amber"]),
+        ("Batou default (all)", "batou_default", PALETTE["teal"]),
+        ("Batou --with-regex (all)", "batou_with_regex", PALETTE["emerald"]),
+        ("CodeQL 2.27 (Python)", "codeql_python", PALETTE["violet"]),
+        ("Gosec 2.30 (Go)", "gosec_go", PALETTE["rose"]),
+    ]
+
+    w = 1040
+    h = 470
+    left = 68
+    right = 32
+    top = 116
+    bottom = 96
     plot_w = w - left - right
+    plot_h = h - top - bottom
 
     parts = svg_header(
         w,
         h,
-        "Where Legacy SAST Struggles: Semgrep OSS Recall (TPR) vs. False Positive Rate (FPR)",
-        "Semgrep OSS 1.165 (p/default) strict CWE scoring · High FPR or low TPR reveals architectural blind spots",
+        "Held-Out Challenge Suite Breakdown Across 5 SAST Tools (Youden's Index J)",
+        "Strict CWE Youden J = TPR - FPR on unseen ironoak_challenge tiers · Exposes shared blind spots across all existing tools",
     )
 
-    # Dedicated legend row
+    # Legend row
     ly = 78
-    parts.append(f'<rect x="28" y="{ly - 9}" width="14" height="10" rx="2.5" fill="{PALETTE["teal"]}"/>')
-    parts.append(f'<text x="48" y="{ly}" font-family="{FONT}" font-size="12" font-weight="600" fill="{PALETTE["text"]}">True Positive Rate / Recall (higher is better)</text>')
-    parts.append(f'<rect x="360" y="{ly - 9}" width="14" height="10" rx="2.5" fill="{PALETTE["rose"]}"/>')
-    parts.append(f'<text x="380" y="{ly}" font-family="{FONT}" font-size="12" font-weight="600" fill="{PALETTE["text"]}">False Positive Rate (lower is better)</text>')
-    parts.append(f'<text x="{w - right + 54}" y="{top - 12}" text-anchor="middle" font-family="{FONT}" font-size="11" font-weight="600" fill="{PALETTE["muted"]}">Youden (J)</text>')
+    lx = 28
+    for lbl, _, col in series:
+        parts.append(f'<rect x="{lx}" y="{ly - 9}" width="11" height="11" rx="2" fill="{col}"/>')
+        parts.append(f'<text x="{lx + 16}" y="{ly + 1}" font-family="{FONT}" font-size="11.3" font-weight="600" fill="{PALETTE["text"]}">{escape(lbl)}</text>')
+        lx += 16 + len(lbl) * 6.5 + 18
 
-    parts.append(f'<rect x="{left}" y="{top - 6}" width="{plot_w}" height="{len(tiers) * row_h + 6}" rx="6" fill="{PALETTE["panel"]}"/>')
+    parts.append(f'<rect x="{left}" y="{top}" width="{plot_w}" height="{plot_h}" rx="6" fill="{PALETTE["panel"]}"/>')
+
     for pct in range(0, 101, 20):
-        x = left + (pct / 100.0) * plot_w
-        parts.append(f'<line x1="{x:.1f}" y1="{top - 6}" x2="{x:.1f}" y2="{top + len(tiers) * row_h}" stroke="{PALETTE["grid"]}"/>')
-        parts.append(f'<text x="{x:.1f}" y="{top - 12}" text-anchor="middle" font-family="{MONO}" font-size="10.5" fill="{PALETTE["subtle"]}">{pct}%</text>')
+        y = top + plot_h - (pct / 100.0) * plot_h
+        parts.append(f'<line x1="{left}" y1="{y:.1f}" x2="{left + plot_w}" y2="{y:.1f}" stroke="{PALETTE["grid"]}"/>')
+        parts.append(f'<text x="{left - 10}" y="{y + 4:.1f}" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="{PALETTE["subtle"]}">{pct}%</text>')
 
-    for idx, (tkey, label) in enumerate(tiers):
-        y = top + idx * row_h
-        if idx % 2 == 1:
-            parts.append(f'<rect x="{left}" y="{y}" width="{plot_w}" height="{row_h}" fill="#f1f5f9" opacity="0.6"/>')
-        m = sg_def["by_tier"][tkey]["strict"]
-        tpr_w = m["tpr"] * plot_w
-        fpr_w = m["fpr"] * plot_w
+    slot = plot_w / len(tiers)
+    n_ser = len(series)
+    bw = (slot * 0.72) / n_ser
 
-        line1, line2 = label.split("\n")
-        parts.append(f'<text x="{left - 12}" y="{y + 17}" text-anchor="end" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{PALETTE["text"]}">{escape(line1)}</text>')
-        parts.append(f'<text x="{left - 12}" y="{y + 31}" text-anchor="end" font-family="{FONT}" font-size="10" fill="{PALETTE["subtle"]}">{escape(line2)}</text>')
+    for t_idx, (tkey, tlabel) in enumerate(tiers):
+        gx = left + t_idx * slot + slot * 0.14
+        for s_idx, (_, skey, col) in enumerate(series):
+            tmap = tools[skey]["by_tier"]
+            bx = gx + s_idx * (bw + 2.5)
+            if tkey not in tmap:
+                # Not applicable to this single-language tool
+                parts.append(f'<text x="{bx + bw / 2:.1f}" y="{top + plot_h - 6}" text-anchor="middle" font-family="{MONO}" font-size="8.5" fill="#94a3b8">n/a</text>')
+                continue
+            j_val = max(0.0, tmap[tkey]["strict"]["youden"] * 100.0)
+            bh = (j_val / 100.0) * plot_h
+            by = top + plot_h - bh
+            parts.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{max(bh, 2.0):.1f}" rx="2.5" fill="{col}"/>')
+            parts.append(f'<text x="{bx + bw / 2:.1f}" y="{by - 5:.1f}" text-anchor="middle" font-family="{MONO}" font-size="9" font-weight="700" fill="{col}">{j_val:.0f}%</text>')
 
-        parts.append(f'<rect x="{left}" y="{y + 6}" width="{max(tpr_w, 2.0):.1f}" height="13" rx="3" fill="{PALETTE["teal"]}"/>')
-        parts.append(f'<rect x="{left}" y="{y + 22}" width="{max(fpr_w, 2.0):.1f}" height="12" rx="3" fill="{PALETTE["rose"]}" opacity="0.85"/>')
+        cx = left + (t_idx + 0.5) * slot
+        l1, l2 = tlabel.split("\n")
+        parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 20}" text-anchor="middle" font-family="{FONT}" font-size="11.5" font-weight="700" fill="{PALETTE["text"]}">{escape(l1)}</text>')
+        parts.append(f'<text x="{cx:.1f}" y="{top + plot_h + 35}" text-anchor="middle" font-family="{FONT}" font-size="10.2" fill="{PALETTE["subtle"]}">{escape(l2)}</text>')
 
-        parts.append(f'<text x="{left + tpr_w + 7:.1f}" y="{y + 16}" font-family="{MONO}" font-size="10.5" font-weight="700" fill="{PALETTE["teal"]}">{m["tpr"]*100:.1f}%</text>')
-        parts.append(f'<text x="{left + fpr_w + 7:.1f}" y="{y + 32}" font-family="{MONO}" font-size="10" font-weight="600" fill="{PALETTE["rose"]}">{m["fpr"]*100:.1f}%</text>')
-
-        # Youden badge
-        j_pct = m["youden"] * 100.0
-        bx = w - right + 18
-        bg = "#fef2f2" if j_pct <= 15.0 else "#fefce8" if j_pct < 50.0 else "#f0fdfa"
-        bd = "#fecaca" if j_pct <= 15.0 else "#fde68a" if j_pct < 50.0 else "#99f6e4"
-        fg = "#991b1b" if j_pct <= 15.0 else "#92400e" if j_pct < 50.0 else "#115e59"
-        parts.append(f'<rect x="{bx}" y="{y + 10}" width="74" height="22" rx="11" fill="{bg}" stroke="{bd}"/>')
-        parts.append(f'<text x="{bx + 37}" y="{y + 25}" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="700" fill="{fg}">{j_pct:+.1f}%</text>')
-
-    footnote = "Semgrep OSS 1.165 (p/default) · CFG allowlist guards score J=0.0% (coin flip); unknown custom wrappers score only 20.0% recall"
+    footnote = "CodeQL (Py) gets 100% on 3-file wrappers & sanitizers but 0% on unknown wrappers & CFG guards; all tools struggle on unseen tiers"
     (CHARTS_DIR / "semgrep_challenge_gaps.svg").write_text(svg_footer(parts, w, h, footnote))
 
 
@@ -285,7 +297,6 @@ def chart_corpus_overview(sg_def: dict) -> None:
         parts.append(f'<text x="{left - 12}" y="{y + 19}" text-anchor="end" font-family="{FONT}" font-size="12" font-weight="700" fill="{PALETTE["text"]}">{escape(lang)}</text>')
         parts.append(f'<rect x="{left}" y="{y + 7}" width="{max(vw, 2.0):.1f}" height="15" rx="2.5" fill="{PALETTE["rose"]}" opacity="0.88"/>')
         parts.append(f'<rect x="{left + max(vw, 2.0):.1f}" y="{y + 7}" width="{max(sw, 2.0):.1f}" height="15" rx="2.5" fill="{PALETTE["teal"]}" opacity="0.85"/>')
-
         parts.append(f'<text x="{left + max(vw, 2.0) + max(sw, 2.0) + 8:.1f}" y="{y + 19}" font-family="{MONO}" font-size="10.5" font-weight="600" fill="{PALETTE["muted"]}">{tot} ({vuln}V / {safe}S)</text>')
 
     footnote = "1,132 in-repo MIT cases (Ironoak Challenge + Batou) + 1,230 OWASP BenchmarkPython (+2,740 OWASP Java optional via --owasp-java)"
@@ -293,12 +304,21 @@ def chart_corpus_overview(sg_def: dict) -> None:
 
 
 def main() -> None:
-    sg_def = json.loads((ROOT / "results" / "semgrep_default.json").read_text())
-    sg_sec = json.loads((ROOT / "results" / "semgrep_security_audit.json").read_text())
-    chart_owasp_roc_quadrant(sg_def, sg_sec)
-    chart_challenge_tiers(sg_def, sg_sec)
-    chart_corpus_overview(sg_def)
-    print("Generated 3 SAST benchmark SVG charts in", CHARTS_DIR)
+    keys = [
+        "semgrep_default",
+        "semgrep_security_audit",
+        "batou_default",
+        "batou_with_regex",
+        "codeql_python",
+        "codeql_js_ts",
+        "bandit_python",
+        "gosec_go",
+    ]
+    tools = {k: json.loads((ROOT / "results" / f"{k}.json").read_text()) for k in keys}
+    chart_owasp_roc_quadrant(tools)
+    chart_challenge_comparison(tools)
+    chart_corpus_overview(tools["semgrep_default"])
+    print("Generated 3 multi-tool SAST leaderboard SVG charts in", CHARTS_DIR)
 
 
 if __name__ == "__main__":

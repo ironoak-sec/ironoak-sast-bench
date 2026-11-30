@@ -297,6 +297,8 @@ def normalize_sarif_path(uri: str) -> str:
     idx = p.find("corpora/")
     if idx >= 0:
         p = p[idx:]
+    elif any(p.startswith(prefix) for prefix in ("ironoak_challenge/", "batou/", "external/")):
+        p = "corpora/" + p
     return p
 
 
@@ -328,6 +330,14 @@ def parse_sarif(sarif_path: Path) -> dict[str, list[dict[str, Any]]]:
             cwes |= extract_cwes_from_obj(rule.get("shortDescription", {}))
             cwes |= extract_cwes_from_obj(rule.get("fullDescription", {}))
             cwes |= extract_cwes_from_obj(rid)
+            for rel in rule.get("relationships", []):
+                target = rel.get("target", {})
+                tc_name = target.get("toolComponent", {}).get("name", "")
+                tid = str(target.get("id", "")).strip()
+                if tc_name.upper() == "CWE" and tid.isdigit():
+                    cwes.add(tid)
+                else:
+                    cwes |= extract_cwes_from_obj(tid)
             rule_cwes[rid] = cwes
 
         for res in run.get("results", []):
@@ -536,12 +546,16 @@ def main() -> None:
     ap.add_argument("--sarif", type=Path, help="Path to SARIF 2.1.0 output file")
     ap.add_argument("--tool", default="unknown", help="Tool name for report")
     ap.add_argument("--tracks", help="Comma-separated tracks to evaluate (default: all available)")
+    ap.add_argument("--langs", help="Comma-separated languages to evaluate (default: all)")
     ap.add_argument("--elapsed", type=float, help="Wall-clock scan time in seconds")
     ap.add_argument("--out", type=Path, help="Write evaluation scorecard JSON")
     args = ap.parse_args()
 
     tracks = set(args.tracks.split(",")) if args.tracks else None
     cases = load_all_cases(tracks)
+    if args.langs:
+        allowed_langs = {x.strip().lower() for x in args.langs.split(",") if x.strip()}
+        cases = [c for c in cases if c["language"] in allowed_langs]
 
     if args.export_ground_truth:
         args.export_ground_truth.parent.mkdir(parents=True, exist_ok=True)

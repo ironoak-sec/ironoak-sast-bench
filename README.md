@@ -2,9 +2,9 @@
 
 > **A reproducible, SARIF 2.1.0–native polyglot SAST benchmark spanning ALL 19 Ironoak languages — 33,826 zero-clone TP/FP cases (32,736 strictly independent) evaluated head-to-head across 21 open-source SAST engines as the foundation for [Ironoak SAST](https://github.com/ironoak-sec).**
 
-![Per-Language SAST Engine Ranking](charts/per_language_ranking.svg)
-
 > **Out-of-the-box open-source defaults:** Every engine is evaluated with its **stock, un-tuned open-source ruleset** — no custom benchmark rules, no paid Pro tiers (e.g., Semgrep Pro inter-file engine), and no third-party framework stub plugins (e.g., Psalm Laravel/Symfony plugins): OpenGrep (`opengrep-rules` security), Semgrep OSS (`p/default`, `p/security-audit+p/owasp-top-ten+p/cwe-top-25`), CodeQL (`*-security-extended.qls`), Bearer (`bearer scan`), Batou (`default`, `--with-regex`), Ruff (`--select S`), Bandit, Gosec, Cppcheck, Clang SA (`core,unix,cplusplus,security`), Flawfinder, PMD (`java/security.xml`), ESLint (`eslint-plugin-security`), Psalm (`--taint-analysis`), Checkov, Trivy (`config`), KubeLinter, Kubescape, cfn-lint, ShellCheck, and Gitleaks.
+
+![Per-Language SAST Engine Ranking](charts/per_language_ranking.svg)
 
 Every Ironoak language carries **458 to 4,200 real upstream security cases** (zero template clones), scored with Strict CWE-Aware Youden's Index (`J = TPR - FPR`) on strictly independent tracks (excluding Batou's own suites from per-language and aggregate comparisons).
 

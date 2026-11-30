@@ -29,6 +29,19 @@
       "precision": 0.5094,
       "f1": 0.6602,
       "youden": 0.0345
+    },
+    "paired_diff": {
+      "cases": 290,
+      "tp": 100,
+      "fp": 51,
+      "tn": 94,
+      "fn": 45,
+      "tpr": 0.6897,
+      "fpr": 0.3517,
+      "precision": 0.6623,
+      "f1": 0.6757,
+      "youden": 0.3379,
+      "pairs": 145
     }
   },
   "independent_overall": {
@@ -57,6 +70,19 @@
       "precision": 0.5094,
       "f1": 0.6602,
       "youden": 0.0345
+    },
+    "paired_diff": {
+      "cases": 290,
+      "tp": 100,
+      "fp": 51,
+      "tn": 94,
+      "fn": 45,
+      "tpr": 0.6897,
+      "fpr": 0.3517,
+      "precision": 0.6623,
+      "f1": 0.6757,
+      "youden": 0.3379,
+      "pairs": 145
     }
   },
   "by_track": {
@@ -86,6 +112,19 @@
         "precision": 0.5385,
         "f1": 0.56,
         "youden": 0.0833
+      },
+      "paired_diff": {
+        "cases": 24,
+        "tp": 5,
+        "fp": 1,
+        "tn": 11,
+        "fn": 7,
+        "tpr": 0.4167,
+        "fpr": 0.0833,
+        "precision": 0.8333,
+        "f1": 0.5556,
+        "youden": 0.3333,
+        "pairs": 12
       }
     },
     "kics_dockerfile": {
@@ -114,6 +153,19 @@
         "precision": 0.5079,
         "f1": 0.6667,
         "youden": 0.0301
+      },
+      "paired_diff": {
+        "cases": 266,
+        "tp": 95,
+        "fp": 50,
+        "tn": 83,
+        "fn": 38,
+        "tpr": 0.7143,
+        "fpr": 0.3759,
+        "precision": 0.6552,
+        "f1": 0.6835,
+        "youden": 0.3383,
+        "pairs": 133
       }
     }
   },
@@ -144,6 +196,19 @@
         "precision": 0.5094,
         "f1": 0.6602,
         "youden": 0.0345
+      },
+      "paired_diff": {
+        "cases": 290,
+        "tp": 100,
+        "fp": 51,
+        "tn": 94,
+        "fn": 45,
+        "tpr": 0.6897,
+        "fpr": 0.3517,
+        "precision": 0.6623,
+        "f1": 0.6757,
+        "youden": 0.3379,
+        "pairs": 145
       }
     }
   },
@@ -174,6 +239,19 @@
         "precision": 0.5094,
         "f1": 0.6602,
         "youden": 0.0345
+      },
+      "paired_diff": {
+        "cases": 290,
+        "tp": 100,
+        "fp": 51,
+        "tn": 94,
+        "fn": 45,
+        "tpr": 0.6897,
+        "fpr": 0.3517,
+        "precision": 0.6623,
+        "f1": 0.6757,
+        "youden": 0.3379,
+        "pairs": 145
       }
     }
   },
@@ -204,6 +282,19 @@
         "precision": 0.5,
         "f1": 0.5714,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 6,
+        "tp": 0,
+        "fp": 0,
+        "tn": 3,
+        "fn": 3,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "pairs": 3
       }
     },
     "misconfig": {
@@ -232,6 +323,19 @@
         "precision": 0.5,
         "f1": 0.6524,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 162,
+        "tp": 50,
+        "fp": 37,
+        "tn": 44,
+        "fn": 31,
+        "tpr": 0.6173,
+        "fpr": 0.4568,
+        "precision": 0.5747,
+        "f1": 0.5952,
+        "youden": 0.1605,
+        "pairs": 81
       }
     },
     "reliability": {
@@ -260,6 +364,19 @@
         "precision": 0.5,
         "f1": 0.6667,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 56,
+        "tp": 23,
+        "fp": 8,
+        "tn": 20,
+        "fn": 5,
+        "tpr": 0.8214,
+        "fpr": 0.2857,
+        "precision": 0.7419,
+        "f1": 0.7797,
+        "youden": 0.5357,
+        "pairs": 28
       }
     },
     "secrets": {
@@ -288,6 +405,19 @@
         "precision": 0.6667,
         "f1": 0.5714,
         "youden": 0.25
+      },
+      "paired_diff": {
+        "cases": 8,
+        "tp": 2,
+        "fp": 0,
+        "tn": 4,
+        "fn": 2,
+        "tpr": 0.5,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.6667,
+        "youden": 0.5,
+        "pairs": 4
       }
     },
     "vuln_dep": {
@@ -316,6 +446,19 @@
         "precision": 0.5385,
         "f1": 0.6914,
         "youden": 0.1379
+      },
+      "paired_diff": {
+        "cases": 58,
+        "tp": 25,
+        "fp": 6,
+        "tn": 23,
+        "fn": 4,
+        "tpr": 0.8621,
+        "fpr": 0.2069,
+        "precision": 0.8065,
+        "f1": 0.8333,
+        "youden": 0.6552,
+        "pairs": 29
       }
     }
   },
@@ -346,6 +489,19 @@
         "precision": 0.5385,
         "f1": 0.56,
         "youden": 0.0833
+      },
+      "paired_diff": {
+        "cases": 24,
+        "tp": 5,
+        "fp": 1,
+        "tn": 11,
+        "fn": 7,
+        "tpr": 0.4167,
+        "fpr": 0.0833,
+        "precision": 0.8333,
+        "f1": 0.5556,
+        "youden": 0.3333,
+        "pairs": 12
       }
     },
     "kics_dockerfile": {
@@ -374,6 +530,19 @@
         "precision": 0.5079,
         "f1": 0.6667,
         "youden": 0.0301
+      },
+      "paired_diff": {
+        "cases": 266,
+        "tp": 95,
+        "fp": 50,
+        "tn": 83,
+        "fn": 38,
+        "tpr": 0.7143,
+        "fpr": 0.3759,
+        "precision": 0.6552,
+        "f1": 0.6835,
+        "youden": 0.3383,
+        "pairs": 133
       }
     }
   },

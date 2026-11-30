@@ -321,7 +321,7 @@ import io.ktor.server.application.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 
-private val SAFE_IMAGE_NAME = Regex("^[A-Za-z0-9_-]{1,64}\\.(png|jpg)$")
+private val SAFE_IMAGE_NAME = Regex("^[A-Za-z0-9_-]{1,64}\\\\.(png|jpg)$")
 
 fun Route.imageConvertSafeRoute() {
     post("/media/resize") {
@@ -370,7 +370,7 @@ import org.springframework.web.bind.annotation.RestController
 
 @RestController
 class NetworkDiagSafeController {
-    private val ipv4Regex = Regex("^((25[0-5]|2[0-4]\\d|[01]?\\d\\d?)\\.){3}(25[0-5]|2[0-4]\\d|[01]?\\d\\d?)$")
+    private val ipv4Regex = Regex("^((25[0-5]|2[0-4]\\\\d|[01]?\\\\d\\\\d?)\\\\.){3}(25[0-5]|2[0-4]\\\\d|[01]?\\\\d\\\\d?)$")
 
     @GetMapping("/ops/ping")
     fun pingHost(@RequestParam host: String): String {
@@ -1019,7 +1019,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 
 class AvatarImportSafeService(private val client: OkHttpClient) {
-    private val assetIdRegex = Regex("^[a-f0-9]{16,64}\\.png$")
+    private val assetIdRegex = Regex("^[a-f0-9]{16,64}\\\\.png$")
 
     fun downloadRemoteAvatar(assetId: String): ByteArray {
         require(assetIdRegex.matches(assetId)) { "Invalid CDN asset ID" }

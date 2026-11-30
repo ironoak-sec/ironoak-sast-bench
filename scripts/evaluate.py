@@ -52,6 +52,26 @@ INDEPENDENT_TRACKS: set[str] = {
     "ironoak_aws_cdk",
 }
 
+# Tracks authored by Ironoak (neutral while Ironoak SAST does not exist; must be isolated once Ironoak SAST is scored)
+SELF_AUTHORED_TRACKS: set[str] = {
+    "ironoak_polyglot",
+    "ironoak_challenge",
+    "ironoak_kotlin",
+    "ironoak_swift",
+    "ironoak_dockerfile",
+    "ironoak_aws_cdk",
+}
+
+# Paired Infrastructure-as-Code & container tracks evaluated with paired-differential scoring
+PAIRED_IAC_TRACKS: set[str] = {
+    "kics_hcl",
+    "kics_json",
+    "kics_yaml",
+    "kics_dockerfile",
+    "ironoak_dockerfile",
+    "ironoak_aws_cdk",
+}
+
 # Canonical CWE equivalence families (matching OWASP Benchmark + MITRE CWE parent/child relations)
 CWE_FAMILIES: dict[str, set[str]] = {
     "sqli": {"89", "564", "943"},
@@ -854,12 +874,51 @@ def evaluate_sarif(
                     tn += 1
         return compute_metrics(tp, fp, tn, fn)
 
+    def score_paired_diff(subset: list[dict[str, Any]]) -> dict[str, Any] | None:
+        """Paired-differential scoring for 1:1 (*_tp, *_fp) IaC/fix pairs.
+
+        Isolates findings that fire on the vulnerable fixture and disappear on its paired
+        fixed fixture (R(P) \\ R(N)), eliminating background-rule collisions on minimal
+        single-rule negative fixtures (e.g., Checkmarx KICS negative controls).
+        """
+        pairs: dict[str, dict[str, dict[str, Any]]] = defaultdict(dict)
+        for c in subset:
+            cid = c["id"]
+            if cid.endswith("_tp"):
+                pairs[cid[:-3]]["tp"] = c
+            elif cid.endswith("_fp"):
+                pairs[cid[:-3]]["fp"] = c
+        complete = [p for p in pairs.values() if "tp" in p and "fp" in p]
+        if not complete:
+            return None
+        tp = fp = tn = fn = 0
+        for p in complete:
+            p_rules = {f["rule_id"] for fpth in p["tp"]["match_paths"] for f in findings_by_file.get(fpth, [])}
+            n_rules = {f["rule_id"] for fpth in p["fp"]["match_paths"] for f in findings_by_file.get(fpth, [])}
+            if p_rules - n_rules:
+                tp += 1
+            else:
+                fn += 1
+            if n_rules - p_rules:
+                fp += 1
+            else:
+                tn += 1
+        m = compute_metrics(tp, fp, tn, fn)
+        m["pairs"] = len(complete)
+        return m
+
     def score_pair(subset: list[dict[str, Any]]) -> dict[str, Any]:
         st = score_subset(subset, strict=True)
         rl = score_subset(subset, strict=False)
         st["any_alert_fpr"] = rl["fpr"]
         st["effective_j"] = round(st["tpr"] - rl["fpr"], 4)
-        return {"strict": st, "relaxed": rl}
+        out: dict[str, Any] = {"strict": st, "relaxed": rl}
+        iac_sub = [c for c in subset if c["track"] in PAIRED_IAC_TRACKS]
+        if iac_sub and len(iac_sub) >= len(subset) * 0.5:
+            pd = score_paired_diff(iac_sub)
+            if pd is not None:
+                out["paired_diff"] = pd
+        return out
 
     def breakdown(key: str, subset: list[dict[str, Any]] | None = None) -> dict[str, Any]:
         src = cases if subset is None else subset

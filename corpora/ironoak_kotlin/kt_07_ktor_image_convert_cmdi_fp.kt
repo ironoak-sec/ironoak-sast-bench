@@ -5,7 +5,7 @@ import io.ktor.server.application.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 
-private val SAFE_IMAGE_NAME = Regex("^[A-Za-z0-9_-]{1,64}\.(png|jpg)$")
+private val SAFE_IMAGE_NAME = Regex("^[A-Za-z0-9_-]{1,64}\\.(png|jpg)$")
 
 fun Route.imageConvertSafeRoute() {
     post("/media/resize") {

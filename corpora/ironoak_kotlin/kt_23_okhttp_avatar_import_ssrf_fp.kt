@@ -4,7 +4,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 
 class AvatarImportSafeService(private val client: OkHttpClient) {
-    private val assetIdRegex = Regex("^[a-f0-9]{16,64}\.png$")
+    private val assetIdRegex = Regex("^[a-f0-9]{16,64}\\.png$")
 
     fun downloadRemoteAvatar(assetId: String): ByteArray {
         require(assetIdRegex.matches(assetId)) { "Invalid CDN asset ID" }

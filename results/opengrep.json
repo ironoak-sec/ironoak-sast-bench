@@ -254,6 +254,19 @@
         "precision": 1.0,
         "f1": 0.0769,
         "youden": 0.04
+      },
+      "paired_diff": {
+        "cases": 100,
+        "tp": 2,
+        "fp": 0,
+        "tn": 50,
+        "fn": 48,
+        "tpr": 0.04,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.0769,
+        "youden": 0.04,
+        "pairs": 50
       }
     },
     "ironoak_challenge": {
@@ -310,6 +323,19 @@
         "precision": 0.5217,
         "f1": 0.6857,
         "youden": 0.0833
+      },
+      "paired_diff": {
+        "cases": 24,
+        "tp": 6,
+        "fp": 0,
+        "tn": 12,
+        "fn": 6,
+        "tpr": 0.5,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.6667,
+        "youden": 0.5,
+        "pairs": 12
       }
     },
     "ironoak_kotlin": {
@@ -478,6 +504,19 @@
         "precision": 0.4755,
         "f1": 0.5757,
         "youden": -0.0752
+      },
+      "paired_diff": {
+        "cases": 266,
+        "tp": 47,
+        "fp": 41,
+        "tn": 92,
+        "fn": 86,
+        "tpr": 0.3534,
+        "fpr": 0.3083,
+        "precision": 0.5341,
+        "f1": 0.4253,
+        "youden": 0.0451,
+        "pairs": 133
       }
     },
     "kics_hcl": {
@@ -506,6 +545,19 @@
         "precision": 0.5713,
         "f1": 0.4955,
         "youden": 0.1091
+      },
+      "paired_diff": {
+        "cases": 2254,
+        "tp": 232,
+        "fp": 53,
+        "tn": 1074,
+        "fn": 895,
+        "tpr": 0.2059,
+        "fpr": 0.047,
+        "precision": 0.814,
+        "f1": 0.3286,
+        "youden": 0.1588,
+        "pairs": 1127
       }
     },
     "kics_json": {
@@ -534,6 +586,19 @@
         "precision": 0.6486,
         "f1": 0.0497,
         "youden": 0.0118
+      },
+      "paired_diff": {
+        "cases": 1858,
+        "tp": 16,
+        "fp": 5,
+        "tn": 924,
+        "fn": 913,
+        "tpr": 0.0172,
+        "fpr": 0.0054,
+        "precision": 0.7619,
+        "f1": 0.0337,
+        "youden": 0.0118,
+        "pairs": 929
       }
     },
     "kics_yaml": {
@@ -562,6 +627,19 @@
         "precision": 0.5325,
         "f1": 0.2598,
         "youden": 0.0209
+      },
+      "paired_diff": {
+        "cases": 2864,
+        "tp": 79,
+        "fp": 33,
+        "tn": 1399,
+        "fn": 1353,
+        "tpr": 0.0552,
+        "fpr": 0.023,
+        "precision": 0.7054,
+        "f1": 0.1023,
+        "youden": 0.0321,
+        "pairs": 1432
       }
     },
     "libinjection_sql": {
@@ -844,6 +922,19 @@
         "precision": 0.4802,
         "f1": 0.586,
         "youden": -0.0621
+      },
+      "paired_diff": {
+        "cases": 290,
+        "tp": 53,
+        "fp": 41,
+        "tn": 104,
+        "fn": 92,
+        "tpr": 0.3655,
+        "fpr": 0.2828,
+        "precision": 0.5638,
+        "f1": 0.4435,
+        "youden": 0.0828,
+        "pairs": 145
       }
     },
     "go": {
@@ -900,6 +991,19 @@
         "precision": 0.5734,
         "f1": 0.4993,
         "youden": 0.1132
+      },
+      "paired_diff": {
+        "cases": 2254,
+        "tp": 232,
+        "fp": 53,
+        "tn": 1074,
+        "fn": 895,
+        "tpr": 0.2059,
+        "fpr": 0.047,
+        "precision": 0.814,
+        "f1": 0.3286,
+        "youden": 0.1588,
+        "pairs": 1127
       }
     },
     "html": {
@@ -1012,6 +1116,19 @@
         "precision": 0.6486,
         "f1": 0.0492,
         "youden": 0.0117
+      },
+      "paired_diff": {
+        "cases": 1858,
+        "tp": 16,
+        "fp": 5,
+        "tn": 924,
+        "fn": 913,
+        "tpr": 0.0172,
+        "fpr": 0.0054,
+        "precision": 0.7619,
+        "f1": 0.0337,
+        "youden": 0.0118,
+        "pairs": 929
       }
     },
     "kotlin": {
@@ -1320,6 +1437,19 @@
         "precision": 0.5325,
         "f1": 0.2598,
         "youden": 0.0209
+      },
+      "paired_diff": {
+        "cases": 2864,
+        "tp": 79,
+        "fp": 33,
+        "tn": 1399,
+        "fn": 1353,
+        "tpr": 0.0552,
+        "fpr": 0.023,
+        "precision": 0.7054,
+        "f1": 0.1023,
+        "youden": 0.0321,
+        "pairs": 1432
       }
     }
   },
@@ -1490,6 +1620,19 @@
         "precision": 0.4802,
         "f1": 0.586,
         "youden": -0.0621
+      },
+      "paired_diff": {
+        "cases": 290,
+        "tp": 53,
+        "fp": 41,
+        "tn": 104,
+        "fn": 92,
+        "tpr": 0.3655,
+        "fpr": 0.2828,
+        "precision": 0.5638,
+        "f1": 0.4435,
+        "youden": 0.0828,
+        "pairs": 145
       }
     },
     "go": {
@@ -1546,6 +1689,19 @@
         "precision": 0.5734,
         "f1": 0.4993,
         "youden": 0.1132
+      },
+      "paired_diff": {
+        "cases": 2254,
+        "tp": 232,
+        "fp": 53,
+        "tn": 1074,
+        "fn": 895,
+        "tpr": 0.2059,
+        "fpr": 0.047,
+        "precision": 0.814,
+        "f1": 0.3286,
+        "youden": 0.1588,
+        "pairs": 1127
       }
     },
     "html": {
@@ -1658,6 +1814,19 @@
         "precision": 0.6486,
         "f1": 0.0492,
         "youden": 0.0117
+      },
+      "paired_diff": {
+        "cases": 1858,
+        "tp": 16,
+        "fp": 5,
+        "tn": 924,
+        "fn": 913,
+        "tpr": 0.0172,
+        "fpr": 0.0054,
+        "precision": 0.7619,
+        "f1": 0.0337,
+        "youden": 0.0118,
+        "pairs": 929
       }
     },
     "kotlin": {
@@ -1966,6 +2135,19 @@
         "precision": 0.5325,
         "f1": 0.2598,
         "youden": 0.0209
+      },
+      "paired_diff": {
+        "cases": 2864,
+        "tp": 79,
+        "fp": 33,
+        "tn": 1399,
+        "fn": 1353,
+        "tpr": 0.0552,
+        "fpr": 0.023,
+        "precision": 0.7054,
+        "f1": 0.1023,
+        "youden": 0.0321,
+        "pairs": 1432
       }
     }
   },
@@ -1996,6 +2178,19 @@
         "precision": 0.4906,
         "f1": 0.3881,
         "youden": -0.0123
+      },
+      "paired_diff": {
+        "cases": 156,
+        "tp": 2,
+        "fp": 1,
+        "tn": 77,
+        "fn": 76,
+        "tpr": 0.0256,
+        "fpr": 0.0128,
+        "precision": 0.6667,
+        "f1": 0.0494,
+        "youden": 0.0128,
+        "pairs": 78
       }
     },
     "cmdi": {
@@ -2220,6 +2415,19 @@
         "precision": 0.5298,
         "f1": 0.3326,
         "youden": 0.0273
+      },
+      "paired_diff": {
+        "cases": 650,
+        "tp": 35,
+        "fp": 12,
+        "tn": 313,
+        "fn": 290,
+        "tpr": 0.1077,
+        "fpr": 0.0369,
+        "precision": 0.7447,
+        "f1": 0.1882,
+        "youden": 0.0708,
+        "pairs": 325
       }
     },
     "ldapi": {
@@ -2276,6 +2484,19 @@
         "precision": 0.5469,
         "f1": 0.3297,
         "youden": 0.0404
+      },
+      "paired_diff": {
+        "cases": 886,
+        "tp": 37,
+        "fp": 14,
+        "tn": 429,
+        "fn": 406,
+        "tpr": 0.0835,
+        "fpr": 0.0316,
+        "precision": 0.7255,
+        "f1": 0.1498,
+        "youden": 0.0519,
+        "pairs": 443
       }
     },
     "loginjection": {
@@ -2360,6 +2581,19 @@
         "precision": 0.5655,
         "f1": 0.3076,
         "youden": 0.0498
+      },
+      "paired_diff": {
+        "cases": 3904,
+        "tp": 196,
+        "fp": 62,
+        "tn": 1890,
+        "fn": 1756,
+        "tpr": 0.1004,
+        "fpr": 0.0318,
+        "precision": 0.7597,
+        "f1": 0.1774,
+        "youden": 0.0686,
+        "pairs": 1952
       }
     },
     "pathtraver": {
@@ -2472,6 +2706,19 @@
         "precision": 0.5,
         "f1": 0.411,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 76,
+        "tp": 2,
+        "fp": 2,
+        "tn": 36,
+        "fn": 36,
+        "tpr": 0.0526,
+        "fpr": 0.0526,
+        "precision": 0.5,
+        "f1": 0.0952,
+        "youden": 0.0,
+        "pairs": 38
       }
     },
     "reliability": {
@@ -2500,6 +2747,19 @@
         "precision": 0.5133,
         "f1": 0.3659,
         "youden": -0.0318
+      },
+      "paired_diff": {
+        "cases": 220,
+        "tp": 19,
+        "fp": 8,
+        "tn": 102,
+        "fn": 91,
+        "tpr": 0.1727,
+        "fpr": 0.0727,
+        "precision": 0.7037,
+        "f1": 0.2774,
+        "youden": 0.1,
+        "pairs": 110
       }
     },
     "secrets": {
@@ -2528,6 +2788,19 @@
         "precision": 0.6571,
         "f1": 0.3046,
         "youden": 0.0907
+      },
+      "paired_diff": {
+        "cases": 268,
+        "tp": 24,
+        "fp": 5,
+        "tn": 129,
+        "fn": 110,
+        "tpr": 0.1791,
+        "fpr": 0.0373,
+        "precision": 0.8276,
+        "f1": 0.2945,
+        "youden": 0.1418,
+        "pairs": 134
       }
     },
     "securecookie": {
@@ -3034,6 +3307,19 @@
         "precision": 1.0,
         "f1": 0.0769,
         "youden": 0.04
+      },
+      "paired_diff": {
+        "cases": 100,
+        "tp": 2,
+        "fp": 0,
+        "tn": 50,
+        "fn": 48,
+        "tpr": 0.04,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.0769,
+        "youden": 0.04,
+        "pairs": 50
       }
     },
     "ironoak_dockerfile": {
@@ -3062,6 +3348,19 @@
         "precision": 0.5217,
         "f1": 0.6857,
         "youden": 0.0833
+      },
+      "paired_diff": {
+        "cases": 24,
+        "tp": 6,
+        "fp": 0,
+        "tn": 12,
+        "fn": 6,
+        "tpr": 0.5,
+        "fpr": 0.0,
+        "precision": 1.0,
+        "f1": 0.6667,
+        "youden": 0.5,
+        "pairs": 12
       }
     },
     "ironoak_kotlin": {
@@ -3174,6 +3473,19 @@
         "precision": 0.4755,
         "f1": 0.5757,
         "youden": -0.0752
+      },
+      "paired_diff": {
+        "cases": 266,
+        "tp": 47,
+        "fp": 41,
+        "tn": 92,
+        "fn": 86,
+        "tpr": 0.3534,
+        "fpr": 0.3083,
+        "precision": 0.5341,
+        "f1": 0.4253,
+        "youden": 0.0451,
+        "pairs": 133
       }
     },
     "kics_iac": {
@@ -3202,6 +3514,19 @@
         "precision": 0.5713,
         "f1": 0.4955,
         "youden": 0.1091
+      },
+      "paired_diff": {
+        "cases": 2254,
+        "tp": 232,
+        "fp": 53,
+        "tn": 1074,
+        "fn": 895,
+        "tpr": 0.2059,
+        "fpr": 0.047,
+        "precision": 0.814,
+        "f1": 0.3286,
+        "youden": 0.1588,
+        "pairs": 1127
       }
     },
     "kics_json": {
@@ -3230,6 +3555,19 @@
         "precision": 0.6486,
         "f1": 0.0497,
         "youden": 0.0118
+      },
+      "paired_diff": {
+        "cases": 1858,
+        "tp": 16,
+        "fp": 5,
+        "tn": 924,
+        "fn": 913,
+        "tpr": 0.0172,
+        "fpr": 0.0054,
+        "precision": 0.7619,
+        "f1": 0.0337,
+        "youden": 0.0118,
+        "pairs": 929
       }
     },
     "kics_yaml": {
@@ -3258,6 +3596,19 @@
         "precision": 0.5325,
         "f1": 0.2598,
         "youden": 0.0209
+      },
+      "paired_diff": {
+        "cases": 2864,
+        "tp": 79,
+        "fp": 33,
+        "tn": 1399,
+        "fn": 1353,
+        "tpr": 0.0552,
+        "fpr": 0.023,
+        "precision": 0.7054,
+        "f1": 0.1023,
+        "youden": 0.0321,
+        "pairs": 1432
       }
     },
     "libinjection_sql": {
@@ -3516,7 +3867,7 @@
   "performance": {
     "elapsed_sec": 0.79,
     "files": 35860,
-    "bytes": 44556726,
+    "bytes": 44556802,
     "files_per_sec": 45392.41,
     "mb_per_sec": 56.401
   }

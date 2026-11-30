@@ -1,534 +1,558 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 745" width="1220" height="745" role="img" aria-label="23-Language x 25-Engine Strictly Independent Blind-Spot Matrix (34,746 Cases)">
-<rect x="0.5" y="0.5" width="1219" height="744" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
-<text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0f172a">23-Language x 25-Engine Strictly Independent Blind-Spot Matrix (34,746 Cases)</text>
-<text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">True out-of-the-box defaults · Strict CWE Youden J (%) on strictly independent cases · Gray = unsupported · Red = &lt;=0% · Teal = stronger</text>
-<text x="234.6" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">OpenGrep</text>
-<text x="234.6" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">2.1</text>
-<text x="335.8" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Semgrep</text>
-<text x="335.8" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">p/default</text>
-<text x="437.0" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Batou</text>
-<text x="437.0" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">default</text>
-<text x="538.2" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">CodeQL 2.27</text>
-<text x="538.2" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(12 langs)</text>
-<text x="639.4" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Bearer 2.1</text>
-<text x="639.4" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(7 langs)</text>
-<text x="740.6" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Cppcheck</text>
-<text x="740.6" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(C / C++)</text>
-<text x="841.8" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Clang SA 21</text>
-<text x="841.8" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(C / C++)</text>
-<text x="943.0" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Checkov 3.4</text>
-<text x="943.0" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(IaC/Docker)</text>
-<text x="1044.2" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Trivy 0.76</text>
-<text x="1044.2" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(IaC/Docker)</text>
-<text x="1145.4" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Specialist*</text>
-<text x="1145.4" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(9 tools)</text>
-<text x="172" y="131" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">asm</text>
-<text x="26" y="131" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,170</text>
-<rect x="186.5" y="116" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +0.2%</text>
-<rect x="287.7" y="116" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="335.8" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="388.9" y="116" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="437.0" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="490.1" y="116" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="538.2" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="591.3" y="116" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="116" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="116" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="116" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="116" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="116" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1145.4" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<text x="172" y="156" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">bash</text>
-<text x="26" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=458</text>
-<rect x="186.5" y="141" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="234.6" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="287.7" y="141" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="335.8" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="388.9" y="141" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="437.0" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +0.9%</text>
-<rect x="490.1" y="141" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="538.2" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="591.3" y="141" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="141" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="141" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="141" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="141" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="141" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="1145.4" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +2.2%</text>
-<text x="172" y="181" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">c</text>
-<text x="26" y="181" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,392</text>
-<rect x="186.5" y="166" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +3.9%</text>
-<rect x="287.7" y="166" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="335.8" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="388.9" y="166" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="437.0" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +7.0%</text>
-<rect x="490.1" y="166" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="538.2" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +3.1%</text>
-<rect x="591.3" y="166" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="166" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="740.6" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">+14.0%</text>
-<rect x="793.7" y="166" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="841.8" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">+12.6%</text>
-<rect x="894.9" y="166" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="166" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="166" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1145.4" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<text x="172" y="206" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">cpp</text>
-<text x="26" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=2,112</text>
-<rect x="186.5" y="191" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="234.6" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="287.7" y="191" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="335.8" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="388.9" y="191" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="437.0" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +5.8%</text>
-<rect x="490.1" y="191" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="538.2" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +3.2%</text>
-<rect x="591.3" y="191" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="191" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="740.6" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">+12.2%</text>
-<rect x="793.7" y="191" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="841.8" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +9.2%</text>
-<rect x="894.9" y="191" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="191" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="191" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1145.4" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<text x="172" y="231" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">csharp</text>
-<text x="26" y="231" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,328</text>
-<rect x="186.5" y="216" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +0.1%</text>
-<rect x="287.7" y="216" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="335.8" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +0.1%</text>
-<rect x="388.9" y="216" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="437.0" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +3.8%</text>
-<rect x="490.1" y="216" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="538.2" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +8.6%</text>
-<rect x="591.3" y="216" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="216" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="216" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="216" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="216" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="216" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1145.4" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<text x="172" y="256" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">dockerfile</text>
-<text x="26" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=290</text>
-<rect x="186.5" y="241" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +2.1%</text>
-<rect x="287.7" y="241" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="335.8" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="388.9" y="241" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="437.0" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="490.1" y="241" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="538.2" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="591.3" y="241" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="241" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="241" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="241" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="943.0" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +6.9%</text>
-<rect x="996.1" y="241" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="1044.2" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">+11.7%</text>
-<rect x="1097.3" y="241" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="1145.4" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +9.7%</text>
-<text x="172" y="281" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">go</text>
-<text x="26" y="281" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,220</text>
-<rect x="186.5" y="266" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="234.6" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+23.9%</text>
-<rect x="287.7" y="266" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="335.8" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+23.9%</text>
-<rect x="388.9" y="266" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="437.0" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+34.3%</text>
-<rect x="490.1" y="266" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="538.2" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+18.7%</text>
-<rect x="591.3" y="266" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="639.4" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+19.0%</text>
-<rect x="692.5" y="266" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="266" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="266" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="266" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="266" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="1145.4" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+18.0%</text>
-<text x="172" y="306" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">hcl</text>
-<text x="26" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=2,280</text>
-<rect x="186.5" y="291" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +8.4%</text>
-<rect x="287.7" y="291" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="335.8" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +5.7%</text>
-<rect x="388.9" y="291" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="437.0" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="490.1" y="291" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="538.2" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="591.3" y="291" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="291" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="291" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="291" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="943.0" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">+11.2%</text>
-<rect x="996.1" y="291" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="1044.2" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +4.8%</text>
-<rect x="1097.3" y="291" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1145.4" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<text x="172" y="331" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">html</text>
-<text x="26" y="331" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,238</text>
-<rect x="186.5" y="316" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +1.0%</text>
-<rect x="287.7" y="316" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="335.8" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +0.2%</text>
-<rect x="388.9" y="316" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="437.0" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="490.1" y="316" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="538.2" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="591.3" y="316" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="316" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="316" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="316" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="316" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="316" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1145.4" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<text x="172" y="356" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">java</text>
-<text x="26" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=4,182</text>
-<rect x="186.5" y="341" width="96.2" height="21" rx="4" fill="#ccfbf1"/>
-<text x="234.6" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#115e59">+37.0%</text>
-<rect x="287.7" y="341" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="335.8" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+33.7%</text>
-<rect x="388.9" y="341" width="96.2" height="21" rx="4" fill="#ccfbf1"/>
-<text x="437.0" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#115e59">+41.2%</text>
-<rect x="490.1" y="341" width="96.2" height="21" rx="4" fill="#ccfbf1"/>
-<text x="538.2" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#115e59">+48.0%</text>
-<rect x="591.3" y="341" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="639.4" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+29.3%</text>
-<rect x="692.5" y="341" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="341" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="341" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="341" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="341" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="1145.4" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<text x="172" y="381" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">javascript</text>
-<text x="26" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,440</text>
-<rect x="186.5" y="366" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +6.4%</text>
-<rect x="287.7" y="366" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="335.8" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +5.0%</text>
-<rect x="388.9" y="366" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="437.0" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +8.3%</text>
-<rect x="490.1" y="366" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="538.2" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+17.4%</text>
-<rect x="591.3" y="366" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="639.4" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +5.4%</text>
-<rect x="692.5" y="366" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="366" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="366" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="366" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="366" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="1145.4" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +0.6%</text>
-<text x="172" y="406" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">json</text>
-<text x="26" y="406" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,878</text>
-<rect x="186.5" y="391" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +0.3%</text>
-<rect x="287.7" y="391" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="335.8" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +0.3%</text>
-<rect x="388.9" y="391" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="437.0" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="490.1" y="391" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="538.2" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="591.3" y="391" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="391" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="391" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="391" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="943.0" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +8.1%</text>
-<rect x="996.1" y="391" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="1044.2" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +3.4%</text>
-<rect x="1097.3" y="391" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1145.4" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<text x="172" y="431" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">kotlin</text>
-<text x="26" y="431" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=140</text>
-<rect x="186.5" y="416" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">+10.0%</text>
-<rect x="287.7" y="416" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="335.8" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +7.1%</text>
-<rect x="388.9" y="416" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="437.0" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">+12.9%</text>
-<rect x="490.1" y="416" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="538.2" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +8.6%</text>
-<rect x="591.3" y="416" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="416" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="416" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="416" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="416" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="416" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="1145.4" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<text x="172" y="456" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">php</text>
-<text x="26" y="456" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,444</text>
-<rect x="186.5" y="441" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +6.1%</text>
-<rect x="287.7" y="441" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="335.8" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +2.5%</text>
-<rect x="388.9" y="441" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="437.0" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">+13.3%</text>
-<rect x="490.1" y="441" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="538.2" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="591.3" y="441" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="639.4" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +2.2%</text>
-<rect x="692.5" y="441" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="441" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="441" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="441" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="441" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="1145.4" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +0.3%</text>
-<text x="172" y="481" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">php_only</text>
-<text x="26" y="481" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,424</text>
-<rect x="186.5" y="466" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="234.6" y="480.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="287.7" y="466" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="335.8" y="480.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="388.9" y="466" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="437.0" y="480.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="490.1" y="466" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="538.2" y="480.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="591.3" y="466" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="480.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="466" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="480.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="466" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="480.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="466" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="480.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="466" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="480.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="466" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="1145.4" y="480.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<text x="172" y="506" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">python</text>
-<text x="26" y="506" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=3,438</text>
-<rect x="186.5" y="491" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="234.6" y="505.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+16.1%</text>
-<rect x="287.7" y="491" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="335.8" y="505.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">+13.4%</text>
-<rect x="388.9" y="491" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="437.0" y="505.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+23.5%</text>
-<rect x="490.1" y="491" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="538.2" y="505.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +8.8%</text>
-<rect x="591.3" y="491" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="639.4" y="505.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+20.8%</text>
-<rect x="692.5" y="491" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="505.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="491" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="505.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="491" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="505.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="491" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="505.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="491" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="1145.4" y="505.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+25.3%</text>
-<text x="172" y="531" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">ruby</text>
-<text x="26" y="531" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,360</text>
-<rect x="186.5" y="516" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="530.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +6.2%</text>
-<rect x="287.7" y="516" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="335.8" y="530.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +7.6%</text>
-<rect x="388.9" y="516" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="437.0" y="530.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +2.2%</text>
-<rect x="490.1" y="516" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="538.2" y="530.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">+10.0%</text>
-<rect x="591.3" y="516" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="639.4" y="530.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +1.8%</text>
-<rect x="692.5" y="516" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="530.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="516" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="530.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="516" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="530.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="516" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="530.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="516" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="1145.4" y="530.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +6.3%</text>
-<text x="172" y="556" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">rust</text>
-<text x="26" y="556" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,206</text>
-<rect x="186.5" y="541" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="555.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +4.6%</text>
-<rect x="287.7" y="541" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="335.8" y="555.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="388.9" y="541" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="437.0" y="555.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +8.3%</text>
-<rect x="490.1" y="541" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="538.2" y="555.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +4.3%</text>
-<rect x="591.3" y="541" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="555.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="541" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="555.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="541" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="555.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="541" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="555.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="541" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="555.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="541" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1145.4" y="555.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<text x="172" y="581" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">sql</text>
-<text x="26" y="581" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=820</text>
-<rect x="186.5" y="566" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="234.6" y="580.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="287.7" y="566" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="335.8" y="580.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="388.9" y="566" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="437.0" y="580.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="490.1" y="566" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="538.2" y="580.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="591.3" y="566" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="580.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="566" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="580.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="566" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="580.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="566" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="580.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="566" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="580.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="566" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1145.4" y="580.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<text x="172" y="606" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">swift</text>
-<text x="26" y="606" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=120</text>
-<rect x="186.5" y="591" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="605.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">+10.0%</text>
-<rect x="287.7" y="591" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="335.8" y="605.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +3.3%</text>
-<rect x="388.9" y="591" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="437.0" y="605.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+21.7%</text>
-<rect x="490.1" y="591" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="538.2" y="605.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +3.3%</text>
-<rect x="591.3" y="591" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="605.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="591" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="605.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="591" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="605.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="591" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="605.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="591" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="605.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="591" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1145.4" y="605.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<text x="172" y="631" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">toml</text>
-<text x="26" y="631" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,420</text>
-<rect x="186.5" y="616" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="234.6" y="630.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> -0.1%</text>
-<rect x="287.7" y="616" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="335.8" y="630.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="388.9" y="616" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="437.0" y="630.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="490.1" y="616" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="538.2" y="630.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="591.3" y="616" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="630.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="616" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="630.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="616" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="630.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="616" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="630.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="616" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="630.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="616" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1145.4" y="630.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<text x="172" y="656" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">typescript</text>
-<text x="26" y="656" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=1,522</text>
-<rect x="186.5" y="641" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="655.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +6.7%</text>
-<rect x="287.7" y="641" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="335.8" y="655.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +5.3%</text>
-<rect x="388.9" y="641" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="437.0" y="655.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +3.5%</text>
-<rect x="490.1" y="641" width="96.2" height="21" rx="4" fill="#e0f2fe"/>
-<text x="538.2" y="655.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#075985">+17.3%</text>
-<rect x="591.3" y="641" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="639.4" y="655.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +6.4%</text>
-<rect x="692.5" y="641" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="655.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="641" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="655.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="641" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="943.0" y="655.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="996.1" y="641" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1044.2" y="655.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="1097.3" y="641" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="1145.4" y="655.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +0.8%</text>
-<text x="172" y="681" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#0f172a">yaml</text>
-<text x="26" y="681" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">n=2,864</text>
-<rect x="186.5" y="666" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="234.6" y="680.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +2.6%</text>
-<rect x="287.7" y="666" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="335.8" y="680.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +2.4%</text>
-<rect x="388.9" y="666" width="96.2" height="21" rx="4" fill="#fee2e2"/>
-<text x="437.0" y="680.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b"> +0.0%</text>
-<rect x="490.1" y="666" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="538.2" y="680.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="591.3" y="666" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="639.4" y="680.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="692.5" y="666" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="740.6" y="680.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="793.7" y="666" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="841.8" y="680.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<rect x="894.9" y="666" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="943.0" y="680.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +5.7%</text>
-<rect x="996.1" y="666" width="96.2" height="21" rx="4" fill="#fef3c7"/>
-<text x="1044.2" y="680.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e"> +2.4%</text>
-<rect x="1097.3" y="666" width="96.2" height="21" rx="4" fill="#f1f5f9"/>
-<text x="1145.4" y="680.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#94a3b8">n/a</text>
-<line x1="28" y1="711" x2="1192" y2="711" stroke="#e2e8f0"/>
-<text x="28" y="730" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#64748b">*Specialist: Ruff (Py), Gosec (Go), ESLint (JS/TS), Psalm (PHP), ShellCheck (Bash), PMD (Java), Brakeman (Ruby), Hadolint (Dockerfile), Detekt (Kotlin)</text>
-<text x="1192" y="730" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#64748b">ironoak-sec/ironoak-sast-bench</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 788" width="1220" height="788" role="img" aria-label="3-Tier Blind-Spot Matrix — 23 Languages + AWS CDK x 26 Engines (34,746 Cases)">
+<rect x="0.5" y="0.5" width="1219" height="787" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0f172a">3-Tier Blind-Spot Matrix — 23 Languages + AWS CDK x 26 Engines (34,746 Cases)</text>
+<text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Application SAST (rows 1–14) · IaC &amp; Containers Paired-Diff* (rows 15–19) · SCA &amp; Embedded Modes (rows 20–24) · Gray = not applicable</text>
+<text x="242.2" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">OpenGrep</text>
+<text x="242.2" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">2.1</text>
+<text x="342.6" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Semgrep</text>
+<text x="342.6" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">p/default</text>
+<text x="443.0" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Batou</text>
+<text x="443.0" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">default</text>
+<text x="543.4" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">CodeQL 2.27</text>
+<text x="543.4" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(12 langs)</text>
+<text x="643.8" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Bearer 2.1</text>
+<text x="643.8" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(7 langs)</text>
+<text x="744.2" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Cppcheck</text>
+<text x="744.2" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(C / C++)</text>
+<text x="844.6" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Checkov 3.4</text>
+<text x="844.6" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(IaC diff*)</text>
+<text x="945.0" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Trivy 0.76</text>
+<text x="945.0" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(IaC/SCA*)</text>
+<text x="1045.4" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">OSV-Scanner</text>
+<text x="1045.4" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(Cargo SCA)</text>
+<text x="1145.8" y="92" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="700" fill="#0f172a">Specialist†</text>
+<text x="1145.8" y="105" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="8.9" fill="#64748b">(10 tools)</text>
+<text x="180" y="131" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">java</text>
+<text x="26" y="131" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=4,182</text>
+<rect x="194.5" y="116" width="95.4" height="21" rx="4" fill="#ccfbf1"/>
+<text x="242.2" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#115e59">+37.0%</text>
+<rect x="294.9" y="116" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="342.6" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+33.7%</text>
+<rect x="395.3" y="116" width="95.4" height="21" rx="4" fill="#ccfbf1"/>
+<text x="443.0" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#115e59">+41.2%</text>
+<rect x="495.7" y="116" width="95.4" height="21" rx="4" fill="#ccfbf1"/>
+<text x="543.4" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#115e59">+48.0%</text>
+<rect x="596.1" y="116" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="643.8" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+29.3%</text>
+<rect x="696.5" y="116" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="116" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="116" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="116" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="116" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="1145.8" y="130.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<text x="180" y="156" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">go</text>
+<text x="26" y="156" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=1,220</text>
+<rect x="194.5" y="141" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="242.2" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+23.9%</text>
+<rect x="294.9" y="141" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="342.6" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+23.9%</text>
+<rect x="395.3" y="141" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="443.0" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+34.3%</text>
+<rect x="495.7" y="141" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="543.4" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+18.7%</text>
+<rect x="596.1" y="141" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="643.8" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+19.0%</text>
+<rect x="696.5" y="141" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="141" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="141" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="141" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="141" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="1145.8" y="155.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+18.0%</text>
+<text x="180" y="181" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">python</text>
+<text x="26" y="181" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=3,438</text>
+<rect x="194.5" y="166" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="242.2" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+16.1%</text>
+<rect x="294.9" y="166" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="342.6" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+13.4%</text>
+<rect x="395.3" y="166" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="443.0" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+23.5%</text>
+<rect x="495.7" y="166" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="543.4" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +8.8%</text>
+<rect x="596.1" y="166" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="643.8" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+20.8%</text>
+<rect x="696.5" y="166" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="166" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="166" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="166" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="166" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="1145.8" y="180.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+25.3%</text>
+<text x="180" y="206" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">swift</text>
+<text x="26" y="206" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=120</text>
+<rect x="194.5" y="191" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+10.0%</text>
+<rect x="294.9" y="191" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="342.6" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +3.3%</text>
+<rect x="395.3" y="191" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="443.0" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+21.7%</text>
+<rect x="495.7" y="191" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="543.4" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +3.3%</text>
+<rect x="596.1" y="191" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="191" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="191" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="191" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="191" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="191" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1145.8" y="205.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<text x="180" y="231" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">javascript</text>
+<text x="26" y="231" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=1,440</text>
+<rect x="194.5" y="216" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +6.4%</text>
+<rect x="294.9" y="216" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="342.6" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +5.0%</text>
+<rect x="395.3" y="216" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="443.0" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +8.3%</text>
+<rect x="495.7" y="216" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="543.4" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+17.4%</text>
+<rect x="596.1" y="216" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="643.8" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +5.4%</text>
+<rect x="696.5" y="216" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="216" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="216" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="216" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="216" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="1145.8" y="230.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +0.6%</text>
+<text x="180" y="256" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">typescript</text>
+<text x="26" y="256" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=1,522</text>
+<rect x="194.5" y="241" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +6.7%</text>
+<rect x="294.9" y="241" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="342.6" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +5.3%</text>
+<rect x="395.3" y="241" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="443.0" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +3.5%</text>
+<rect x="495.7" y="241" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="543.4" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+17.3%</text>
+<rect x="596.1" y="241" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="643.8" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +6.4%</text>
+<rect x="696.5" y="241" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="241" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="241" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="241" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="241" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="1145.8" y="255.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +0.8%</text>
+<text x="180" y="281" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">c</text>
+<text x="26" y="281" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=1,392</text>
+<rect x="194.5" y="266" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +3.9%</text>
+<rect x="294.9" y="266" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="342.6" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="395.3" y="266" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="443.0" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +7.0%</text>
+<rect x="495.7" y="266" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="543.4" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +3.1%</text>
+<rect x="596.1" y="266" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="266" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="744.2" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+14.0%</text>
+<rect x="796.9" y="266" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="266" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="266" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="266" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="1145.8" y="280.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+12.6%</text>
+<text x="180" y="306" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">php</text>
+<text x="26" y="306" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=1,444</text>
+<rect x="194.5" y="291" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +6.1%</text>
+<rect x="294.9" y="291" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="342.6" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +2.5%</text>
+<rect x="395.3" y="291" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="443.0" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+13.3%</text>
+<rect x="495.7" y="291" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="543.4" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="596.1" y="291" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="643.8" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +2.2%</text>
+<rect x="696.5" y="291" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="291" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="291" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="291" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="291" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="1145.8" y="305.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +0.3%</text>
+<text x="180" y="331" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">kotlin</text>
+<text x="26" y="331" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=140</text>
+<rect x="194.5" y="316" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+10.0%</text>
+<rect x="294.9" y="316" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="342.6" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +7.1%</text>
+<rect x="395.3" y="316" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="443.0" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+12.9%</text>
+<rect x="495.7" y="316" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="543.4" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+10.0%</text>
+<rect x="596.1" y="316" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="316" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="316" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="316" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="316" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="316" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="1145.8" y="330.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<text x="180" y="356" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">cpp</text>
+<text x="26" y="356" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=2,112</text>
+<rect x="194.5" y="341" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="242.2" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="294.9" y="341" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="342.6" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="395.3" y="341" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="443.0" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +5.8%</text>
+<rect x="495.7" y="341" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="543.4" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +3.2%</text>
+<rect x="596.1" y="341" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="341" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="744.2" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+12.2%</text>
+<rect x="796.9" y="341" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="341" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="341" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="341" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="1145.8" y="355.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +9.2%</text>
+<text x="180" y="381" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">ruby</text>
+<text x="26" y="381" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=1,360</text>
+<rect x="194.5" y="366" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +6.2%</text>
+<rect x="294.9" y="366" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="342.6" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +7.6%</text>
+<rect x="395.3" y="366" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="443.0" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +2.2%</text>
+<rect x="495.7" y="366" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="543.4" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+10.0%</text>
+<rect x="596.1" y="366" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="643.8" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +1.8%</text>
+<rect x="696.5" y="366" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="366" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="366" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="366" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="366" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="1145.8" y="380.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +6.3%</text>
+<text x="180" y="406" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">csharp</text>
+<text x="26" y="406" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=1,328</text>
+<rect x="194.5" y="391" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +0.1%</text>
+<rect x="294.9" y="391" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="342.6" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +0.1%</text>
+<rect x="395.3" y="391" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="443.0" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +3.8%</text>
+<rect x="495.7" y="391" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="543.4" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +8.6%</text>
+<rect x="596.1" y="391" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="391" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="391" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="391" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="391" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="391" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1145.8" y="405.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<text x="180" y="431" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">rust</text>
+<text x="26" y="431" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=1,206</text>
+<rect x="194.5" y="416" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +4.6%</text>
+<rect x="294.9" y="416" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="342.6" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="395.3" y="416" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="443.0" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +8.3%</text>
+<rect x="495.7" y="416" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="543.4" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +4.3%</text>
+<rect x="596.1" y="416" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="416" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="416" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="416" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="416" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="416" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1145.8" y="430.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<text x="180" y="456" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">bash</text>
+<text x="26" y="456" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SAST n=458</text>
+<rect x="194.5" y="441" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="242.2" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="294.9" y="441" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="342.6" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="395.3" y="441" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="443.0" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +0.9%</text>
+<rect x="495.7" y="441" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="543.4" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="596.1" y="441" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="441" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="441" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="441" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="441" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="441" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="1145.8" y="455.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +2.2%</text>
+<line x1="24" y1="467" x2="1196" y2="467" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/>
+<text x="180" y="489" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">dockerfile</text>
+<text x="26" y="489" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">IaC  n=290</text>
+<rect x="194.5" y="474" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="488.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +8.3%</text>
+<rect x="294.9" y="474" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="342.6" y="488.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> -6.2%</text>
+<rect x="395.3" y="474" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="443.0" y="488.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="495.7" y="474" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="543.4" y="488.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="596.1" y="474" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="488.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="474" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="488.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="474" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="844.6" y="488.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+23.4%</text>
+<rect x="897.3" y="474" width="95.4" height="21" rx="4" fill="#ccfbf1"/>
+<text x="945.0" y="488.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#115e59">+37.2%</text>
+<rect x="997.7" y="474" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="488.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="474" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="1145.8" y="488.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+33.8%</text>
+<text x="180" y="514" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">hcl</text>
+<text x="26" y="514" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">IaC  n=2,280</text>
+<rect x="194.5" y="499" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="242.2" y="513.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+15.9%</text>
+<rect x="294.9" y="499" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="342.6" y="513.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+11.6%</text>
+<rect x="395.3" y="499" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="443.0" y="513.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="495.7" y="499" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="543.4" y="513.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="596.1" y="499" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="513.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="499" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="513.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="499" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="844.6" y="513.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+32.5%</text>
+<rect x="897.3" y="499" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="945.0" y="513.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+16.8%</text>
+<rect x="997.7" y="499" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="513.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="499" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1145.8" y="513.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<text x="180" y="539" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">json</text>
+<text x="26" y="539" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">IaC  n=1,878</text>
+<rect x="194.5" y="524" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="538.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +1.2%</text>
+<rect x="294.9" y="524" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="342.6" y="538.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +1.1%</text>
+<rect x="395.3" y="524" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="443.0" y="538.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="495.7" y="524" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="543.4" y="538.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="596.1" y="524" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="538.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="524" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="538.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="524" width="95.4" height="21" rx="4" fill="#e0f2fe"/>
+<text x="844.6" y="538.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#075985">+16.2%</text>
+<rect x="897.3" y="524" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="945.0" y="538.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+10.5%</text>
+<rect x="997.7" y="524" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="538.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="524" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1145.8" y="538.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<text x="180" y="564" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">yaml</text>
+<text x="26" y="564" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">IaC  n=2,864</text>
+<rect x="194.5" y="549" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +3.2%</text>
+<rect x="294.9" y="549" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="342.6" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +3.3%</text>
+<rect x="395.3" y="549" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="443.0" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="495.7" y="549" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="543.4" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="596.1" y="549" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="549" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="549" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="844.6" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+14.9%</text>
+<rect x="897.3" y="549" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="945.0" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">+13.5%</text>
+<rect x="997.7" y="549" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="549" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1145.8" y="563.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<text x="180" y="589" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">aws_cdk</text>
+<text x="26" y="589" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">IaC  n=100</text>
+<rect x="194.5" y="574" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="588.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +4.0%</text>
+<rect x="294.9" y="574" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="342.6" y="588.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="395.3" y="574" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="443.0" y="588.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="495.7" y="574" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="543.4" y="588.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="596.1" y="574" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="643.8" y="588.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +2.0%</text>
+<rect x="696.5" y="574" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="588.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="574" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="844.6" y="588.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="897.3" y="574" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="945.0" y="588.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="997.7" y="574" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="588.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="574" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1145.8" y="588.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<line x1="24" y1="600" x2="1196" y2="600" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1"/>
+<text x="180" y="622" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">toml</text>
+<text x="26" y="622" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SCA  n=1,420</text>
+<rect x="194.5" y="607" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="242.2" y="621.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> -0.1%</text>
+<rect x="294.9" y="607" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="342.6" y="621.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="395.3" y="607" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="443.0" y="621.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="495.7" y="607" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="543.4" y="621.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="596.1" y="607" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="621.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="607" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="621.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="607" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="621.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="607" width="95.4" height="21" rx="4" fill="#ccfbf1"/>
+<text x="945.0" y="621.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#115e59">+52.8%</text>
+<rect x="997.7" y="607" width="95.4" height="21" rx="4" fill="#0f766e"/>
+<text x="1045.4" y="621.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#ffffff">+65.5%</text>
+<rect x="1098.1" y="607" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1145.8" y="621.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<text x="180" y="647" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">html</text>
+<text x="26" y="647" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SCA  n=1,238</text>
+<rect x="194.5" y="632" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="646.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +1.0%</text>
+<rect x="294.9" y="632" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="342.6" y="646.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +0.2%</text>
+<rect x="395.3" y="632" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="443.0" y="646.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="495.7" y="632" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="543.4" y="646.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="596.1" y="632" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="646.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="632" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="646.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="632" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="646.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="632" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="646.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="632" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="646.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="632" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1145.8" y="646.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<text x="180" y="672" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">asm</text>
+<text x="26" y="672" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SCA  n=1,170</text>
+<rect x="194.5" y="657" width="95.4" height="21" rx="4" fill="#fef3c7"/>
+<text x="242.2" y="671.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e"> +0.2%</text>
+<rect x="294.9" y="657" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="342.6" y="671.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="395.3" y="657" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="443.0" y="671.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="495.7" y="657" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="543.4" y="671.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="596.1" y="657" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="671.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="657" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="671.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="657" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="671.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="657" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="671.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="657" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="671.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="657" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1145.8" y="671.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<text x="180" y="697" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">php_only</text>
+<text x="26" y="697" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SCA  n=1,424</text>
+<rect x="194.5" y="682" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="242.2" y="696.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="294.9" y="682" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="342.6" y="696.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="395.3" y="682" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="443.0" y="696.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="495.7" y="682" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="543.4" y="696.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="596.1" y="682" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="696.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="682" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="696.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="682" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="696.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="682" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="696.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="682" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="696.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="682" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="1145.8" y="696.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<text x="180" y="722" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">sql</text>
+<text x="26" y="722" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">SCA  n=820</text>
+<rect x="194.5" y="707" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="242.2" y="721.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="294.9" y="707" width="95.4" height="21" rx="4" fill="#fee2e2"/>
+<text x="342.6" y="721.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b"> +0.0%</text>
+<rect x="395.3" y="707" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="443.0" y="721.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="495.7" y="707" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="543.4" y="721.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="596.1" y="707" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="643.8" y="721.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="696.5" y="707" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="744.2" y="721.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="796.9" y="707" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="844.6" y="721.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="897.3" y="707" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="945.0" y="721.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="997.7" y="707" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1045.4" y="721.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<rect x="1098.1" y="707" width="95.4" height="21" rx="4" fill="#f1f5f9"/>
+<text x="1145.8" y="721.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#94a3b8">n/a</text>
+<line x1="28" y1="752" x2="1192" y2="752" stroke="#e2e8f0"/>
+<text x="28" y="771" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#64748b">*IaC uses Paired-Diff Youden J; Trivy column shows Trivy config (IaC) &amp; Trivy fs (Cargo SCA) · †Specialist: Ruff, Gosec, ESLint, Psalm, ShellCheck, PMD, Brakeman, Hadolint, Detekt, Clang SA</text>
+<text x="1192" y="771" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#64748b">ironoak-sec/ironoak-sast-bench</text>
 </svg>

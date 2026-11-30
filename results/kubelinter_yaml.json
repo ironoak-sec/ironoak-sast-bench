@@ -29,6 +29,19 @@
       "precision": 0.5,
       "f1": 0.1919,
       "youden": 0.0
+    },
+    "paired_diff": {
+      "cases": 2864,
+      "tp": 43,
+      "fp": 20,
+      "tn": 1412,
+      "fn": 1389,
+      "tpr": 0.03,
+      "fpr": 0.014,
+      "precision": 0.6825,
+      "f1": 0.0575,
+      "youden": 0.0161,
+      "pairs": 1432
     }
   },
   "independent_overall": {
@@ -57,6 +70,19 @@
       "precision": 0.5,
       "f1": 0.1919,
       "youden": 0.0
+    },
+    "paired_diff": {
+      "cases": 2864,
+      "tp": 43,
+      "fp": 20,
+      "tn": 1412,
+      "fn": 1389,
+      "tpr": 0.03,
+      "fpr": 0.014,
+      "precision": 0.6825,
+      "f1": 0.0575,
+      "youden": 0.0161,
+      "pairs": 1432
     }
   },
   "by_track": {
@@ -86,6 +112,19 @@
         "precision": 0.5,
         "f1": 0.1919,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 2864,
+        "tp": 43,
+        "fp": 20,
+        "tn": 1412,
+        "fn": 1389,
+        "tpr": 0.03,
+        "fpr": 0.014,
+        "precision": 0.6825,
+        "f1": 0.0575,
+        "youden": 0.0161,
+        "pairs": 1432
       }
     }
   },
@@ -116,6 +155,19 @@
         "precision": 0.5,
         "f1": 0.1919,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 2864,
+        "tp": 43,
+        "fp": 20,
+        "tn": 1412,
+        "fn": 1389,
+        "tpr": 0.03,
+        "fpr": 0.014,
+        "precision": 0.6825,
+        "f1": 0.0575,
+        "youden": 0.0161,
+        "pairs": 1432
       }
     }
   },
@@ -146,6 +198,19 @@
         "precision": 0.5,
         "f1": 0.1919,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 2864,
+        "tp": 43,
+        "fp": 20,
+        "tn": 1412,
+        "fn": 1389,
+        "tpr": 0.03,
+        "fpr": 0.014,
+        "precision": 0.6825,
+        "f1": 0.0575,
+        "youden": 0.0161,
+        "pairs": 1432
       }
     }
   },
@@ -176,6 +241,19 @@
         "precision": 0.4872,
         "f1": 0.5205,
         "youden": -0.0294
+      },
+      "paired_diff": {
+        "cases": 68,
+        "tp": 0,
+        "fp": 2,
+        "tn": 32,
+        "fn": 34,
+        "tpr": 0.0,
+        "fpr": 0.0588,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": -0.0588,
+        "pairs": 34
       }
     },
     "cmdi": {
@@ -204,6 +282,19 @@
         "precision": 0.0,
         "f1": 0.0,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 38,
+        "tp": 0,
+        "fp": 0,
+        "tn": 19,
+        "fn": 19,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "pairs": 19
       }
     },
     "crypto": {
@@ -232,6 +323,19 @@
         "precision": 0.5,
         "f1": 0.1317,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 422,
+        "tp": 2,
+        "fp": 2,
+        "tn": 209,
+        "fn": 209,
+        "tpr": 0.0095,
+        "fpr": 0.0095,
+        "precision": 0.5,
+        "f1": 0.0186,
+        "youden": 0.0,
+        "pairs": 211
       }
     },
     "infoleak": {
@@ -260,6 +364,19 @@
         "precision": 0.5,
         "f1": 0.1408,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 244,
+        "tp": 7,
+        "fp": 1,
+        "tn": 121,
+        "fn": 115,
+        "tpr": 0.0574,
+        "fpr": 0.0082,
+        "precision": 0.875,
+        "f1": 0.1077,
+        "youden": 0.0492,
+        "pairs": 122
       }
     },
     "logging": {
@@ -288,6 +405,19 @@
         "precision": 0.5,
         "f1": 0.1786,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 276,
+        "tp": 2,
+        "fp": 3,
+        "tn": 135,
+        "fn": 136,
+        "tpr": 0.0145,
+        "fpr": 0.0217,
+        "precision": 0.4,
+        "f1": 0.028,
+        "youden": -0.0072,
+        "pairs": 138
       }
     },
     "memory": {
@@ -316,6 +446,19 @@
         "precision": 0.0,
         "f1": 0.0,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 2,
+        "tp": 0,
+        "fp": 0,
+        "tn": 1,
+        "fn": 1,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "pairs": 1
       }
     },
     "misconfig": {
@@ -344,6 +487,19 @@
         "precision": 0.5031,
         "f1": 0.1739,
         "youden": 0.0013
+      },
+      "paired_diff": {
+        "cases": 1560,
+        "tp": 23,
+        "fp": 7,
+        "tn": 773,
+        "fn": 757,
+        "tpr": 0.0295,
+        "fpr": 0.009,
+        "precision": 0.7667,
+        "f1": 0.0568,
+        "youden": 0.0205,
+        "pairs": 780
       }
     },
     "redos": {
@@ -372,6 +528,19 @@
         "precision": 0.5,
         "f1": 0.549,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 46,
+        "tp": 6,
+        "fp": 1,
+        "tn": 22,
+        "fn": 17,
+        "tpr": 0.2609,
+        "fpr": 0.0435,
+        "precision": 0.8571,
+        "f1": 0.4,
+        "youden": 0.2174,
+        "pairs": 23
       }
     },
     "reliability": {
@@ -400,6 +569,19 @@
         "precision": 0.5,
         "f1": 0.3103,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 80,
+        "tp": 0,
+        "fp": 1,
+        "tn": 39,
+        "fn": 40,
+        "tpr": 0.0,
+        "fpr": 0.025,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": -0.025,
+        "pairs": 40
       }
     },
     "secrets": {
@@ -428,6 +610,19 @@
         "precision": 0.5,
         "f1": 0.1212,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 116,
+        "tp": 3,
+        "fp": 3,
+        "tn": 55,
+        "fn": 55,
+        "tpr": 0.0517,
+        "fpr": 0.0517,
+        "precision": 0.5,
+        "f1": 0.0938,
+        "youden": 0.0,
+        "pairs": 58
       }
     },
     "vuln_dep": {
@@ -456,6 +651,19 @@
         "precision": 0.5,
         "f1": 0.25,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 12,
+        "tp": 0,
+        "fp": 0,
+        "tn": 6,
+        "fn": 6,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "youden": 0.0,
+        "pairs": 6
       }
     }
   },
@@ -486,6 +694,19 @@
         "precision": 0.5,
         "f1": 0.1919,
         "youden": 0.0
+      },
+      "paired_diff": {
+        "cases": 2864,
+        "tp": 43,
+        "fp": 20,
+        "tn": 1412,
+        "fn": 1389,
+        "tpr": 0.03,
+        "fpr": 0.014,
+        "precision": 0.6825,
+        "f1": 0.0575,
+        "youden": 0.0161,
+        "pairs": 1432
       }
     }
   },

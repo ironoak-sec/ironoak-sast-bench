@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "tool": "CodeQL 2.27 (Swift)",
+  "tool": "CodeQL 2.27 (Swift 120/120)",
   "total_cases": 120,
   "independent_cases": 120,
   "overall": {
@@ -770,10 +770,10 @@
     }
   },
   "performance": {
-    "elapsed_sec": 236.27,
+    "elapsed_sec": 240.41,
     "files": 120,
-    "bytes": 43678,
-    "files_per_sec": 0.51,
+    "bytes": 43745,
+    "files_per_sec": 0.5,
     "mb_per_sec": 0.0
   }
 }

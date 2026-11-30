@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 718" width="1060" height="718" role="img" aria-label="ironoak-sast-bench Ground-Truth Corpus Coverage (35,836 Cases · All 23 Ironoak Languages)">
-<rect x="0.5" y="0.5" width="1059" height="717" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 722" width="1060" height="722" role="img" aria-label="ironoak-sast-bench Ground-Truth Corpus Coverage (35,836 Cases · All 23 Ironoak Languages)">
+<rect x="0.5" y="0.5" width="1059" height="721" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
 <text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0f172a">ironoak-sast-bench Ground-Truth Corpus Coverage (35,836 Cases · All 23 Ironoak Languages)</text>
-<text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">34,746 strictly independent, zero-clone cases (BenchProctor 15.4K + KICS 7.2K + OWASP 4K + Juliet 2.7K + RustSec/DOMPurify/ASM/SQL/Kt/Sw) + 1,090 Batou</text>
+<text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">34,746 strictly independent, zero-clone cases (BenchProctor 15.4K + KICS 7.2K + OWASP 4K + Juliet 2.7K + RustSec/DOMPurify/ASM/SQL/Kt/Sw/CDK) + 1,090 Batou</text>
 <rect x="28" y="69" width="14" height="10" rx="2.5" fill="#e11d48" opacity="0.88"/>
 <text x="48" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#0f172a">Vulnerable (TP targets: 17,857)</text>
 <rect x="296" y="69" width="14" height="10" rx="2.5" fill="#0f766e" opacity="0.85"/>
@@ -130,7 +130,7 @@
 <rect x="124" y="647" width="9.9" height="15" rx="2.5" fill="#e11d48" opacity="0.88"/>
 <rect x="133.9" y="647" width="9.9" height="15" rx="2.5" fill="#0f766e" opacity="0.85"/>
 <text x="151.9" y="659" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" font-weight="600" fill="#475569">120 (60V / 60S)</text>
-<line x1="28" y1="684" x2="1032" y2="684" stroke="#e2e8f0"/>
-<text x="28" y="703" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#64748b">Zero rename-clone padding: all 23/23 Ironoak languages carry 120 to 4,200 strictly unique, parser/compiler-verified TP/TN security cases</text>
-<text x="1032" y="703" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#64748b">ironoak-sec/ironoak-sast-bench</text>
+<line x1="28" y1="686" x2="1032" y2="686" stroke="#e2e8f0"/>
+<text x="28" y="705" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#64748b">Zero rename-clone padding: all 23/23 Ironoak languages + AWS CDK carry strictly unique, compiler/parser-verified TP/TN security cases</text>
+<text x="1032" y="705" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#64748b">ironoak-sec/ironoak-sast-bench</text>
 </svg>

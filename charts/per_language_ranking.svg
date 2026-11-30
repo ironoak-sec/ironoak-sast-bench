@@ -1,278 +1,313 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 789" width="1180" height="789" role="img" aria-label="Per-Language SAST Engine Ranking — True Out-of-the-Box Defaults (23 Languages · 25 Engines)">
-<rect x="0.5" y="0.5" width="1179" height="788" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
-<text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0f172a">Per-Language SAST Engine Ranking — True Out-of-the-Box Defaults (23 Languages · 25 Engines)</text>
-<text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Strictly independent Strict-CWE Youden&#x27;s J across 34,746 cases (excl. Batou tracks &amp; opt-in --with-regex) · Bar = #1, diamond = #2</text>
-<rect x="28.0" y="70" width="10" height="10" rx="2.5" fill="#7c3aed"/>
-<text x="42.0" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<rect x="122.1" y="70" width="10" height="10" rx="2.5" fill="#0f766e"/>
-<text x="136.1" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Batou (def)</text>
-<rect x="216.2" y="70" width="10" height="10" rx="2.5" fill="#4f46e5"/>
-<text x="230.2" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Checkov 3.4</text>
-<rect x="310.3" y="70" width="10" height="10" rx="2.5" fill="#ea580c"/>
-<text x="324.3" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Trivy 0.76</text>
-<rect x="398.3" y="70" width="10" height="10" rx="2.5" fill="#059669"/>
-<text x="412.3" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Ruff 0.17</text>
-<rect x="480.2" y="70" width="10" height="10" rx="2.5" fill="#0284c7"/>
-<text x="494.2" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Cppcheck 2.22</text>
-<rect x="586.5" y="70" width="10" height="10" rx="2.5" fill="#0891b2"/>
-<text x="600.5" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
-<rect x="686.7" y="70" width="10" height="10" rx="2.5" fill="#d97706"/>
-<text x="700.7" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">ShellCheck</text>
-<rect x="774.7" y="70" width="10" height="10" rx="2.5" fill="#e11d48"/>
-<text x="788.7" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">No engine &gt; 0%</text>
-<text x="28" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748b">Rank &amp; Language</text>
-<text x="654" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748b">#1 Default (Strict J)</text>
-<text x="864" y="104" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748b">rFPR*</text>
-<text x="900" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748b">#2 Runner-Up (Default)</text>
-<rect x="192" y="112" width="436" height="625" rx="6" fill="#f8fafc"/>
-<line x1="192.0" y1="112" x2="192.0" y2="737" stroke="#e2e8f0"/>
-<text x="192.0" y="105" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">0%</text>
-<line x1="279.2" y1="112" x2="279.2" y2="737" stroke="#e2e8f0"/>
-<text x="279.2" y="105" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">20%</text>
-<line x1="366.4" y1="112" x2="366.4" y2="737" stroke="#e2e8f0"/>
-<text x="366.4" y="105" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">40%</text>
-<line x1="453.6" y1="112" x2="453.6" y2="737" stroke="#e2e8f0"/>
-<text x="453.6" y="105" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">60%</text>
-<line x1="540.8" y1="112" x2="540.8" y2="737" stroke="#e2e8f0"/>
-<text x="540.8" y="105" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">80%</text>
-<line x1="628.0" y1="112" x2="628.0" y2="737" stroke="#e2e8f0"/>
-<text x="628.0" y="105" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#64748b">100%</text>
-<text x="46" y="133.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#1</text>
-<text x="58" y="133.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">java</text>
-<text x="182" y="133.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=4,182</text>
-<rect x="192" y="121.5" width="209.4" height="15.5" rx="3" fill="#7c3aed" opacity="0.90"/>
-<polygon points="371.8,124.9 376.2,129.3 371.8,133.7 367.4,129.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="133.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#7c3aed">+48.0%</text>
-<text x="706" y="133.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<text x="864" y="133.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#991b1b">57.6%</text>
-<text x="900" y="133.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Batou (def)</text>
-<text x="1152" y="133.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569">+41.2%</text>
-<rect x="24" y="143" width="1132" height="27" rx="4" fill="#f8fafc" opacity="0.75"/>
-<text x="46" y="160.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#2</text>
-<text x="58" y="160.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">go</text>
-<text x="182" y="160.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,220</text>
-<rect x="192" y="148.5" width="149.4" height="15.5" rx="3" fill="#0f766e" opacity="0.90"/>
-<polygon points="296.3,151.9 300.7,156.3 296.3,160.7 291.9,156.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="160.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#0f766e">+34.3%</text>
-<text x="706" y="160.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">Batou (def)</text>
-<text x="864" y="160.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#92400e">22.8%</text>
-<text x="900" y="160.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">OpenGrep 2.1</text>
-<text x="1152" y="160.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569">+23.9%</text>
-<text x="46" y="187.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#3</text>
-<text x="58" y="187.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">python</text>
-<text x="182" y="187.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=3,438</text>
-<rect x="192" y="175.5" width="110.5" height="15.5" rx="3" fill="#059669" opacity="0.90"/>
-<polygon points="297.5,178.9 301.9,183.3 297.5,187.7 293.1,183.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="187.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#059669">+25.3%</text>
-<text x="706" y="187.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">Ruff 0.17 (S)</text>
-<text x="864" y="187.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#92400e">17.9%</text>
-<text x="900" y="187.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Bandit 1.9</text>
-<text x="1152" y="187.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569">+24.2%</text>
-<rect x="24" y="197" width="1132" height="27" rx="4" fill="#f8fafc" opacity="0.75"/>
-<text x="46" y="214.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#4</text>
-<text x="58" y="214.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">swift</text>
-<text x="182" y="214.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=120</text>
-<rect x="192" y="202.5" width="94.5" height="15.5" rx="3" fill="#0f766e" opacity="0.90"/>
-<polygon points="235.6,205.9 240.0,210.3 235.6,214.7 231.2,210.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="214.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#0f766e">+21.7%</text>
-<text x="706" y="214.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">Batou (def)</text>
-<text x="864" y="214.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#92400e">16.7%</text>
-<text x="900" y="214.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">OpenGrep 2.1</text>
-<text x="1152" y="214.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569">+10.0%</text>
-<text x="46" y="241.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#5</text>
-<text x="58" y="241.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">javascript</text>
-<text x="182" y="241.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,440</text>
-<rect x="192" y="229.5" width="75.7" height="15.5" rx="3" fill="#7c3aed" opacity="0.90"/>
-<polygon points="228.3,232.9 232.7,237.3 228.3,241.7 223.9,237.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="241.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#7c3aed">+17.4%</text>
-<text x="706" y="241.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<text x="864" y="241.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0f766e">11.7%</text>
-<text x="900" y="241.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Batou (def)</text>
-<text x="1152" y="241.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +8.3%</text>
-<rect x="24" y="251" width="1132" height="27" rx="4" fill="#f8fafc" opacity="0.75"/>
-<text x="46" y="268.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#6</text>
-<text x="58" y="268.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">typescript</text>
-<text x="182" y="268.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,522</text>
-<rect x="192" y="256.5" width="75.6" height="15.5" rx="3" fill="#7c3aed" opacity="0.90"/>
-<polygon points="221.2,259.9 225.6,264.3 221.2,268.7 216.8,264.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="268.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#7c3aed">+17.3%</text>
-<text x="706" y="268.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<text x="864" y="268.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0f766e">13.3%</text>
-<text x="900" y="268.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">OpenGrep 2.1</text>
-<text x="1152" y="268.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +6.7%</text>
-<text x="46" y="295.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#7</text>
-<text x="58" y="295.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">c</text>
-<text x="182" y="295.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,392</text>
-<rect x="192" y="283.5" width="61.1" height="15.5" rx="3" fill="#0284c7" opacity="0.90"/>
-<polygon points="246.7,286.9 251.1,291.3 246.7,295.7 242.3,291.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="295.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#0284c7">+14.0%</text>
-<text x="706" y="295.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">Cppcheck 2.22</text>
-<text x="864" y="295.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0f766e"> 0.0%</text>
-<text x="900" y="295.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Clang SA 21</text>
-<text x="1152" y="295.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569">+12.6%</text>
-<rect x="24" y="305" width="1132" height="27" rx="4" fill="#f8fafc" opacity="0.75"/>
-<text x="46" y="322.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#8</text>
-<text x="58" y="322.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">php</text>
-<text x="182" y="322.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,444</text>
-<rect x="192" y="310.5" width="58.0" height="15.5" rx="3" fill="#0f766e" opacity="0.90"/>
-<polygon points="218.6,313.9 223.0,318.3 218.6,322.7 214.2,318.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="322.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#0f766e">+13.3%</text>
-<text x="706" y="322.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">Batou (def)</text>
-<text x="864" y="322.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#92400e">16.5%</text>
-<text x="900" y="322.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">OpenGrep 2.1</text>
-<text x="1152" y="322.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +6.1%</text>
-<text x="46" y="349.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#9</text>
-<text x="58" y="349.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">kotlin</text>
-<text x="182" y="349.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=140</text>
-<rect x="192" y="337.5" width="56.1" height="15.5" rx="3" fill="#0f766e" opacity="0.90"/>
-<polygon points="235.6,340.9 240.0,345.3 235.6,349.7 231.2,345.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="349.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#0f766e">+12.9%</text>
-<text x="706" y="349.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">Batou (def)</text>
-<text x="864" y="349.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0f766e">10.0%</text>
-<text x="900" y="349.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">OpenGrep 2.1</text>
-<text x="1152" y="349.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569">+10.0%</text>
-<rect x="24" y="359" width="1132" height="27" rx="4" fill="#f8fafc" opacity="0.75"/>
-<text x="46" y="376.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#10</text>
-<text x="58" y="376.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">cpp</text>
-<text x="182" y="376.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=2,112</text>
-<rect x="192" y="364.5" width="53.3" height="15.5" rx="3" fill="#0284c7" opacity="0.90"/>
-<polygon points="232.1,367.9 236.5,372.3 232.1,376.7 227.7,372.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="376.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#0284c7">+12.2%</text>
-<text x="706" y="376.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">Cppcheck 2.22</text>
-<text x="864" y="376.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0f766e"> 4.1%</text>
-<text x="900" y="376.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Clang SA 21</text>
-<text x="1152" y="376.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +9.2%</text>
-<text x="46" y="403.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#11</text>
-<text x="58" y="403.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">dockerfile</text>
-<text x="182" y="403.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=290</text>
-<rect x="192" y="391.5" width="51.1" height="15.5" rx="3" fill="#ea580c" opacity="0.90"/>
-<polygon points="234.1,394.9 238.5,399.3 234.1,403.7 229.7,399.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="403.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#ea580c">+11.7%</text>
-<text x="706" y="403.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">Trivy 0.76</text>
-<text x="864" y="403.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#991b1b">99.3%</text>
-<text x="900" y="403.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Hadolint 2.15</text>
-<text x="1152" y="403.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +9.7%</text>
-<rect x="24" y="413" width="1132" height="27" rx="4" fill="#f8fafc" opacity="0.75"/>
-<text x="46" y="430.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#12</text>
-<text x="58" y="430.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">hcl</text>
-<text x="182" y="430.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=2,280</text>
-<rect x="192" y="418.5" width="49.0" height="15.5" rx="3" fill="#4f46e5" opacity="0.90"/>
-<polygon points="228.7,421.9 233.1,426.3 228.7,430.7 224.3,426.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="430.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#4f46e5">+11.2%</text>
-<text x="706" y="430.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">Checkov 3.4</text>
-<text x="864" y="430.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#991b1b">69.4%</text>
-<text x="900" y="430.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">OpenGrep 2.1</text>
-<text x="1152" y="430.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +8.4%</text>
-<text x="46" y="457.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#13</text>
-<text x="58" y="457.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">ruby</text>
-<text x="182" y="457.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,360</text>
-<rect x="192" y="445.5" width="43.6" height="15.5" rx="3" fill="#7c3aed" opacity="0.90"/>
-<polygon points="225.4,448.9 229.8,453.3 225.4,457.7 221.0,453.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="457.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#7c3aed">+10.0%</text>
-<text x="706" y="457.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<text x="864" y="457.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#92400e">29.0%</text>
-<text x="900" y="457.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Semgrep (def)</text>
-<text x="1152" y="457.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +7.6%</text>
-<rect x="24" y="467" width="1132" height="27" rx="4" fill="#f8fafc" opacity="0.75"/>
-<text x="46" y="484.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#14</text>
-<text x="58" y="484.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">csharp</text>
-<text x="182" y="484.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,328</text>
-<rect x="192" y="472.5" width="37.4" height="15.5" rx="3" fill="#7c3aed" opacity="0.90"/>
-<polygon points="208.4,475.9 212.8,480.3 208.4,484.7 204.0,480.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="484.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#7c3aed"> +8.6%</text>
-<text x="706" y="484.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
-<text x="864" y="484.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0f766e"> 1.4%</text>
-<text x="900" y="484.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Batou (def)</text>
-<text x="1152" y="484.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +3.8%</text>
-<text x="46" y="511.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#15</text>
-<text x="58" y="511.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">rust</text>
-<text x="182" y="511.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,206</text>
-<rect x="192" y="499.5" width="36.1" height="15.5" rx="3" fill="#0f766e" opacity="0.90"/>
-<polygon points="212.2,502.9 216.6,507.3 212.2,511.7 207.8,507.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="511.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#0f766e"> +8.3%</text>
-<text x="706" y="511.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">Batou (def)</text>
-<text x="864" y="511.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#92400e">23.1%</text>
-<text x="900" y="511.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">OpenGrep 2.1</text>
-<text x="1152" y="511.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +4.6%</text>
-<rect x="24" y="521" width="1132" height="27" rx="4" fill="#f8fafc" opacity="0.75"/>
-<text x="46" y="538.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#16</text>
-<text x="58" y="538.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">json</text>
-<text x="182" y="538.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,878</text>
-<rect x="192" y="526.5" width="35.3" height="15.5" rx="3" fill="#4f46e5" opacity="0.90"/>
-<polygon points="206.9,529.9 211.3,534.3 206.9,538.7 202.5,534.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="538.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#4f46e5"> +8.1%</text>
-<text x="706" y="538.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">Checkov 3.4</text>
-<text x="864" y="538.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#991b1b">69.3%</text>
-<text x="900" y="538.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Trivy 0.76</text>
-<text x="1152" y="538.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +3.4%</text>
-<text x="46" y="565.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#17</text>
-<text x="58" y="565.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">yaml</text>
-<text x="182" y="565.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=2,864</text>
-<rect x="192" y="553.5" width="25.0" height="15.5" rx="3" fill="#4f46e5" opacity="0.90"/>
-<polygon points="203.2,556.9 207.6,561.3 203.2,565.7 198.8,561.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="565.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#4f46e5"> +5.7%</text>
-<text x="706" y="565.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">Checkov 3.4</text>
-<text x="864" y="565.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#991b1b">57.3%</text>
-<text x="900" y="565.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">OpenGrep 2.1</text>
-<text x="1152" y="565.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +2.6%</text>
-<rect x="24" y="575" width="1132" height="27" rx="4" fill="#f8fafc" opacity="0.75"/>
-<text x="46" y="592.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#18</text>
-<text x="58" y="592.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">bash</text>
-<text x="182" y="592.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=458</text>
-<rect x="192" y="580.5" width="9.5" height="15.5" rx="3" fill="#d97706" opacity="0.90"/>
-<polygon points="195.8,583.9 200.2,588.3 195.8,592.7 191.4,588.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="592.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#d97706"> +2.2%</text>
-<text x="706" y="592.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">ShellCheck</text>
-<text x="864" y="592.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#92400e">35.8%</text>
-<text x="900" y="592.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Batou (def)</text>
-<text x="1152" y="592.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +0.9%</text>
-<text x="46" y="619.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#19</text>
-<text x="58" y="619.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">html</text>
-<text x="182" y="619.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,238</text>
-<rect x="192" y="607.5" width="4.2" height="15.5" rx="3" fill="#0891b2" opacity="0.90"/>
-<polygon points="192.7,610.9 197.1,615.3 192.7,619.7 188.3,615.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="619.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#0891b2"> +1.0%</text>
-<text x="706" y="619.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
-<text x="864" y="619.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0f766e"> 0.8%</text>
-<text x="900" y="619.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Semgrep (def)</text>
-<text x="1152" y="619.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +0.2%</text>
-<rect x="24" y="629" width="1132" height="27" rx="4" fill="#f8fafc" opacity="0.75"/>
-<text x="46" y="646.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#20</text>
-<text x="58" y="646.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">asm</text>
-<text x="182" y="646.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,170</text>
-<rect x="192" y="634.5" width="4.0" height="15.5" rx="3" fill="#0891b2" opacity="0.90"/>
-<polygon points="192.7,637.9 197.1,642.3 192.7,646.7 188.3,642.3" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
-<text x="654" y="646.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" font-weight="700" fill="#0891b2"> +0.2%</text>
-<text x="706" y="646.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
-<text x="864" y="646.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" font-weight="700" fill="#0f766e"> 0.0%</text>
-<text x="900" y="646.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#475569">Gitleaks 8.30</text>
-<text x="1152" y="646.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#475569"> +0.2%</text>
-<text x="46" y="673.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#21</text>
-<text x="58" y="673.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">php_only</text>
-<text x="182" y="673.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,424</text>
-<rect x="192" y="661.5" width="4" height="15.5" rx="2" fill="#e11d48" opacity="0.85"/>
-<rect x="654" y="660.5" width="118" height="17.5" rx="4" fill="#fee2e2"/>
-<text x="713" y="672.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b">No engine &gt; 0%</text>
-<text x="864" y="673.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#94a3b8">—</text>
-<text x="900" y="673.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94a3b8">—</text>
-<rect x="24" y="683" width="1132" height="27" rx="4" fill="#f8fafc" opacity="0.75"/>
-<text x="46" y="700.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#22</text>
-<text x="58" y="700.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">toml</text>
-<text x="182" y="700.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=1,420</text>
-<rect x="192" y="688.5" width="4" height="15.5" rx="2" fill="#e11d48" opacity="0.85"/>
-<rect x="654" y="687.5" width="118" height="17.5" rx="4" fill="#fee2e2"/>
-<text x="713" y="699.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b">No engine &gt; 0%</text>
-<text x="864" y="700.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#94a3b8">—</text>
-<text x="900" y="700.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94a3b8">—</text>
-<text x="46" y="727.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">#23</text>
-<text x="58" y="727.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.3" font-weight="700" fill="#0f172a">sql</text>
-<text x="182" y="727.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.4" fill="#64748b">n=820</text>
-<rect x="192" y="715.5" width="4" height="15.5" rx="2" fill="#e11d48" opacity="0.85"/>
-<rect x="654" y="714.5" width="118" height="17.5" rx="4" fill="#fee2e2"/>
-<text x="713" y="726.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="700" fill="#991b1b">No engine &gt; 0%</text>
-<text x="864" y="727.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#94a3b8">—</text>
-<text x="900" y="727.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#94a3b8">—</text>
-<line x1="28" y1="755" x2="1152" y2="755" stroke="#e2e8f0"/>
-<text x="28" y="774" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" fill="#64748b">*rFPR = Any-Alert Safe-File FPR (% of safe controls triggering ANY finding of ANY CWE) · Opt-in batou --with-regex excluded from default ranking</text>
-<text x="1152" y="774" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.3" fill="#64748b">ironoak-sec/ironoak-sast-bench</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 900" width="1180" height="900" role="img" aria-label="Per-Language &amp; Per-Tier Security Engine Ranking — True Out-of-the-Box Defaults (23 Languages · 26 Engines)">
+<rect x="0.5" y="0.5" width="1179" height="899" rx="12" fill="#ffffff" stroke="#e2e8f0"/>
+<text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17.5" font-weight="700" fill="#0f172a">Per-Language &amp; Per-Tier Security Engine Ranking — True Out-of-the-Box Defaults (23 Languages · 26 Engines)</text>
+<text x="28" y="54" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">Separated by domain: Application SAST vs. IaC/Containers (Paired-Diff) vs. SCA/Payload Modes · 34,746 strictly independent cases</text>
+<rect x="28.0" y="69" width="10" height="10" rx="2.5" fill="#7c3aed"/>
+<text x="42.0" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
+<rect x="123.1" y="69" width="10" height="10" rx="2.5" fill="#0f766e"/>
+<text x="137.1" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Batou (def)</text>
+<rect x="218.2" y="69" width="10" height="10" rx="2.5" fill="#059669"/>
+<text x="232.2" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Ruff / OSV</text>
+<rect x="307.2" y="69" width="10" height="10" rx="2.5" fill="#0284c7"/>
+<text x="321.2" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Cppcheck</text>
+<rect x="384.0" y="69" width="10" height="10" rx="2.5" fill="#4f46e5"/>
+<text x="398.0" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Checkov 3.4</text>
+<rect x="479.1" y="69" width="10" height="10" rx="2.5" fill="#ea580c"/>
+<text x="493.1" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">Trivy 0.76</text>
+<rect x="568.1" y="69" width="10" height="10" rx="2.5" fill="#0891b2"/>
+<text x="582.1" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
+<rect x="669.3" y="69" width="10" height="10" rx="2.5" fill="#d97706"/>
+<text x="683.3" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">ShellCheck</text>
+<rect x="758.3" y="69" width="10" height="10" rx="2.5" fill="#e11d48"/>
+<text x="772.3" y="78" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#0f172a">No engine &gt; 0%</text>
+<text x="28" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748b">Tier &amp; Target</text>
+<text x="652" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748b">#1 Default Winner</text>
+<text x="868" y="104" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748b">Noise*</text>
+<text x="902" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10" font-weight="700" fill="#64748b">#2 Runner-Up (Default)</text>
+<text x="196.0" y="104" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#64748b">0%</text>
+<text x="282.0" y="104" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#64748b">20%</text>
+<text x="368.0" y="104" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#64748b">40%</text>
+<text x="454.0" y="104" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#64748b">60%</text>
+<text x="540.0" y="104" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#64748b">80%</text>
+<text x="626.0" y="104" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#64748b">100%</text>
+<rect x="24" y="114" width="1132" height="24" rx="5" fill="#f0fdfa"/>
+<text x="34" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#0f766e">1. APPLICATION SAST (14 Languages · Strict-CWE Youden&#x27;s J · Safe-File rFPR*)</text>
+<text x="868" y="130" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#0f766e">rFPR*</text>
+<rect x="196" y="142" width="430" height="364" rx="4" fill="#f8fafc"/>
+<line x1="196.0" y1="142" x2="196.0" y2="506" stroke="#e2e8f0"/>
+<line x1="282.0" y1="142" x2="282.0" y2="506" stroke="#e2e8f0"/>
+<line x1="368.0" y1="142" x2="368.0" y2="506" stroke="#e2e8f0"/>
+<line x1="454.0" y1="142" x2="454.0" y2="506" stroke="#e2e8f0"/>
+<line x1="540.0" y1="142" x2="540.0" y2="506" stroke="#e2e8f0"/>
+<line x1="626.0" y1="142" x2="626.0" y2="506" stroke="#e2e8f0"/>
+<text x="44" y="158.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#1</text>
+<text x="54" y="158.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">java</text>
+<text x="188" y="158.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=4,182</text>
+<rect x="196" y="147.2" width="206.5" height="15.0" rx="3" fill="#7c3aed" opacity="0.90"/>
+<polygon points="373.3,150.5 377.5,154.7 373.3,158.9 369.1,154.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="158.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#7c3aed">+48.0%</text>
+<text x="704" y="158.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
+<text x="868" y="158.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#991b1b">57.6%</text>
+<text x="902" y="158.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Batou (def)</text>
+<text x="1152" y="158.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569">+41.2%</text>
+<rect x="24" y="168" width="1132" height="26" rx="3" fill="#f8fafc" opacity="0.7"/>
+<text x="44" y="184.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#2</text>
+<text x="54" y="184.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">go</text>
+<text x="188" y="184.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,220</text>
+<rect x="196" y="173.2" width="147.3" height="15.0" rx="3" fill="#0f766e" opacity="0.90"/>
+<polygon points="298.9,176.5 303.1,180.7 298.9,184.9 294.7,180.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="184.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#0f766e">+34.3%</text>
+<text x="704" y="184.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">Batou (def)</text>
+<text x="868" y="184.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">22.8%</text>
+<text x="902" y="184.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">OpenGrep 2.1</text>
+<text x="1152" y="184.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569">+23.9%</text>
+<text x="44" y="210.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#3</text>
+<text x="54" y="210.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">python</text>
+<text x="188" y="210.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=3,438</text>
+<rect x="196" y="199.2" width="109.0" height="15.0" rx="3" fill="#059669" opacity="0.90"/>
+<polygon points="300.1,202.5 304.3,206.7 300.1,210.9 295.9,206.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="210.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#059669">+25.3%</text>
+<text x="704" y="210.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">Ruff 0.17 (S)</text>
+<text x="868" y="210.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">17.9%</text>
+<text x="902" y="210.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Bandit 1.9</text>
+<text x="1152" y="210.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569">+24.2%</text>
+<rect x="24" y="220" width="1132" height="26" rx="3" fill="#f8fafc" opacity="0.7"/>
+<text x="44" y="236.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#4</text>
+<text x="54" y="236.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">swift</text>
+<text x="188" y="236.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=120</text>
+<rect x="196" y="225.2" width="93.2" height="15.0" rx="3" fill="#0f766e" opacity="0.90"/>
+<polygon points="239.0,228.5 243.2,232.7 239.0,236.9 234.8,232.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="236.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#0f766e">+21.7%</text>
+<text x="704" y="236.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">Batou (def)</text>
+<text x="868" y="236.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">16.7%</text>
+<text x="902" y="236.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">OpenGrep 2.1</text>
+<text x="1152" y="236.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569">+10.0%</text>
+<text x="44" y="262.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#5</text>
+<text x="54" y="262.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">javascript</text>
+<text x="188" y="262.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,440</text>
+<rect x="196" y="251.2" width="74.6" height="15.0" rx="3" fill="#7c3aed" opacity="0.90"/>
+<polygon points="231.8,254.5 236.0,258.7 231.8,262.9 227.6,258.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="262.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#7c3aed">+17.4%</text>
+<text x="704" y="262.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
+<text x="868" y="262.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0f766e">11.7%</text>
+<text x="902" y="262.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Batou (def)</text>
+<text x="1152" y="262.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569"> +8.3%</text>
+<rect x="24" y="272" width="1132" height="26" rx="3" fill="#f8fafc" opacity="0.7"/>
+<text x="44" y="288.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#6</text>
+<text x="54" y="288.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">typescript</text>
+<text x="188" y="288.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,522</text>
+<rect x="196" y="277.2" width="74.6" height="15.0" rx="3" fill="#7c3aed" opacity="0.90"/>
+<polygon points="224.8,280.5 229.0,284.7 224.8,288.9 220.6,284.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="288.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#7c3aed">+17.3%</text>
+<text x="704" y="288.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
+<text x="868" y="288.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0f766e">13.3%</text>
+<text x="902" y="288.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">OpenGrep 2.1</text>
+<text x="1152" y="288.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569"> +6.7%</text>
+<text x="44" y="314.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#7</text>
+<text x="54" y="314.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">c</text>
+<text x="188" y="314.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,392</text>
+<rect x="196" y="303.2" width="60.2" height="15.0" rx="3" fill="#0284c7" opacity="0.90"/>
+<polygon points="250.0,306.5 254.2,310.7 250.0,314.9 245.8,310.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="314.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#0284c7">+14.0%</text>
+<text x="704" y="314.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">Cppcheck 2.22</text>
+<text x="868" y="314.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0f766e"> 0.0%</text>
+<text x="902" y="314.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Clang SA 21</text>
+<text x="1152" y="314.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569">+12.6%</text>
+<rect x="24" y="324" width="1132" height="26" rx="3" fill="#f8fafc" opacity="0.7"/>
+<text x="44" y="340.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#8</text>
+<text x="54" y="340.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">php</text>
+<text x="188" y="340.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,444</text>
+<rect x="196" y="329.2" width="57.2" height="15.0" rx="3" fill="#0f766e" opacity="0.90"/>
+<polygon points="222.2,332.5 226.4,336.7 222.2,340.9 218.0,336.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="340.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#0f766e">+13.3%</text>
+<text x="704" y="340.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">Batou (def)</text>
+<text x="868" y="340.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">16.5%</text>
+<text x="902" y="340.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">OpenGrep 2.1</text>
+<text x="1152" y="340.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569"> +6.1%</text>
+<text x="44" y="366.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#9</text>
+<text x="54" y="366.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">kotlin</text>
+<text x="188" y="366.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=140</text>
+<rect x="196" y="355.2" width="55.3" height="15.0" rx="3" fill="#0f766e" opacity="0.90"/>
+<polygon points="239.0,358.5 243.2,362.7 239.0,366.9 234.8,362.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="366.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#0f766e">+12.9%</text>
+<text x="704" y="366.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">Batou (def)</text>
+<text x="868" y="366.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0f766e">10.0%</text>
+<text x="902" y="366.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">OpenGrep 2.1</text>
+<text x="1152" y="366.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569">+10.0%</text>
+<rect x="24" y="376" width="1132" height="26" rx="3" fill="#f8fafc" opacity="0.7"/>
+<text x="44" y="392.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#10</text>
+<text x="54" y="392.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">cpp</text>
+<text x="188" y="392.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=2,112</text>
+<rect x="196" y="381.2" width="52.5" height="15.0" rx="3" fill="#0284c7" opacity="0.90"/>
+<polygon points="235.5,384.5 239.7,388.7 235.5,392.9 231.3,388.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="392.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#0284c7">+12.2%</text>
+<text x="704" y="392.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">Cppcheck 2.22</text>
+<text x="868" y="392.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0f766e"> 4.1%</text>
+<text x="902" y="392.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Clang SA 21</text>
+<text x="1152" y="392.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569"> +9.2%</text>
+<text x="44" y="418.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#11</text>
+<text x="54" y="418.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">ruby</text>
+<text x="188" y="418.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,360</text>
+<rect x="196" y="407.2" width="43.0" height="15.0" rx="3" fill="#7c3aed" opacity="0.90"/>
+<polygon points="228.9,410.5 233.1,414.7 228.9,418.9 224.7,414.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="418.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#7c3aed">+10.0%</text>
+<text x="704" y="418.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
+<text x="868" y="418.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">29.0%</text>
+<text x="902" y="418.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Semgrep (def)</text>
+<text x="1152" y="418.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569"> +7.6%</text>
+<rect x="24" y="428" width="1132" height="26" rx="3" fill="#f8fafc" opacity="0.7"/>
+<text x="44" y="444.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#12</text>
+<text x="54" y="444.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">csharp</text>
+<text x="188" y="444.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,328</text>
+<rect x="196" y="433.2" width="36.9" height="15.0" rx="3" fill="#7c3aed" opacity="0.90"/>
+<polygon points="212.2,436.5 216.4,440.7 212.2,444.9 208.0,440.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="444.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#7c3aed"> +8.6%</text>
+<text x="704" y="444.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">CodeQL 2.27</text>
+<text x="868" y="444.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0f766e"> 1.4%</text>
+<text x="902" y="444.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Batou (def)</text>
+<text x="1152" y="444.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569"> +3.8%</text>
+<text x="44" y="470.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#13</text>
+<text x="54" y="470.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">rust</text>
+<text x="188" y="470.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,206</text>
+<rect x="196" y="459.2" width="35.6" height="15.0" rx="3" fill="#0f766e" opacity="0.90"/>
+<polygon points="216.0,462.5 220.2,466.7 216.0,470.9 211.8,466.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="470.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#0f766e"> +8.3%</text>
+<text x="704" y="470.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">Batou (def)</text>
+<text x="868" y="470.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">23.1%</text>
+<text x="902" y="470.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">OpenGrep 2.1</text>
+<text x="1152" y="470.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569"> +4.6%</text>
+<rect x="24" y="480" width="1132" height="26" rx="3" fill="#f8fafc" opacity="0.7"/>
+<text x="44" y="496.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#14</text>
+<text x="54" y="496.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">bash</text>
+<text x="188" y="496.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=458</text>
+<rect x="196" y="485.2" width="9.4" height="15.0" rx="3" fill="#d97706" opacity="0.90"/>
+<polygon points="199.7,488.5 203.9,492.7 199.7,496.9 195.5,492.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="496.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#d97706"> +2.2%</text>
+<text x="704" y="496.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">ShellCheck</text>
+<text x="868" y="496.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">35.8%</text>
+<text x="902" y="496.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Batou (def)</text>
+<text x="1152" y="496.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569"> +0.9%</text>
+<rect x="24" y="516" width="1132" height="24" rx="5" fill="#eef2ff"/>
+<text x="34" y="532" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#4338ca">2. INFRASTRUCTURE-AS-CODE &amp; CONTAINERS (5 Targets · Paired-Differential Youden&#x27;s J · regFPR*)</text>
+<text x="868" y="532" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#4338ca">regFPR*</text>
+<rect x="196" y="544" width="430" height="130" rx="4" fill="#f8fafc"/>
+<line x1="196.0" y1="544" x2="196.0" y2="674" stroke="#e2e8f0"/>
+<line x1="282.0" y1="544" x2="282.0" y2="674" stroke="#e2e8f0"/>
+<line x1="368.0" y1="544" x2="368.0" y2="674" stroke="#e2e8f0"/>
+<line x1="454.0" y1="544" x2="454.0" y2="674" stroke="#e2e8f0"/>
+<line x1="540.0" y1="544" x2="540.0" y2="674" stroke="#e2e8f0"/>
+<line x1="626.0" y1="544" x2="626.0" y2="674" stroke="#e2e8f0"/>
+<text x="44" y="560.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#1</text>
+<text x="54" y="560.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">dockerfile</text>
+<text x="188" y="560.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=290</text>
+<rect x="196" y="549.2" width="160.1" height="15.0" rx="3" fill="#ea580c" opacity="0.90"/>
+<polygon points="341.3,552.5 345.5,556.7 341.3,560.9 337.1,556.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="560.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#ea580c">+37.2%</text>
+<text x="704" y="560.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">Trivy (cfg)</text>
+<text x="868" y="560.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">17.2%</text>
+<text x="902" y="560.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Hadolint 2.15</text>
+<text x="1152" y="560.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569">+33.8%</text>
+<rect x="24" y="570" width="1132" height="26" rx="3" fill="#f8fafc" opacity="0.7"/>
+<text x="44" y="586.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#2</text>
+<text x="54" y="586.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">hcl</text>
+<text x="188" y="586.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=2,280</text>
+<rect x="196" y="575.2" width="139.7" height="15.0" rx="3" fill="#4f46e5" opacity="0.90"/>
+<polygon points="268.1,578.5 272.3,582.7 268.1,586.9 263.9,582.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="586.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#4f46e5">+32.5%</text>
+<text x="704" y="586.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">Checkov 3.4</text>
+<text x="868" y="586.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">15.8%</text>
+<text x="902" y="586.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Trivy (cfg)</text>
+<text x="1152" y="586.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569">+16.8%</text>
+<text x="44" y="612.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#3</text>
+<text x="54" y="612.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">json</text>
+<text x="188" y="612.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,878</text>
+<rect x="196" y="601.2" width="69.4" height="15.0" rx="3" fill="#4f46e5" opacity="0.90"/>
+<polygon points="241.4,604.5 245.6,608.7 241.4,612.9 237.2,608.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="612.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#4f46e5">+16.2%</text>
+<text x="704" y="612.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">Checkov 3.4</text>
+<text x="868" y="612.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0f766e">14.0%</text>
+<text x="902" y="612.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Trivy (cfg)</text>
+<text x="1152" y="612.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569">+10.5%</text>
+<rect x="24" y="622" width="1132" height="26" rx="3" fill="#f8fafc" opacity="0.7"/>
+<text x="44" y="638.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#4</text>
+<text x="54" y="638.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">yaml</text>
+<text x="188" y="638.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=2,864</text>
+<rect x="196" y="627.2" width="64.2" height="15.0" rx="3" fill="#4f46e5" opacity="0.90"/>
+<polygon points="254.0,630.5 258.2,634.7 254.0,638.9 249.8,634.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="638.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#4f46e5">+14.9%</text>
+<text x="704" y="638.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">Checkov 3.4</text>
+<text x="868" y="638.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0f766e"> 8.9%</text>
+<text x="902" y="638.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Trivy (cfg)</text>
+<text x="1152" y="638.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569">+13.5%</text>
+<text x="44" y="664.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#5</text>
+<text x="54" y="664.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">aws_cdk</text>
+<text x="188" y="664.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=100</text>
+<rect x="196" y="653.2" width="17.2" height="15.0" rx="3" fill="#0891b2" opacity="0.90"/>
+<polygon points="204.6,656.5 208.8,660.7 204.6,664.9 200.4,660.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="664.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#0891b2"> +4.0%</text>
+<text x="704" y="664.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
+<text x="868" y="664.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0f766e"> 0.0%</text>
+<text x="902" y="664.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Bearer 2.1</text>
+<text x="1152" y="664.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569"> +2.0%</text>
+<rect x="24" y="684" width="1132" height="24" rx="5" fill="#fff7ed"/>
+<text x="34" y="700" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="700" fill="#c2410c">3. SCA, EMBEDDED &amp; SPECIALIZED PAYLOAD MODES (5 Modes · OSV/Trivy SCA on Cargo.toml)</text>
+<text x="868" y="700" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.2" font-weight="700" fill="#c2410c">FPR*</text>
+<rect x="196" y="712" width="430" height="130" rx="4" fill="#f8fafc"/>
+<line x1="196.0" y1="712" x2="196.0" y2="842" stroke="#e2e8f0"/>
+<line x1="282.0" y1="712" x2="282.0" y2="842" stroke="#e2e8f0"/>
+<line x1="368.0" y1="712" x2="368.0" y2="842" stroke="#e2e8f0"/>
+<line x1="454.0" y1="712" x2="454.0" y2="842" stroke="#e2e8f0"/>
+<line x1="540.0" y1="712" x2="540.0" y2="842" stroke="#e2e8f0"/>
+<line x1="626.0" y1="712" x2="626.0" y2="842" stroke="#e2e8f0"/>
+<text x="44" y="728.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#1</text>
+<text x="54" y="728.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">toml (SCA)</text>
+<text x="188" y="728.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,420</text>
+<rect x="196" y="717.2" width="281.6" height="15.0" rx="3" fill="#059669" opacity="0.90"/>
+<polygon points="423.1,720.5 427.3,724.7 423.1,728.9 418.9,724.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="728.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#059669">+65.5%</text>
+<text x="704" y="728.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">OSV-Scanner</text>
+<text x="868" y="728.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#92400e">32.5%</text>
+<text x="902" y="728.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Trivy (SCA)</text>
+<text x="1152" y="728.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569">+52.8%</text>
+<rect x="24" y="738" width="1132" height="26" rx="3" fill="#f8fafc" opacity="0.7"/>
+<text x="44" y="754.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#2</text>
+<text x="54" y="754.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">html</text>
+<text x="188" y="754.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,238</text>
+<rect x="196" y="743.2" width="4.2" height="15.0" rx="3" fill="#0891b2" opacity="0.90"/>
+<polygon points="196.7,746.5 200.9,750.7 196.7,754.9 192.5,750.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="754.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#0891b2"> +1.0%</text>
+<text x="704" y="754.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
+<text x="868" y="754.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0f766e"> 0.8%</text>
+<text x="902" y="754.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Semgrep (def)</text>
+<text x="1152" y="754.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569"> +0.2%</text>
+<text x="44" y="780.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#3</text>
+<text x="54" y="780.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">asm</text>
+<text x="188" y="780.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,170</text>
+<rect x="196" y="769.2" width="4.0" height="15.0" rx="3" fill="#0891b2" opacity="0.90"/>
+<polygon points="196.7,772.5 200.9,776.7 196.7,780.9 192.5,776.7" fill="#0f172a" stroke="#ffffff" stroke-width="1.2"/>
+<text x="652" y="780.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.1" font-weight="700" fill="#0891b2"> +0.2%</text>
+<text x="704" y="780.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="600" fill="#0f172a">OpenGrep 2.1</text>
+<text x="868" y="780.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#0f766e"> 0.0%</text>
+<text x="902" y="780.8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#475569">Gitleaks 8.30</text>
+<text x="1152" y="780.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.9" font-weight="700" fill="#475569"> +0.2%</text>
+<rect x="24" y="790" width="1132" height="26" rx="3" fill="#f8fafc" opacity="0.7"/>
+<text x="44" y="806.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#4</text>
+<text x="54" y="806.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">php_only</text>
+<text x="188" y="806.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=1,424</text>
+<rect x="196" y="795.2" width="4" height="15.0" rx="2" fill="#e11d48" opacity="0.85"/>
+<rect x="652" y="794.2" width="116" height="17" rx="4" fill="#fee2e2"/>
+<text x="710" y="806.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" font-weight="700" fill="#991b1b">No engine &gt; 0%</text>
+<text x="868" y="806.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#94a3b8">—</text>
+<text x="902" y="806.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#94a3b8">—</text>
+<text x="44" y="832.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" font-weight="700" fill="#64748b">#5</text>
+<text x="54" y="832.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.8" font-weight="700" fill="#0f172a">sql</text>
+<text x="188" y="832.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.1" fill="#64748b">n=820</text>
+<rect x="196" y="821.2" width="4" height="15.0" rx="2" fill="#e11d48" opacity="0.85"/>
+<rect x="652" y="820.2" width="116" height="17" rx="4" fill="#fee2e2"/>
+<text x="710" y="832.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.3" font-weight="700" fill="#991b1b">No engine &gt; 0%</text>
+<text x="868" y="832.8" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.6" fill="#94a3b8">—</text>
+<text x="902" y="832.8" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.8" fill="#94a3b8">—</text>
+<line x1="28" y1="864" x2="1152" y2="864" stroke="#e2e8f0"/>
+<text x="28" y="883" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" fill="#64748b">*rFPR = Any-Alert Safe-File FPR (App SAST) · regFPR = Regression FPR on paired IaC fix (R(N)\R(P)) · Opt-in batou --with-regex excluded from defaults</text>
+<text x="1152" y="883" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#64748b">ironoak-sec/ironoak-sast-bench</text>
 </svg>
